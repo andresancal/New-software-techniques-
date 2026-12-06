@@ -1,5 +1,76 @@
 # A spiking wake-up gate for visual place recognition on the Akida AKD1000
 
+## Start here
+
+**What this repository is for right now:** a pipeline that is ready to be run
+on an AKD1000 board, on three datasets, with the protocols of the last round
+of tests. Everything below ran on the Akida **software backend** and
+reproduces from a clean clone. **Nothing has run on a board or a GPU yet.**
+
+### The three tests
+
+| Dataset | Protocol that counts (the last one tested) | Models | Software result | Board run |
+|---|---|---|---|---|
+| **GardensPoint Walking** | Keyframes from `day_left`, folds A and B (100 keyframes each), query `day_right`, gate fires on a low score | `draft_reference/gate_A.fbz`, `gate_B.fbz` | These two gates: AUROC 0.93 (fold A), 0.88 (fold B). Gate trained here, 3 seeds: 0.93, 0.85 | **Yes**: `gardens_A`, `gardens_B` |
+| **COLD-Freiburg** | Second protocol: every light condition in training, two splits of the rooms (A, B), setting `all`, held-out run `seq1_cloudy3` | `runs/v2/cold2_A_all/seed0/gate.fbz`, `runs/v2/cold2_B_all/seed0/gate.fbz` | These two gates on `seq1_cloudy3`: AUROC 0.99 (split A), 0.90 (split B). 3 seeds, three held-out runs pooled: 0.97, 0.85 | **Yes**: `cold2_A`, `cold2_B` |
+| **St Lucia** | Several views per keyframe: all four traverses of 10 September 2009 in training, parts of each held out, splits A and B | `runs/v3/stlucia_mv_{A,B}/seed{0,1,2}/gate.fbz` | AUROC 0.92 on both splits (pooled, mean of 3 seeds) | **No**: software backend only. `hil_run.py` and `run_board_all.sh` have no path for this protocol |
+
+So the one board command runs **four** gates: two of GardensPoint and two of
+COLD. St Lucia is confirmed on the software backend only.
+
+These are the numbers the board runs should reproduce. They do not show
+that the gate beats the simple baselines given the same images. By the
+interval rule of this file it is above HOG in none of these three tests. It
+is above SAD on COLD split A (pooled) and in one St Lucia traverse. On COLD
+split B, pooled over the held-out runs, it is below both SAD and HOG (0.85
+against 0.98). "Current numbers" below has every comparison.
+
+### The models are already in the repository
+
+Nothing has to be trained. Each model trained here sits next to a
+`train_report.json` (protocol, seed, keyframes, training steps); the two
+GardensPoint board gates are the saved models of the first draft
+(`draft_reference/results.json`). Each board gate has a stored
+software dry run whose `results.json` records the SHA-256 of the model it was
+made with. `hil_run.py` refuses a threshold from another model or protocol.
+
+| Model file | Test it belongs to | Outputs (keyframes) | Used for | Threshold for the board from | SHA-256, first 12 |
+|---|---|---|---|---|---|
+| `draft_reference/gate_A.fbz` | GardensPoint, fold A, query `day_right` | 100 | board run `gardens_A` | `runs/v2/dry_gardens_A/results.json` | `3a7c15fa704f` |
+| `draft_reference/gate_B.fbz` | GardensPoint, fold B, query `day_right` | 100 | board run `gardens_B` | `runs/v2/dry_gardens_B/results.json` | `5f34b5d00c1b` |
+| `runs/v2/cold2_A_all/seed0/gate.fbz` | COLD second protocol, split A, setting `all`, query `seq1_cloudy3` | 119 | board run `cold2_A` | `runs/v3/dry_cold2_A/results.json` | `19be52960f16` |
+| `runs/v2/cold2_B_all/seed0/gate.fbz` | COLD second protocol, split B, setting `all`, query `seq1_cloudy3` | 117 | board run `cold2_B` | `runs/v3/dry_cold2_B/results.json` | `b408d7a1c249` |
+| `runs/v3/stlucia_mv_A/seed{0,1,2}/gate.fbz` | St Lucia several views, split A | 437 | software table only | none (no board run) | `ad8daccc4706`, `95a9a7176357`, `893caa860015` (seeds 0, 1, 2) |
+| `runs/v3/stlucia_mv_B/seed{0,1,2}/gate.fbz` | St Lucia several views, split B | 436 | software table only | none (no board run) | `593ad007c78a`, `ae8f586f4342`, `b74c221ee26b` (seeds 0, 1, 2) |
+
+The other models in `runs/` belong to the full result tables (other seeds and
+settings of the same tests, and the older tests listed at the end of this
+section). `HANDOFF.md`, section 6, lists them all.
+
+### Run it
+
+```bash
+bash setup_env.sh                 # Python 3.11 environment from requirements.lock.txt, 1 to 2 minutes
+bash get_data.sh                  # GardensPoint, COLD, St Lucia into data/: about 22 minutes, 690 MB
+bash confirm_setup.sh tables      # software backend: must end with SETUP CONFIRMED, about 20 minutes
+bash run_board_all.sh             # with the AKD1000 connected: the four board runs and their energy reports
+```
+
+`confirm_setup.sh tables` runs the four board gates through `hil_run.py`
+against the stored scores (four times `MATCH`) and makes the result tables of
+the three datasets again (each must come out `SAME`). Do not touch the board
+before it passes. `HANDOFF.md` has every step with its expected numbers;
+`BOARD_CHECKLIST.md` has the board steps and what to check when one fails.
+The board code has only run against a simulated device.
+
+### Kept in the repository, not part of these tests
+
+KITTI, the first COLD protocol, St Lucia with one view per keyframe, the
+draft framing (fire on a high score), the synthetic change and perturbation
+experiments, the pretrained gate. Their tables are below and are not changed.
+
+## What the gate does
+
 A robot works in a facility that is already mapped. The map is a set of stored
 keyframes. A small network on the Akida AKD1000 looks at every camera frame and
 gives a score: high when the view looks like a stored keyframe, low when it does
