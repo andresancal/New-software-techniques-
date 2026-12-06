@@ -23,7 +23,7 @@ run on a board or on a GPU.
 | Gates trained and evaluated on GardensPoint, St Lucia (one view and several views per keyframe), COLD (two protocols) and KITTI, against SAD, HOG and other gates | Tables and what they say: `README.md`, "Current numbers". One table per dataset, each number marked software backend or board: `RESULTS_SUMMARY.md`. Files: `runs/v2/`, `runs/v3/` |
 | The first round (draft framing) and its verification | `runs/v1/`, `runs/verify/`, `VERIFICATION.md`, `draft_reference/` |
 | Time per frame against the number of keyframes (CPU) | `runs/v3/scaling/` |
-| The four gates that go on the board map on the AKD1000 device model (4 of 78 neural processors each) and their software dry runs give the stored scores | `runs/v2/dry_gardens_{A,B}/`, `runs/v3/dry_cold2_{A,B}/`, `runs/v3/software_check.json` |
+| The five gates that go on the board map on the AKD1000 device model (4 of 78 neural processors each) and their software dry runs give the stored scores | `runs/v2/dry_gardens_{A,B}/`, `runs/v3/dry_cold2_{A,B}/`, `runs/v3/dry_stlucia_mv_A/`, `runs/v3/software_check.json` |
 | Board pipeline in one command, written and exercised with a **simulated** device only | `run_board_all.sh`, `board_runs.py`, `hil_run.py`, `compare_board.py`, `energy_report.py`, `BOARD_CHECKLIST.md` |
 | GPU script for the heavy descriptor, run on a CPU with small subsets only | `salad_measure.py` |
 
@@ -44,8 +44,9 @@ to check when a step fails: `BOARD_CHECKLIST.md`.
 bash run_board_all.sh
 ```
 
-It runs `check_board.py`, then the four board runs (GardensPoint folds A and
-B, COLD second protocol splits A and B), then `energy_report.py`. Each run
+It runs `check_board.py`, then the five board runs (GardensPoint folds A and
+B, COLD second protocol splits A and B, St Lucia several views split A), then
+`energy_report.py`. Each run
 writes to `runs/v2/board_<name>/`. With no device it stops with a message and
 exit code 1; nothing falls back to the software backend.
 
@@ -60,13 +61,14 @@ python3 -m venv .venv-gpu
 .venv-gpu/bin/python salad_measure.py --salad-repo ../salad --dataset gardens --fold B --query day_right    --out runs/v2/salad_gardens_B
 .venv-gpu/bin/python salad_measure.py --salad-repo ../salad --dataset cold2   --fold A --query seq1_cloudy3 --out runs/v2/salad_cold2_A
 .venv-gpu/bin/python salad_measure.py --salad-repo ../salad --dataset cold2   --fold B --query seq1_cloudy3 --out runs/v2/salad_cold2_B
+.venv-gpu/bin/python salad_measure.py --salad-repo ../salad --dataset stlucia_mv --fold A --query 100909_0845 --out runs/v2/salad_stlucia_mv_A
 ```
 
 Then, on the machine that has the board results (copy `runs/v2/salad_*`
 there), the energy per detected event and the utility criterion:
 
 ```bash
-for N in gardens_A gardens_B cold2_A cold2_B; do
+for N in gardens_A gardens_B cold2_A cold2_B stlucia_mv_A; do
   python energy_report.py --gate-run runs/v2/board_$N --salad runs/v2/salad_$N --out runs/v2/board_$N
 done
 ```
@@ -144,8 +146,7 @@ each stream after the camera images. A COLD stream that breaks earlier
 started again by the script, up to 3 times; this happened once in the test of
 this file.
 
-The board runs need GardensPoint and COLD. St Lucia is needed only for its
-tables. KITTI is not needed for anything that is left; its tables are kept as
+The board runs need all three: GardensPoint, COLD and St Lucia. KITTI is not needed for anything that is left; its tables are kept as
 they are (`python prep_kitti.py --seq 00 05 06`, 2.1 GB, if wanted).
 
 ## 6. Models
@@ -156,12 +157,13 @@ In git, nothing to regenerate:
 |---|---|
 | Board runs, GardensPoint | `draft_reference/gate_A.fbz`, `gate_B.fbz`; thresholds from `runs/v2/dry_gardens_{A,B}/results.json` |
 | Board runs, COLD | `runs/v2/cold2_{A,B}_all/seed0/gate.fbz`; thresholds from `runs/v3/dry_cold2_{A,B}/results.json` |
+| Board run, St Lucia | `runs/v3/stlucia_mv_A/seed0/gate.fbz`; threshold from `runs/v3/dry_stlucia_mv_A/results.json` |
 | GardensPoint table | `runs/v2/gardens_{A,B}/seed{0,1,2}/gate.fbz`, `draft_reference/gate_{A,B}.fbz` |
 | COLD tables | `runs/v2/cold2_{A,B}_{1,all,all_notmap}/seed{0,1,2}/gate.fbz` (second protocol), `runs/v2/cold_{v1,v2,vall}/seed{0,1,2}/gate.fbz` (first) |
 | St Lucia tables | `runs/v3/stlucia_mv_{A,B}/seed{0,1,2}/gate.fbz` (several views), `runs/v2/stlucia_{A,B}/seed{0,1,2}/gate.fbz` (one view) |
 | KITTI tables | `runs/v2/kitti_{00,05,06}/seed{0,1,2}/gate.fbz`, `runs/v1/kitti_*/gate.fbz` |
 
-`python board_runs.py check` confirms the four board gates exist, load and map.
+`python board_runs.py check` confirms the five board gates exist, load and map.
 
 Not in git:
 
@@ -199,7 +201,7 @@ Not in git:
 ## 7. Confirm the setup on the software backend
 
 ```bash
-bash confirm_setup.sh             # data, self-test, the draft's table, the four board gates: 35 s
+bash confirm_setup.sh             # data, self-test, the draft's table, the five board gates: 45 s
 bash confirm_setup.sh tables      # the same, then the three tables below made again and compared: 20 minutes more
 ```
 
@@ -215,7 +217,7 @@ What it runs, and the numbers to expect:
 | Dataset | Command | Time here | Expected |
 |---|---|---|---|
 | GardensPoint, the draft's table | `python check_reproduction.py --saved-models` | 10 s | `16 of 16 table cells are the same at 2 decimals`, `REPRODUCED`. Akida model, `day_right`, AUROC on the 5-frame mean: 0.93 (fold A), 0.88 (fold B) |
-| GardensPoint and COLD, the four board gates | `python board_runs.py software` | 18 s | Four lines `MATCH`, largest score difference 0.0. AUROC: `gardens_A` 0.9326, `gardens_B` 0.8805, `cold2_A` 0.9944, `cold2_B` 0.8984. Oracle thresholds 4.3450, 5.1086, 2.5485, 5.9963. Wakes 115, 112, 165, 410 |
+| GardensPoint, COLD and St Lucia, the five board gates | `python board_runs.py software` | 28 s | Five lines `MATCH`, largest score difference 0.0. AUROC: `gardens_A` 0.9326, `gardens_B` 0.8805, `cold2_A` 0.9944, `cold2_B` 0.8984, `stlucia_mv_A` 0.8033. Oracle thresholds 4.3450, 5.1086, 2.5485, 5.9963, 5.1862. Wakes 115, 112, 165, 410, 740 |
 | GardensPoint table (`README.md`, "GardensPoint Walking, mapped framing") | `python gardens_eval.py` | 2 minutes | `runs/v2/gardens/day_right_mapped.md`: Akida gate trained from scratch 0.93 (0.91-0.95) fold A, 0.85 (0.81-0.89) fold B; SAD 0.78, 0.89; HOG 0.80, 0.82 |
 | COLD table (`README.md`, "COLD, second protocol") | `python cold2_eval.py` | 15 minutes | `runs/v2/cold2/results.md`, split A, held-out runs pooled, setting `all`: Akida gate 0.97 (0.96-0.98) [0.94-0.99], SAD 0.86 [0.82-0.91], HOG 0.96 [0.93-0.98] |
 | St Lucia table (`README.md`, "St Lucia, several views per keyframe") | `python stlucia_mv_eval.py` | 3 minutes | `runs/v3/stlucia_mv/results.md`, all traverses pooled: Akida gate 0.92 on both splits, SAD 0.84 and 0.84, HOG 0.85 and 0.89. The file comes out byte-identical |
@@ -226,10 +228,11 @@ and adds `Not run (files missing): akida_pretrained_224`; every other line is
 the same. `git checkout -- runs/` puts the stored files back.
 `confirm_setup.sh` does this by itself.
 
-`board_runs.py software` rewrites `runs/v3/dry_cold2_*`, `runs/v3/swcheck_*`
-and `runs/v3/software_check.json`. Their scores and thresholds come out the
+`board_runs.py software` rewrites `runs/v3/dry_cold2_*`,
+`runs/v3/dry_stlucia_mv_A`, `runs/v3/swcheck_*` and
+`runs/v3/software_check.json`. Their scores and thresholds come out the
 same; the timing columns differ from run to run, so `git status` shows the
-`frames.csv` and `results.json` of these four folders as modified. That is
+`frames.csv` and `results.json` of these five folders as modified. That is
 expected. For the same reason `python make_summary.py` then changes one row of
 `RESULTS_SUMMARY.md` (`predict()` per frame on the host CPU).
 

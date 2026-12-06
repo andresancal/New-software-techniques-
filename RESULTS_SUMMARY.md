@@ -135,9 +135,37 @@ By mean AUROC the Akida gate is higher in 11 and lower in 5 (12:10 against HOG, 
 Criterion for "above": the 95% block-bootstrap interval of the Akida gate (envelope over its seeds) lies entirely above the
 baseline's interval. By that criterion it is above in 1 (10:00 against SAD, split A), below in 0, and in the other 15 the intervals overlap.
 
-| Measured on | Quantity | St Lucia |
+Board gate of St Lucia: several views per keyframe, split A, seed 0, query traverse 08:45 (7 pieces of the drive).
+
+Software dry run of the gates that go on the board (`hil_run.py`, oracle threshold):
+
+| Measured on | Quantity | `stlucia_mv_A` |
 |---|---|---|
-| board | Any quantity (no board run is planned for St Lucia) | not measured |
+| software backend | Model | `runs/v3/stlucia_mv_A/seed0/gate.fbz` |
+| software backend | Sequence, frames | stlucia_mv_A_100909_0845, 1041 |
+| software backend | AUROC, new against known | 0.80 |
+| software backend | Oracle threshold | 5.1862 |
+| software backend | Wakes at that threshold | 740 |
+| software backend | `predict()` per frame on the host CPU, median ms | 2.23 |
+
+On the AKD1000 (`run_board_all.sh`, results in `runs/v2/board_<name>/`):
+
+| Measured on | Quantity | `stlucia_mv_A` |
+|---|---|---|
+| board | Device version | not measured |
+| board | `predict()` per frame seen from the host, median ms | not measured |
+| board | Frames per second of the chip for a batch (`model.statistics`) | not measured |
+| board | Idle floor before inference, mW | not measured |
+| board | Energy per frame with the floor, mJ (board statistics) | not measured |
+| board | Energy per frame without the floor, mJ (board statistics) | not measured |
+| board | Energy per frame at the replay rate with the floor, mJ | not measured |
+| board | Energy per frame at the replay rate without the floor, mJ | not measured |
+| board | Board against software: correlation of the raw scores | not measured |
+| board | Board against software: largest absolute score difference | not measured |
+| board | Board against software: frames with another wake decision | not measured |
+| GPU | Descriptor (SALAD on a GPU), mJ per frame | not measured |
+| board and GPU | Energy per detected event, mJ | not measured |
+| board and GPU | Utility criterion Eg < (1 - w) Ed holds | not measured |
 
 ## COLD-Freiburg
 

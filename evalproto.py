@@ -28,6 +28,19 @@ def smooth(scores, k=5):
     return (c[idx] - c[lo]) / (idx - lo)
 
 
+def smooth_pieces(scores, k=5, chunk=None):
+    """Causal mean over the last k frames that starts again at every piece of the sequence.
+
+    chunk: one integer per frame, the same for the frames of one continuous piece (St Lucia with several views:
+    the query is several separate stretches of one drive). None: one piece, the same as smooth().
+    """
+    if chunk is None:
+        return smooth(scores, k)
+    s, chunk = np.asarray(scores, float), np.asarray(chunk)
+    cut = np.flatnonzero(np.diff(chunk) != 0) + 1
+    return np.concatenate([smooth(p, k) for p in np.split(s, cut)]) if len(s) else s
+
+
 def threshold_at(scores, revisit, caught=0.90):
     """Threshold that keeps the given fraction of revisit frames at or above it."""
     return float(np.quantile(np.asarray(scores, float)[np.asarray(revisit) == 1], 1 - caught))
@@ -107,14 +120,14 @@ def utility(gate_mJ_per_frame, descriptor_mJ_per_frame, wake_fraction):
 
 
 def evaluate(scores, revisit, pred=None, truth=None, k=5, caught=0.90, tolerance=2, threshold=None,
-             gate_mJ_per_frame=None, descriptor_mJ_per_frame=None):
+             gate_mJ_per_frame=None, descriptor_mJ_per_frame=None, chunk=None):
     """All metrics for one gate on one query sequence.
 
     threshold: fixed threshold on the k-frame mean (an online run). If None, it is
     set after the run to the value that catches `caught` of the revisits.
     """
     single = gate_metrics(scores, revisit, caught)
-    mean_scores = smooth(scores, k)
+    mean_scores = smooth_pieces(scores, k, chunk)
     mean = gate_metrics(mean_scores, revisit, caught, threshold)
     # energy and w count every frame that was played, including the ones that are not scored
     frames, wakes = len(mean_scores), int((mean_scores >= mean["threshold"]).sum())
@@ -229,9 +242,11 @@ def calibrated_threshold(mean_scores, labels, part=0.30, detected=0.90):
 
 
 def evaluate_mapped(scores, labels, k=5, detected=0.90, part=0.30, gate_mJ_per_frame=None,
-                    descriptor_mJ_per_frame=None, relocalize_wakes=0):
-    """All metrics of the mapped-facility framing for one gate on one query sequence."""
-    mean = smooth(scores, k)
+                    descriptor_mJ_per_frame=None, relocalize_wakes=0, chunk=None):
+    """All metrics of the mapped-facility framing for one gate on one query sequence.
+
+    chunk: pieces of the sequence (see smooth_pieces); the k-frame mean starts again at each piece."""
+    mean = smooth_pieces(scores, k, chunk)
     oracle = fire_rates(mean, labels, fire_threshold(mean, labels, detected))
     frames = len(mean)
     wakes = int((mean <= oracle["threshold"]).sum()) + relocalize_wakes

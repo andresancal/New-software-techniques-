@@ -1,11 +1,13 @@
-"""The four gates that go on the board (config.yaml, board_runs): check them, run them in software, run them on the board.
+"""The five gates that go on the board (config.yaml, board_runs): check them, run them in software, run them on the board.
 
   python board_runs.py check      each .fbz exists, loads and maps on the AKD1000 device model with MapMode.Minimal;
                                   prints the number of neural processors. No board needed.
   python board_runs.py software   each gate through hil_run.py on the software backend, then compared with the stored
-                                  results (GardensPoint: the dry run in runs/v2; COLD: the scores of cold2_eval.py).
-                                  COLD has no stored dry run, so this also writes it (runs/v3/dry_cold2_<split>):
-                                  the board run takes its threshold from there. Writes runs/v3/software_check.json.
+                                  results (GardensPoint: the dry run in runs/v2; COLD: the scores of cold2_eval.py;
+                                  St Lucia several views: the scores of stlucia_mv_eval.py). COLD and St Lucia have
+                                  no stored dry run in runs/v2, so this also writes it (runs/v3/dry_cold2_<split>,
+                                  runs/v3/dry_stlucia_mv_<split>): the board run takes its threshold from there.
+                                  Writes runs/v3/software_check.json.
   python board_runs.py board      each gate through hil_run.py --backend board with the threshold of its dry run,
                                   into runs/v2/board_<name>/, then compare_board.py against the dry run.
                                   Stops with a message if no device is found. Never uses the software backend.
@@ -72,13 +74,21 @@ if what == "software":
             c.update({"stored": r["dry_run"], "stored_auroc": old["metrics"]["mapped_framing"]["auroc"], "stored_threshold": old["threshold"],
                       "stored_wakes": old["wakes"], "same_model_file": old["model_sha256"] == new["model_sha256"]})
             c["match"] = bool(c["same_model_file"] and c["wakes"] == c["stored_wakes"] and abs(c["threshold"] - c["stored_threshold"]) < 1e-9)
-        else:                                            # COLD: against the scores saved by cold2_eval.py
+        else:                                            # against the per-frame scores saved by the evaluation script
             a = dict(zip(r["args"].split()[::2], r["args"].split()[1::2]))
-            split, setting, q = a["--fold"], a["--views"], a["--query"]
+            split, q = a["--fold"], a["--query"]
             seed = int(r["model"].split("/seed")[1].split("/")[0])
-            old_score = np.load(path(f"runs/v2/cold2/scores_{split}.npz"))[f"{setting}/akida/{seed}/{q}"]
-            c.update({"stored": f"runs/v2/cold2/scores_{split}.npz, {setting}/akida/{seed}/{q}",
-                      "stored_auroc": json.load(open(path("runs/v2/cold2/results.json")))["results"][split][setting]["akida"][q][seed]["auroc"]})
+            if a["--dataset"] == "cold2":                # cold2_eval.py
+                setting = a["--views"]
+                old_score = np.load(path(f"runs/v2/cold2/scores_{split}.npz"))[f"{setting}/akida/{seed}/{q}"]
+                c.update({"stored": f"runs/v2/cold2/scores_{split}.npz, {setting}/akida/{seed}/{q}",
+                          "stored_auroc": json.load(open(path("runs/v2/cold2/results.json")))["results"][split][setting]["akida"][q][seed]["auroc"]})
+            elif a["--dataset"] == "stlucia_mv":         # stlucia_mv_eval.py; its seeds are stored in the order 0, 1, 2
+                old_score = np.load(path(f"runs/v3/stlucia_mv/scores_{split}.npz"))[f"akida/{seed}/{q}"]
+                c.update({"stored": f"runs/v3/stlucia_mv/scores_{split}.npz, akida/{seed}/{q}",
+                          "stored_auroc": json.load(open(path("runs/v3/stlucia_mv/results.json")))["results"][split]["akida"][q][seed]["auroc"]})
+            else:
+                raise SystemExit(f"error: {n}: no stored scores are known for --dataset {a['--dataset']}")
             c["match"] = True
         c["score_max_abs_difference"] = float(np.abs(score - old_score).max()) if len(score) == len(old_score) else None
         c["match"] = bool(c["match"] and c["score_max_abs_difference"] is not None and c["score_max_abs_difference"] < 1e-4

@@ -162,7 +162,7 @@ if mv:
     L += stlucia_mv_comparisons()
 else:
     L += ["", f"Several views per keyframe: {NM} (run `bash run_stlucia_mv.sh`)."]
-L += ["", "| Measured on | Quantity | St Lucia |", "|---|---|---|", f"| board | Any quantity (no board run is planned for St Lucia) | {NM} |"]
+L += ["", "Board gate of St Lucia: several views per keyframe, split A, seed 0, query traverse 08:45 (7 pieces of the drive).", ""] + board_tables(["stlucia_mv_A"])
 
 # ---------- COLD ----------
 L += ["", "## COLD-Freiburg", "", "First protocol: training light cloudy and night, held-out light sunny (four runs). Stairs area and toilet not in the map."]

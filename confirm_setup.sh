@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Confirms, before the board is used, that this machine gives the stored software-backend numbers.
-# Usage: bash confirm_setup.sh                    data, self-test, the draft's table, the four board gates
+# Usage: bash confirm_setup.sh                    data, self-test, the draft's table, the five board gates
 #        bash confirm_setup.sh tables             the above, then the tables of GardensPoint, COLD and St Lucia again
 #        bash confirm_setup.sh gardens cold2 stlucia_mv stlucia cold     the above, then only the tables named
 # Runtimes and expected numbers: HANDOFF.md, "Confirm the setup".
@@ -45,9 +45,9 @@ echo "== 2. self-test (no data needed)"
 $PY selftest.py | tail -1
 echo "== 3. GardensPoint, the draft's table from the saved models"
 $PY check_reproduction.py --saved-models | tail -2 || { echo "the draft's table is NOT reproduced"; FAIL=1; }
-echo "== 4. the four board gates: they map, and their software runs give the stored scores"
+echo "== 4. the five board gates: they map, and their software runs give the stored scores"
 $PY board_runs.py check
-$PY board_runs.py software || { echo "NOT four times MATCH"; FAIL=1; }
+$PY board_runs.py software || { echo "NOT five times MATCH"; FAIL=1; }
 for W in $TABLES; do
   echo "== table: $W"
   case "$W" in

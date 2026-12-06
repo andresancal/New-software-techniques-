@@ -15,6 +15,7 @@ Usage:
   python salad_measure.py --salad-repo ../salad --dataset kitti --seq 06 --out runs/salad_kitti_06
   python salad_measure.py --salad-repo ../salad --dataset gardens --fold A --query day_right --out runs/v2/salad_gardens_A
   python salad_measure.py --salad-repo ../salad --dataset cold2 --fold A --query seq1_cloudy3 --out runs/v2/salad_cold2_A
+  python salad_measure.py --salad-repo ../salad --dataset stlucia_mv --fold A --query 100909_0845 --out runs/v2/salad_stlucia_mv_A
   python salad_measure.py --salad-repo ../salad --dataset kitti --seq 06 --size 126 --out runs/salad_126_kitti_06
   python salad_measure.py ... --device cpu        # checks the script only: energy is not measured on the CPU
 
@@ -40,7 +41,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--salad-repo", required=True, help="path of a clone of github.com/serizba/salad")
 ap.add_argument("--ckpt", help="dino_salad.ckpt, downloaded if not given")
 ap.add_argument("--dinov2-repo", help="local clone of github.com/facebookresearch/dinov2, for a machine where torch.hub cannot reach GitHub")
-ap.add_argument("--dataset", default="kitti", choices=["kitti", "gardens", "stlucia", "cold2"])
+ap.add_argument("--dataset", default="kitti", choices=["kitti", "gardens", "stlucia", "stlucia_mv", "cold2"])
 ap.add_argument("--seq", default="06")
 ap.add_argument("--fold", default="A", help="gardens, stlucia: the fold; cold2: the split of the rooms")
 ap.add_argument("--views", default="all", help="cold2: the setting (1, all, all_notmap); the keyframes are the same in all")

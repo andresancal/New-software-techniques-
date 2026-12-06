@@ -26,6 +26,20 @@ s = rng.normal(size=300); cm = gl.CausalMean(5)
 assert np.allclose([cm(v) for v in s], ev.smooth(s, 5))
 print("ok  the host's frame-by-frame 5-frame mean equals smooth()")
 
+# 2b. a sequence in several pieces (St Lucia, several views): the mean starts again at each piece
+for trial in range(50):
+    n = int(rng.integers(1, 300))
+    s, chunk = rng.normal(size=n), np.cumsum(rng.random(n) < 0.05)
+    cm, stream = gl.CausalMean(5), []
+    for i, v in enumerate(s):
+        if i and chunk[i] != chunk[i - 1]:
+            cm = gl.CausalMean(5)
+        stream.append(cm(v))
+    assert np.allclose(ev.smooth_pieces(s, 5, chunk), stream)
+    assert np.allclose(ev.smooth_pieces(s, 5, chunk), np.concatenate([ev.smooth(s[chunk == c], 5) for c in np.unique(chunk)]))
+assert np.allclose(ev.smooth_pieces(s, 5, None), ev.smooth(s, 5))
+print("ok  with a sequence in pieces, the host's mean restarted at each piece equals smooth_pieces()")
+
 # 3. energy per detected revisit and the utility criterion, on a hand-made case
 assert ev.energy_per_detected_revisit(1.0, 100.0, frames=200, wakes=50, revisits_detected=40) == (200 + 5000) / 40
 u = ev.utility(1.0, 100.0, 0.25); assert u["criterion_holds"] and u["bound_mJ"] == 75.0

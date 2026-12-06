@@ -60,5 +60,19 @@
   "stored_auroc": 0.8983624626043143,
   "match": true,
   "score_max_abs_difference": 0.0
+ },
+ "stlucia_mv_A": {
+  "run": "runs/v3/dry_stlucia_mv_A",
+  "frames": 1041,
+  "auroc": 0.8032979222663083,
+  "threshold": 5.186163311004642,
+  "wakes": {
+   "new_or_changed": 736,
+   "relocalize": 4
+  },
+  "stored": "runs/v3/stlucia_mv/scores_A.npz, akida/0/100909_0845",
+  "stored_auroc": 0.8032979222663083,
+  "match": true,
+  "score_max_abs_difference": 0.0
  }
 }

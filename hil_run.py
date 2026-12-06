@@ -47,10 +47,10 @@ import evalproto as ev
 import triggers as tg
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--dataset", default="gardens", choices=["gardens", "kitti", "stlucia", "cold2", "folder"])
-ap.add_argument("--fold", default="A", help="gardens, stlucia: the fold; cold2: the split of the rooms")
+ap.add_argument("--dataset", default="gardens", choices=["gardens", "kitti", "stlucia", "stlucia_mv", "cold2", "folder"])
+ap.add_argument("--fold", default="A", help="gardens, stlucia: the fold; cold2: the split of the rooms; stlucia_mv: the split of the route")
 ap.add_argument("--views", default="all", help="cold2: the setting the model was trained with (1, all, all_notmap)")
-ap.add_argument("--query", default=None, help="gardens: day_right (default) or night_right; stlucia: a traverse name")
+ap.add_argument("--query", default=None, help="gardens: day_right (default) or night_right; stlucia, stlucia_mv: a traverse name")
 ap.add_argument("--seq", default="06")
 ap.add_argument("--source", help="folder of frames or video file, with --dataset folder")
 ap.add_argument("--model", help="converted Akida model (.fbz)")
@@ -123,6 +123,10 @@ if labels and gate.outputs != n_kf + extra:
 score_kind = "largest output" if not extra else "largest keyframe output minus the output 'not in the map'"
 xy = proto.get("xy")                                     # odometry for the drift trigger, when the sequence has it
 steps = None if xy is None else np.concatenate([[0.0], np.linalg.norm(np.diff(xy, axis=0), axis=1)])
+chunk = proto.get("chunk")                               # stlucia_mv: the query is several separate pieces of one drive
+new_piece = None if chunk is None else np.concatenate([[False], np.diff(chunk) != 0])
+if new_piece is not None and steps is not None:
+    steps[new_piece] = 0.0                               # the jump between two pieces is not distance travelled
 trigger = tg.make_trigger(cfg, steps is not None) if mapped else tg.NoTrigger()
 print(f"backend: {gate.backend}" + (f" ({gate.device.version})" if gate.device else
                                     " -- NO AKIDA DEVICE FOUND: THIS RUN USES THE SOFTWARE BACKEND. For a board run use "
@@ -175,6 +179,8 @@ while True:
     t2 = time.perf_counter()
     kf_pot = pot[:n_kf] if extra else pot
     score = float(kf_pot.max()) - (float(pot[n_kf]) if extra else 0.0)
+    if new_piece is not None and new_piece[i]:
+        mean = gl.CausalMean(g["smooth_frames"])  # a new piece of the drive: the 5-frame mean starts again
     m = mean(score)
     reason = None if thr is None else decide(m, i)
     t3 = time.perf_counter()
@@ -233,9 +239,10 @@ if labels and not scorable:
           "(a short --limit run is for checking that the pipeline runs)")
 if scorable:
     lab, tr = proto["revisit"][:n], proto["truth"][:n]
+    ch = None if chunk is None else chunk[:n]
     draft = ev.evaluate(scores, lab, pred, tr, k=g["smooth_frames"], caught=g["revisits_caught"],
-                        tolerance=g["recall_tolerance"])
-    mp = ev.evaluate_mapped(scores, lab, g["smooth_frames"], fr["detected"], fr["calibration_part"])
+                        tolerance=g["recall_tolerance"], chunk=ch)
+    mp = ev.evaluate_mapped(scores, lab, g["smooth_frames"], fr["detected"], fr["calibration_part"], chunk=ch)
     if thr is None:
         if a.oracle_threshold:
             thr, thr_kind = mp["oracle"]["threshold"], "oracle"
@@ -300,6 +307,7 @@ results = {
     "device_version": str(gate.device.version) if gate.device else None,
     "model": os.path.relpath(model_path, gl.HERE), "model_sha256": gate.sha256,
     "input": [gate.width, gate.height], "frames": n,
+    "pieces_of_the_drive": None if chunk is None else int(len(np.unique(chunk[:n]))),   # the 5-frame mean starts again at each
     "fps_target": fps, "fps_achieved": n / elapsed,
     "frames_late": int(sum(r["late_ms"] > 1e3 / fps for r in rows)) if fps else None,
     "latency_ms": {"median": float(np.median(lat)), "p95": float(np.percentile(lat, 95)), "max": float(lat.max()),

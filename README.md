@@ -13,10 +13,16 @@ reproduces from a clean clone. **Nothing has run on a board or a GPU yet.**
 |---|---|---|---|---|
 | **GardensPoint Walking** | Keyframes from `day_left`, folds A and B (100 keyframes each), query `day_right`, gate fires on a low score | `draft_reference/gate_A.fbz`, `gate_B.fbz` | These two gates: AUROC 0.93 (fold A), 0.88 (fold B). Gate trained here, 3 seeds: 0.93, 0.85 | **Yes**: `gardens_A`, `gardens_B` |
 | **COLD-Freiburg** | Second protocol: every light condition in training, two splits of the rooms (A, B), setting `all`, held-out run `seq1_cloudy3` | `runs/v2/cold2_A_all/seed0/gate.fbz`, `runs/v2/cold2_B_all/seed0/gate.fbz` | These two gates on `seq1_cloudy3`: AUROC 0.99 (split A), 0.90 (split B). 3 seeds, three held-out runs pooled: 0.97, 0.85 | **Yes**: `cold2_A`, `cold2_B` |
-| **St Lucia** | Several views per keyframe: all four traverses of 10 September 2009 in training, parts of each held out, splits A and B | `runs/v3/stlucia_mv_{A,B}/seed{0,1,2}/gate.fbz` | AUROC 0.92 on both splits (pooled, mean of 3 seeds) | **No**: software backend only. `hil_run.py` and `run_board_all.sh` have no path for this protocol |
+| **St Lucia** | Several views per keyframe: all four traverses of 10 September 2009 in training, parts of each held out, splits A and B | `runs/v3/stlucia_mv_{A,B}/seed{0,1,2}/gate.fbz` | All traverses pooled, mean of 3 seeds: AUROC 0.92 on both splits. The board gate (split A, seed 0) on the 08:45 traverse: 0.80 | **Yes**, one gate: `stlucia_mv_A` (split A, seed 0, query 08:45). Split B and the other seeds: software only |
 
-So the one board command runs **four** gates: two of GardensPoint and two of
-COLD. St Lucia is confirmed on the software backend only.
+So the one board command runs **five** gates: two of GardensPoint, two of
+COLD and one of St Lucia.
+
+The St Lucia board gate is the weakest of the 12 seed-and-traverse cases of
+split A: on the 08:45 traverse the three seeds give 0.80, 0.90 and 0.92, and
+with the oracle threshold seed 0 wakes on 71% of the frames (false-wake rate
+0.64). It was fixed as "split A, seed 0" and the 08:45 traverse is the
+protocol's own default query; neither was picked by its result.
 
 These are the numbers the board runs should reproduce. They do not show
 that the gate beats the simple baselines given the same images. By the
@@ -40,7 +46,8 @@ made with. `hil_run.py` refuses a threshold from another model or protocol.
 | `draft_reference/gate_B.fbz` | GardensPoint, fold B, query `day_right` | 100 | board run `gardens_B` | `runs/v2/dry_gardens_B/results.json` | `5f34b5d00c1b` |
 | `runs/v2/cold2_A_all/seed0/gate.fbz` | COLD second protocol, split A, setting `all`, query `seq1_cloudy3` | 119 | board run `cold2_A` | `runs/v3/dry_cold2_A/results.json` | `19be52960f16` |
 | `runs/v2/cold2_B_all/seed0/gate.fbz` | COLD second protocol, split B, setting `all`, query `seq1_cloudy3` | 117 | board run `cold2_B` | `runs/v3/dry_cold2_B/results.json` | `b408d7a1c249` |
-| `runs/v3/stlucia_mv_A/seed{0,1,2}/gate.fbz` | St Lucia several views, split A | 437 | software table only | none (no board run) | `ad8daccc4706`, `95a9a7176357`, `893caa860015` (seeds 0, 1, 2) |
+| `runs/v3/stlucia_mv_A/seed0/gate.fbz` | St Lucia several views, split A, query traverse `100909_0845` | 437 | board run `stlucia_mv_A` | `runs/v3/dry_stlucia_mv_A/results.json` | `ad8daccc4706` |
+| `runs/v3/stlucia_mv_A/seed{1,2}/gate.fbz` | St Lucia several views, split A | 437 | software table only | none (no board run) | `95a9a7176357`, `893caa860015` (seeds 1, 2) |
 | `runs/v3/stlucia_mv_B/seed{0,1,2}/gate.fbz` | St Lucia several views, split B | 436 | software table only | none (no board run) | `593ad007c78a`, `ae8f586f4342`, `b74c221ee26b` (seeds 0, 1, 2) |
 
 The other models in `runs/` belong to the full result tables (other seeds and
@@ -53,11 +60,11 @@ section). `HANDOFF.md`, section 6, lists them all.
 bash setup_env.sh                 # Python 3.11 environment from requirements.lock.txt, 1 to 2 minutes
 bash get_data.sh                  # GardensPoint, COLD, St Lucia into data/: about 22 minutes, 690 MB
 bash confirm_setup.sh tables      # software backend: must end with SETUP CONFIRMED, about 20 minutes
-bash run_board_all.sh             # with the AKD1000 connected: the four board runs and their energy reports
+bash run_board_all.sh             # with the AKD1000 connected: the five board runs and their energy reports
 ```
 
-`confirm_setup.sh tables` runs the four board gates through `hil_run.py`
-against the stored scores (four times `MATCH`) and makes the result tables of
+`confirm_setup.sh tables` runs the five board gates through `hil_run.py`
+against the stored scores (five times `MATCH`) and makes the result tables of
 the three datasets again (each must come out `SAME`). Do not touch the board
 before it passes. `HANDOFF.md` has every step with its expected numbers;
 `BOARD_CHECKLIST.md` has the board steps and what to check when one fails.
@@ -136,7 +143,7 @@ this file comes from the Akida **software backend** on a CPU.
 | COLD, second protocol (every light in training, two splits of the rooms, extended path, class "not in the map") | Run on the software backend: 18 models (2 splits, 3 settings, 3 seeds), steps scaled with the number of images, tested on one held-out run per condition and on two runs of the extended path, SAD and HOG with the same images. All models map on the AKD1000 device model. The network is not better than HOG. Numbers below. |
 | St Lucia, several views per keyframe (all four traverses in training, parts of each held out) | Run once on the software backend: two splits, 3 seeds each, SAD and HOG with the same training views. Pooled AUROC: network 0.92 and 0.92, SAD 0.84 and 0.84, HOG 0.85 and 0.89; intervals overlap. Numbers below. |
 | Time per frame against the number of keyframes | Run on a CPU for 100, 1,000 and 10,000 keyframes: SAD, HOG and the gate's forward pass on the software backend. Numbers below. |
-| Board in one command | Ready, not run on hardware: `bash run_board_all.sh` (GardensPoint folds A and B, COLD second protocol splits A and B). The four gates map and their software runs match the stored results. See `BOARD_CHECKLIST.md`. |
+| Board in one command | Ready, not run on hardware: `bash run_board_all.sh` (GardensPoint folds A and B, COLD second protocol splits A and B, St Lucia several views split A). The five gates map and their software runs match the stored results. See `BOARD_CHECKLIST.md`. |
 | `RESULTS_SUMMARY.md` | One table per dataset, each number marked software backend or board; board numbers say "not measured". |
 | Graded perturbation on KITTI | Run on 05 and 06. **Not run on 00** (stopped after 4 of 26 conditions to save time). |
 | `gate.py`, `on_chip.py`, `fit_check.py` (first round) | Unchanged. |
@@ -180,7 +187,7 @@ this file comes from the Akida **software backend** on a CPU.
 | `stlucia_mv_eval.py` | St Lucia with several views per keyframe: the gate against SAD and HOG with the same training views, per traverse and pooled. |
 | `run_stlucia_mv.sh` | The St Lucia multi-view commands in order. |
 | `scaling_timing.py` | Time per frame of SAD, HOG and the gate's forward pass for 100, 1,000 and 10,000 keyframes. |
-| `board_runs.py` | The four gates that go on the board: check that they map, run them in software against the stored results, run them on the board. |
+| `board_runs.py` | The five gates that go on the board: check that they map, run them in software against the stored results, run them on the board. |
 | `compare_board.py` | Board run against its software dry run, frame by frame: correlation and largest difference of the raw scores. |
 | `run_board_all.sh` | Everything that needs the board, in one command. |
 | `BOARD_CHECKLIST.md` | Commands, runtime, expected files and what to check when a step fails, for the board and for the GPU. |
@@ -188,7 +195,7 @@ this file comes from the Akida **software backend** on a CPU.
 | `requirements.lock.txt` | Every package with its exact version (Python 3.11, Linux x86_64). `requirements.txt` has the top-level pins only. |
 | `get_data.sh` | Downloads GardensPoint, COLD and St Lucia into `data/`. |
 | `check_data.py` | Confirms that every data folder is there with its number of frames. |
-| `confirm_setup.sh` | Confirms that this machine gives the stored software-backend numbers: self-test, the four board gates, and on request the result tables again. |
+| `confirm_setup.sh` | Confirms that this machine gives the stored software-backend numbers: self-test, the five board gates, and on request the result tables again. |
 | `make_summary.py` | Writes `RESULTS_SUMMARY.md` from the stored result files. |
 | `RESULTS_SUMMARY.md` | One table per dataset; each number marked software backend or board; "not measured" where there is none. |
 | `run_gardens.sh` | The GardensPoint commands in order: reproduction check, three seeds per fold, pretrained repeats, `gardens_eval.py`. |
@@ -1609,7 +1616,7 @@ Without poses the relocalization trigger counts frames (`relocalize: frames`).
 
 ### 10. With the board connected: pre-flight checklist
 
-The four board runs of GardensPoint and COLD in one command: step 18 and
+The five board runs of GardensPoint, COLD and St Lucia in one command: step 18 and
 `BOARD_CHECKLIST.md`. This step is the longer, KITTI-based checklist.
 
 Nothing in this step has run on hardware. The expected outputs marked "unknown"
@@ -2045,14 +2052,18 @@ Not run on hardware. `BOARD_CHECKLIST.md` has every command, the expected
 files and what to check when a step fails.
 
 ```bash
-python board_runs.py check        # the four gates load and map: 4 neural processors each (no board needed)
-python board_runs.py software     # the four gates through hil_run.py on the software backend, against the stored results
-bash run_board_all.sh             # with the board: check_board.py, the four board runs, the energy reports
+python board_runs.py check        # the five gates load and map: 4 neural processors each (no board needed)
+python board_runs.py software     # the five gates through hil_run.py on the software backend, against the stored results
+bash run_board_all.sh             # with the board: check_board.py, the five board runs, the energy reports
 ```
 
-The four runs are GardensPoint folds A and B (the draft's saved models) and
+The five runs are GardensPoint folds A and B (the draft's saved models),
 COLD second protocol splits A and B (setting `all`, seed 0, query
-`seq1_cloudy3`); the list is `board_runs:` in `config.yaml`. Each board run
+`seq1_cloudy3`) and St Lucia with several views, split A (seed 0, query
+traverse `100909_0845`); the list is `board_runs:` in `config.yaml`. The St
+Lucia query is 7 separate pieces of the drive (1041 frames): `hil_run.py`
+starts the 5-frame mean again at each piece, as `stlucia_mv_eval.py` does,
+and counts no distance for the jump between two pieces. Each board run
 takes its threshold from its software dry run, reads the idle power before
 the first inference, logs per frame the raw score, the time of the
 `predict()` call and the power, and writes to `runs/v2/board_<name>/`.
@@ -2060,12 +2071,18 @@ the first inference, logs per frame the raw score, the time of the
 Without a device, `run_board_all.sh` and `hil_run.py --backend board` stop
 with a message; nothing falls back to the software backend.
 
-Checked here: the four gates map (4 of 78 processors, `MapMode.Minimal`); the
-four software runs give the stored numbers (largest score difference 0.0,
+Checked here: the five gates map (4 of 78 processors, `MapMode.Minimal`); the
+five software runs give the stored numbers (largest score difference 0.0,
 same AUROC, same oracle threshold and wakes for GardensPoint); the board
 branch runs with a **simulated** device and its energy arithmetic matches a
 hand calculation (no number from that is a measurement); `salad_measure.py`
-runs on a CPU for GardensPoint and COLD.
+runs on a CPU for GardensPoint, COLD and St Lucia with several views.
+
+The St Lucia dry run (`runs/v3/dry_stlucia_mv_A/`, software backend): 1041
+frames in 7 pieces, AUROC 0.80 [0.68-0.91], the same value and interval as
+seed 0 on 08:45 in `stlucia_mv_eval.py`; oracle threshold 5.1862; 736 wakes
+for a low score and 4 for relocalization, 71% of the frames; false-wake rate
+0.64 at 90% detected.
 
 After the board runs, `python make_summary.py` rewrites `RESULTS_SUMMARY.md`
 with the measured board numbers.
@@ -2113,7 +2130,7 @@ Run on the software backend:
 - COLD, second protocol: `get_cold.sh` on five more runs (two of the extended path, two of Freiburg part B, one of Saarbruecken), `cold2_check.py` (leakage test passes for both splits), `train_gate.py --dataset cold2 --scale-steps` for splits A and B, settings 1, all and all_notmap, seeds 0, 1, 2, and `cold2_eval.py`.
 - St Lucia with several views per keyframe: `stlucia_mv_check.py` (leakage test passes for both splits), `train_gate.py --dataset stlucia_mv --scale-steps` for splits A and B with seeds 0, 1, 2, `stlucia_mv_eval.py`. Run once.
 - `scaling_timing.py` for 100, 1,000 and 10,000 keyframes.
-- Board readiness: `board_runs.py check`, `board_runs.py software` (four runs match the stored results), `hil_run.py` on the software backend for COLD second protocol (also with the class "not in the map"), the board branch of `hil_run.py` and `energy_report.py` with a **simulated** device (no number from that is a measurement), `run_board_all.sh` without a board (stops at step 1 with the message), `salad_measure.py --device cpu --size 126` with `--limit 20` on COLD split A and `--limit 10` on GardensPoint fold A.
+- Board readiness: `board_runs.py check`, `board_runs.py software` (five runs match the stored results; the fifth, St Lucia with several views split A, was added last, with `hil_run.py --dataset stlucia_mv`), `hil_run.py` on the software backend for COLD second protocol (also with the class "not in the map"), the board branch of `hil_run.py` and `energy_report.py` with a **simulated** device (no number from that is a measurement), `run_board_all.sh` without a board (stops at step 1 with the message), `salad_measure.py --device cpu --size 126` with `--limit 20` on COLD split A and `--limit 10` on GardensPoint fold A.
 - First version (kept in `runs/v1/`): `gate.py` and `fit_check.py` unchanged, `prep_kitti.py`, `add_keyframe.py`, `salad_measure.py` on a CPU at 126 and 322, `hil_run.py` on a folder and a video.
 
 Not run, with the reason:
@@ -2132,7 +2149,7 @@ Not run, with the reason:
 - St Lucia beyond what is listed above: the other six traverses, the route after the first 4 km, the calibrated threshold, `hil_run.py`, energy.
 - COLD beyond what is listed above: the Ljubljana laboratory, the other runs of the extended path, a third split of the rooms, three cloudy views alone, the pretrained gate, the VPRTempo-style gate, SALAD, the calibrated threshold, `hil_run.py`, energy.
 - St Lucia with several views beyond what is listed above: one view per keyframe with the same labels, a class "not in the map", other segment lengths, the pretrained gate, the VPRTempo-style gate, SALAD, the calibrated threshold, `hil_run.py`, the other six traverses.
-- `run_board_all.sh` with a board, and `salad_measure.py` on a GPU for the four board sequences: no board, no GPU.
+- `run_board_all.sh` with a board, and `salad_measure.py` on a GPU for the five board sequences: no board, no GPU.
 - Gates trained with 1,000 or 10,000 keyframes: the timing test uses untrained weights.
 - 7-Scenes: reachable, not used (no change of light between its sequences).
 - Nordland.
@@ -2176,3 +2193,4 @@ Not run, with the reason:
 14. **COLD, second protocol**: training runs cloudy1, cloudy2, night1, night2, sunny1, sunny2, sunny3; held-out runs cloudy3, night3, sunny4; split A leaves out the stairs area and the toilet, split B the printer area and the two-person office; extended runs `seq2_cloudy1` and `seq2_sunny1`; a frame of the extended path in a mapped room within 1.5 m of a keyframe position counts as known; the class "not in the map" comes from Freiburg part B and Saarbruecken at night; the gate with the class is scored by the margin between the best keyframe output and the class output.
 15. **St Lucia, several views**: route cut at 3200 m (after 3300 m the drive repeats its first 600 m); segments of 200 m; three segments not in the map per split (A: 2, 7, 12; B: 4, 9, 14); every other segment held out from one traverse in turn; a held-out frame must be at least 10 m from the training images of its own traverse; no class "not in the map"; 3 seeds.
 16. **Board runs**: for COLD the gate trained with all runs (setting `all`), seed 0, query `seq1_cloudy3`, so the score is the largest output as on GardensPoint; oracle threshold from the software dry run for all four; new result folders go to `runs/v3/`, except the board runs, which go to `runs/v2/board_<name>/`.
+17. **St Lucia on the board**: one gate, split A, seed 0; query traverse `100909_0845`, the protocol's default query (the reference traverse, the one with the most query frames). Its software result is the lowest of the three seeds on that traverse (0.80 against 0.90 and 0.92). Another seed or traverse is one line in `board_runs:` of `config.yaml`, followed by `python board_runs.py software`.

@@ -16,7 +16,7 @@ It runs steps 1 to 5 below in order and stops at the first one that fails.
 If no device is found it stops at step 1 with a message. It never falls back
 to the software backend.
 
-Four board runs:
+Five board runs:
 
 | Name | Gate | Sequence | Threshold from |
 |---|---|---|---|
@@ -24,27 +24,32 @@ Four board runs:
 | `gardens_B` | `draft_reference/gate_B.fbz` (100 keyframes) | GardensPoint `day_right`, 200 frames | `runs/v2/dry_gardens_B/results.json` |
 | `cold2_A` | `runs/v2/cold2_A_all/seed0/gate.fbz` (119 keyframes) | COLD `seq1_cloudy3`, 836 frames | `runs/v3/dry_cold2_A/results.json` |
 | `cold2_B` | `runs/v2/cold2_B_all/seed0/gate.fbz` (117 keyframes) | COLD `seq1_cloudy3`, 836 frames | `runs/v3/dry_cold2_B/results.json` |
+| `stlucia_mv_A` | `runs/v3/stlucia_mv_A/seed0/gate.fbz` (437 keyframes) | St Lucia several views, split A, traverse `100909_0845`, 1041 frames in 7 pieces | `runs/v3/dry_stlucia_mv_A/results.json` |
 
 The list is `board_runs:` in `config.yaml`. The COLD gates are the ones trained
 with all training runs (setting `all`), seed 0: their score is the largest
-output, the same code path as GardensPoint. All four thresholds are **oracle**
-thresholds of the software dry run (no calibration split): use the board runs
-for energy, speed and board-against-software agreement, not for the false-wake
-rate.
+output, the same code path as GardensPoint. The St Lucia gate is split A,
+seed 0, on the protocol's default query traverse; its query is 7 separate
+pieces of the drive and the 5-frame mean starts again at each piece. On the
+software backend it is the weakest of the five (AUROC 0.80, wakes on 71% of
+the frames). All five thresholds are **oracle** thresholds of the software
+dry run (no calibration split): use the board runs for energy, speed and
+board-against-software agreement, not for the false-wake rate.
 
 ## Step 0. Before plugging in the board (once per machine)
 
 ```bash
 bash setup_env.sh                 # .venv from requirements.lock.txt, then selftest.py: 1 to 2 minutes
-bash get_data.sh gardens cold     # GardensPoint (32 MB) and the 15 COLD runs (434 MB kept): about 21 minutes
-python check_data.py gardens cold # last line: DATA OK
+bash get_data.sh                  # GardensPoint (32 MB), 15 COLD runs (434 MB kept), 4 St Lucia traverses (221 MB kept): about 22 minutes
+python check_data.py              # last line: DATA OK
 ```
 
-The board runs read GardensPoint and ten COLD runs (the reference run, the
-seven training runs and the query run are among them). `HANDOFF.md` has the
+The board runs read GardensPoint, ten COLD runs (the reference run, the
+seven training runs and the query run are among them) and the four St Lucia
+traverses (the protocol reads all four). `HANDOFF.md` has the
 sizes, the folder layout and what to do when a download fails.
 
-Expected: `data/gardenspoint/day_left/Image000.jpg`, `data/cold/seq1_cloudy3/frames.csv`.
+Expected: `data/gardenspoint/day_left/Image000.jpg`, `data/cold/seq1_cloudy3/frames.csv`, `data/stlucia/100909_0845/frames.csv`.
 
 ## Step 1. The board is visible
 
@@ -64,7 +69,7 @@ If it fails:
   Every energy field will say `not measured`. Speed and agreement are still
   measured.
 
-## Step 2. The four gates load and map
+## Step 2. The five gates load and map
 
 ```bash
 python board_runs.py check
@@ -79,6 +84,7 @@ Runtime: about 10 seconds. No board needed. Result here (AKD1000 device model,
 | `gardens_B` | 100 | 4 of 78 |
 | `cold2_A` | 119 | 4 of 78 |
 | `cold2_B` | 117 | 4 of 78 |
+| `stlucia_mv_A` | 437 | 4 of 78 |
 
 If it fails: `MISSING` means the file is not in the checkout (`git pull`,
 `git status`). `FAILED` prints the error of `akida.Model` or of the mapping.
@@ -89,10 +95,10 @@ If it fails: `MISSING` means the file is not in the checkout (`git pull`,
 python board_runs.py software
 ```
 
-Runtime: under 1 minute. `run_board_all.sh` skips it when the four dry runs
+Runtime: under 1 minute (28 s here). `run_board_all.sh` skips it when the five dry runs
 are already there (they are in the repository). Run it by hand to confirm
 that this machine reproduces the stored numbers before the board is used.
-Expected last lines: four times `MATCH`, largest score difference 0.0.
+Expected last lines: five times `MATCH`, largest score difference 0.0.
 Result here:
 
 | Run | Frames | AUROC (stored) | Oracle threshold (stored) | Wakes (stored) | Largest score difference |
@@ -101,12 +107,15 @@ Result here:
 | `gardens_B` | 200 | 0.8805 (0.8805) | 5.1086 (5.1086) | 112 (112) | 0.0 |
 | `cold2_A` | 836 | 0.9944 (0.9944) | 2.5485 | 165 | 0.0 |
 | `cold2_B` | 836 | 0.8984 (0.8984) | 5.9963 | 410 | 0.0 |
+| `stlucia_mv_A` | 1041 | 0.8033 (0.8033) | 5.1862 | 740 (736 for a low score, 4 for relocalization) | 0.0 |
 
 GardensPoint is compared with the dry runs stored in `runs/v2/dry_gardens_*`
 (written to `runs/v3/swcheck_gardens_*`, the stored ones are not touched).
 COLD is compared with the per-frame scores saved by `cold2_eval.py`
 (`runs/v2/cold2/scores_<split>.npz`); its dry run is written to
-`runs/v3/dry_cold2_<split>`.
+`runs/v3/dry_cold2_<split>`. St Lucia is compared with the per-frame scores
+saved by `stlucia_mv_eval.py` (`runs/v3/stlucia_mv/scores_A.npz`); its dry
+run is written to `runs/v3/dry_stlucia_mv_A`.
 
 If it fails: `frames.csv not found` or `No such file` means the data of step 0
 is missing. `MISMATCH` means this machine gives other scores than the stored
@@ -114,7 +123,7 @@ ones: check the package versions (`pip freeze | grep -i -E "akida|cnn2snn|quanti
 against `requirements.lock.txt`) and that the images were extracted with
 `get_cold.sh` of this repository.
 
-## Step 4. The four runs on the board
+## Step 4. The five runs on the board
 
 ```bash
 python board_runs.py board
@@ -138,8 +147,9 @@ What one run does, in order:
    (`board: power_repeats`).
 6. `compare_board.py` compares the per-frame scores with the dry run.
 
-Runtime: the replay alone takes 20 s per GardensPoint run and 84 s per COLD
-run (frame count divided by 10 fps), plus 3 s of idle reading. The time of
+Runtime: the replay alone takes 20 s per GardensPoint run, 84 s per COLD
+run and 104 s for the St Lucia run (frame count divided by 10 fps), plus 3 s
+of idle reading each. The time of
 parts 4 and 5 on the board is not known: it was never run on a board.
 
 Expected files in each `runs/v2/board_<name>/`:
@@ -195,7 +205,7 @@ If it fails:
 ## Step 5. Energy reports
 
 ```bash
-for N in gardens_A gardens_B cold2_A cold2_B; do
+for N in gardens_A gardens_B cold2_A cold2_B stlucia_mv_A; do
   python energy_report.py --gate-run runs/v2/board_$N --out runs/v2/board_$N
 done
 ```
@@ -207,8 +217,8 @@ descriptor, for the energy per detected event and for the utility criterion.
 ## Step 6. The heavy descriptor on a GPU machine
 
 `salad_measure.py` was run here on a CPU only (`--device cpu --size 126
---limit 20` on COLD split A and `--limit 10` on GardensPoint fold A, with the
-real SALAD checkpoint): the script runs to the end and writes
+--limit 20` on COLD split A, `--limit 10` on GardensPoint fold A and on St
+Lucia split A, with the real SALAD checkpoint): the script runs to the end and writes
 `salad_results.json` with `energy: not measured: no GPU`. The GPU path (power
 read from the NVIDIA driver) was never run.
 
@@ -223,6 +233,7 @@ python3 -m venv .venv-gpu
 .venv-gpu/bin/python salad_measure.py --salad-repo ../salad --dataset gardens --fold B --query day_right   --out runs/v2/salad_gardens_B
 .venv-gpu/bin/python salad_measure.py --salad-repo ../salad --dataset cold2   --fold A --query seq1_cloudy3 --out runs/v2/salad_cold2_A
 .venv-gpu/bin/python salad_measure.py --salad-repo ../salad --dataset cold2   --fold B --query seq1_cloudy3 --out runs/v2/salad_cold2_B
+.venv-gpu/bin/python salad_measure.py --salad-repo ../salad --dataset stlucia_mv --fold A --query 100909_0845 --out runs/v2/salad_stlucia_mv_A
 ```
 
 The first run downloads the SALAD checkpoint (352 MB, GitHub release) and the
@@ -245,7 +256,7 @@ Then copy `runs/v2/salad_*` next to the board runs and make the full reports
 (energy per detected event and the utility criterion):
 
 ```bash
-for N in gardens_A gardens_B cold2_A cold2_B; do
+for N in gardens_A gardens_B cold2_A cold2_B stlucia_mv_A; do
   python energy_report.py --gate-run runs/v2/board_$N --salad runs/v2/salad_$N --out runs/v2/board_$N
   python energy_report.py --gate-run runs/v2/board_$N --salad runs/v2/salad_$N --above-idle --out runs/v2/board_$N/above_idle
 done

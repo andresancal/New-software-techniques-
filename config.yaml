@@ -90,11 +90,12 @@ board:
   power_repeats: 5           # passes over the sequence for the power statistics, as in on_chip.py
   idle_seconds: 3            # before the first inference the power is read this long with nothing running (the idle floor)
 
-board_runs:                  # the four runs of run_board_all.sh. dry_run: the software run the threshold is taken from
+board_runs:                  # the five runs of run_board_all.sh. dry_run: the software run the threshold is taken from
   gardens_A: {args: "--dataset gardens --fold A --query day_right", model: draft_reference/gate_A.fbz, dry_run: runs/v2/dry_gardens_A}
   gardens_B: {args: "--dataset gardens --fold B --query day_right", model: draft_reference/gate_B.fbz, dry_run: runs/v2/dry_gardens_B}
   cold2_A: {args: "--dataset cold2 --fold A --views all --query seq1_cloudy3", model: runs/v2/cold2_A_all/seed0/gate.fbz, dry_run: runs/v3/dry_cold2_A}
   cold2_B: {args: "--dataset cold2 --fold B --views all --query seq1_cloudy3", model: runs/v2/cold2_B_all/seed0/gate.fbz, dry_run: runs/v3/dry_cold2_B}
+  stlucia_mv_A: {args: "--dataset stlucia_mv --fold A --query 100909_0845", model: runs/v3/stlucia_mv_A/seed0/gate.fbz, dry_run: runs/v3/dry_stlucia_mv_A}
 
 pretrained:
   input: 224                 # BrainChip's pretrained edge model is AkidaNet 0.5 at 224x224
