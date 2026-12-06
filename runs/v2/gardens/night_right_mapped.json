@@ -1,0 +1,357 @@
+{
+ "query": "night_right",
+ "gates": {
+  "akida": {
+   "label": "Akida gate, 96x64, trained from scratch",
+   "folds": {
+    "A": [
+     {
+      "auroc": 0.6997,
+      "interval95": [
+       0.4420833333333333,
+       0.9345
+      ],
+      "auroc_single_frame": 0.6599,
+      "false_wake_rate_oracle": 0.51,
+      "threshold_oracle": 9.029860877990725,
+      "draft_false_wake_rate_at_90": 0.9,
+      "recall1_within_2": 0.06
+     },
+     {
+      "auroc": 0.7093,
+      "interval95": [
+       0.551845,
+       0.8712408333333332
+      ],
+      "auroc_single_frame": 0.63455,
+      "false_wake_rate_oracle": 0.69,
+      "threshold_oracle": 5.253623962402345,
+      "draft_false_wake_rate_at_90": 0.64,
+      "recall1_within_2": 0.11
+     },
+     {
+      "auroc": 0.6039,
+      "interval95": [
+       0.39576041666666667,
+       0.8224345238095239
+      ],
+      "auroc_single_frame": 0.5688,
+      "false_wake_rate_oracle": 0.7,
+      "threshold_oracle": 8.104065322875977,
+      "draft_false_wake_rate_at_90": 0.93,
+      "recall1_within_2": 0.06
+     }
+    ],
+    "B": [
+     {
+      "auroc": 0.36989999999999995,
+      "interval95": [
+       0.23423809523809522,
+       0.48877999999999994
+      ],
+      "auroc_single_frame": 0.39874999999999994,
+      "false_wake_rate_oracle": 1.0,
+      "threshold_oracle": 9.596031608581544,
+      "draft_false_wake_rate_at_90": 0.98,
+      "recall1_within_2": 0.08
+     },
+     {
+      "auroc": 0.45940000000000003,
+      "interval95": [
+       0.27575,
+       0.6322499999999998
+      ],
+      "auroc_single_frame": 0.49584999999999996,
+      "false_wake_rate_oracle": 0.86,
+      "threshold_oracle": 5.14606017589569,
+      "draft_false_wake_rate_at_90": 0.9,
+      "recall1_within_2": 0.09
+     },
+     {
+      "auroc": 0.5353,
+      "interval95": [
+       0.2811666666666667,
+       0.7692499999999998
+      ],
+      "auroc_single_frame": 0.5283,
+      "false_wake_rate_oracle": 0.92,
+      "threshold_oracle": 5.291668043136597,
+      "draft_false_wake_rate_at_90": 0.9,
+      "recall1_within_2": 0.11
+     }
+    ]
+   }
+  },
+  "akida_draft": {
+   "label": "Akida gate, the draft's saved model (one run)",
+   "folds": {
+    "A": [
+     {
+      "auroc": 0.6804,
+      "interval95": [
+       0.46109523809523806,
+       0.8891699999999998
+      ],
+      "auroc_single_frame": 0.65535,
+      "false_wake_rate_oracle": 0.57,
+      "threshold_oracle": 8.300508356094362,
+      "draft_false_wake_rate_at_90": 0.86,
+      "recall1_within_2": 0.08
+     }
+    ],
+    "B": [
+     {
+      "auroc": 0.43110000000000004,
+      "interval95": [
+       0.21372333333333335,
+       0.6560533333333334
+      ],
+      "auroc_single_frame": 0.4653,
+      "false_wake_rate_oracle": 0.86,
+      "threshold_oracle": 6.936009798049928,
+      "draft_false_wake_rate_at_90": 1.0,
+      "recall1_within_2": 0.08
+     }
+    ]
+   }
+  },
+  "sad": {
+   "label": "SAD on 64x32 grey",
+   "folds": {
+    "A": [
+     {
+      "auroc": 0.45580000000000004,
+      "interval95": [
+       0.30958952380952376,
+       0.606547619047619
+      ],
+      "auroc_single_frame": 0.4646,
+      "false_wake_rate_oracle": 0.91,
+      "threshold_oracle": -0.924851541519165,
+      "draft_false_wake_rate_at_90": 0.95,
+      "recall1_within_2": 0.18
+     }
+    ],
+    "B": [
+     {
+      "auroc": 0.542,
+      "interval95": [
+       0.3288511904761905,
+       0.7828541666666666
+      ],
+      "auroc_single_frame": 0.507,
+      "false_wake_rate_oracle": 1.0,
+      "threshold_oracle": -0.9307187354564667,
+      "draft_false_wake_rate_at_90": 0.97,
+      "recall1_within_2": 0.07
+     }
+    ]
+   }
+  },
+  "lowres_hog": {
+   "label": "Low-resolution descriptor distance, HOG 64x32",
+   "folds": {
+    "A": [
+     {
+      "auroc": 0.5717,
+      "interval95": [
+       0.2656190476190476,
+       0.8494285714285712
+      ],
+      "auroc_single_frame": 0.5795,
+      "false_wake_rate_oracle": 0.83,
+      "threshold_oracle": 0.6904698610305786,
+      "draft_false_wake_rate_at_90": 0.72,
+      "recall1_within_2": 0.24
+     }
+    ],
+    "B": [
+     {
+      "auroc": 0.5345,
+      "interval95": [
+       0.29009970238095234,
+       0.7577291666666667
+      ],
+      "auroc_single_frame": 0.5028,
+      "false_wake_rate_oracle": 0.79,
+      "threshold_oracle": 0.70284854054451,
+      "draft_false_wake_rate_at_90": 0.95,
+      "recall1_within_2": 0.14
+     }
+    ]
+   }
+  },
+  "vprtempo": {
+   "label": "VPRTempo-style network",
+   "folds": {
+    "A": [
+     {
+      "auroc": 0.6317,
+      "interval95": [
+       0.37632000000000004,
+       0.8706488095238093
+      ],
+      "auroc_single_frame": 0.5561999999999999,
+      "false_wake_rate_oracle": 0.97,
+      "threshold_oracle": 0.0471916443250296,
+      "draft_false_wake_rate_at_90": 0.58,
+      "recall1_within_2": 0.08
+     },
+     {
+      "auroc": 0.504,
+      "interval95": [
+       0.3301904761904762,
+       0.6978025000000001
+      ],
+      "auroc_single_frame": 0.496,
+      "false_wake_rate_oracle": 0.91,
+      "threshold_oracle": 0.016935215027164628,
+      "draft_false_wake_rate_at_90": 0.9,
+      "recall1_within_2": 0.08
+     },
+     {
+      "auroc": 0.6278999999999999,
+      "interval95": [
+       0.3988333333333334,
+       0.8719638095238096
+      ],
+      "auroc_single_frame": 0.5667,
+      "false_wake_rate_oracle": 0.94,
+      "threshold_oracle": 0.00904811704489943,
+      "draft_false_wake_rate_at_90": 0.76,
+      "recall1_within_2": 0.13
+     }
+    ],
+    "B": [
+     {
+      "auroc": 0.45370000000000005,
+      "interval95": [
+       0.3312866666666667,
+       0.5810952380952381
+      ],
+      "auroc_single_frame": 0.4551,
+      "false_wake_rate_oracle": 0.99,
+      "threshold_oracle": 0.03224101463704835,
+      "draft_false_wake_rate_at_90": 0.93,
+      "recall1_within_2": 0.07
+     },
+     {
+      "auroc": 0.5686,
+      "interval95": [
+       0.4180233333333333,
+       0.7185399999999998
+      ],
+      "auroc_single_frame": 0.5415,
+      "false_wake_rate_oracle": 0.99,
+      "threshold_oracle": 0.0387140287046917,
+      "draft_false_wake_rate_at_90": 0.84,
+      "recall1_within_2": 0.09
+     },
+     {
+      "auroc": 0.5736000000000001,
+      "interval95": [
+       0.42726,
+       0.7490224999999999
+      ],
+      "auroc_single_frame": 0.5305,
+      "false_wake_rate_oracle": 0.8,
+      "threshold_oracle": 0.04879135421273735,
+      "draft_false_wake_rate_at_90": 0.82,
+      "recall1_within_2": 0.03
+     }
+    ]
+   }
+  },
+  "akida_pretrained_224": {
+   "label": "Akida gate, pretrained backbone + on-chip learning, 224x224 (repeats, no seed)",
+   "folds": {
+    "A": [
+     {
+      "auroc": 0.7435,
+      "interval95": [
+       0.45101041666666664,
+       0.9665937499999998
+      ],
+      "auroc_single_frame": 0.7049000000000001,
+      "false_wake_rate_oracle": 0.63,
+      "threshold_oracle": 31.620000000000005,
+      "draft_false_wake_rate_at_90": 0.84,
+      "recall1_within_2": 0.34
+     },
+     {
+      "auroc": 0.7329000000000002,
+      "interval95": [
+       0.441155,
+       0.9566443452380953
+      ],
+      "auroc_single_frame": 0.6980999999999999,
+      "false_wake_rate_oracle": 0.62,
+      "threshold_oracle": 31.8,
+      "draft_false_wake_rate_at_90": 0.85,
+      "recall1_within_2": 0.38
+     },
+     {
+      "auroc": 0.7257999999999999,
+      "interval95": [
+       0.4416775,
+       0.9528566666666667
+      ],
+      "auroc_single_frame": 0.6933,
+      "false_wake_rate_oracle": 0.61,
+      "threshold_oracle": 31.460000000000004,
+      "draft_false_wake_rate_at_90": 0.87,
+      "recall1_within_2": 0.4
+     }
+    ],
+    "B": [
+     {
+      "auroc": 0.57425,
+      "interval95": [
+       0.29705158730158737,
+       0.8109122023809523
+      ],
+      "auroc_single_frame": 0.56075,
+      "false_wake_rate_oracle": 0.75,
+      "threshold_oracle": 31.220000000000002,
+      "draft_false_wake_rate_at_90": 0.87,
+      "recall1_within_2": 0.22
+     },
+     {
+      "auroc": 0.5710500000000001,
+      "interval95": [
+       0.2918357142857143,
+       0.8073392857142855
+      ],
+      "auroc_single_frame": 0.5559000000000001,
+      "false_wake_rate_oracle": 0.74,
+      "threshold_oracle": 31.020000000000003,
+      "draft_false_wake_rate_at_90": 0.89,
+      "recall1_within_2": 0.23
+     },
+     {
+      "auroc": 0.5729500000000001,
+      "interval95": [
+       0.29684226190476193,
+       0.8092708333333333
+      ],
+      "auroc_single_frame": 0.5626,
+      "false_wake_rate_oracle": 0.75,
+      "threshold_oracle": 31.6,
+      "draft_false_wake_rate_at_90": 0.89,
+      "recall1_within_2": 0.21
+     }
+    ]
+   }
+  }
+ },
+ "akida_above": {
+  "A": {
+   "sad": false,
+   "lowres_hog": false
+  },
+  "B": {
+   "sad": false,
+   "lowres_hog": false
+  }
+ }
+}

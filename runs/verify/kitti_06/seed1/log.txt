@@ -1,0 +1,26 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796283864.160622     333 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796283864.164404     333 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1796283864.174285     333 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796283864.174307     333 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796283864.174309     333 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796283864.174310     333 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+kitti_06: 106 keyframes, 551 query frames, 270 known, 184 new
+WARNING:tensorflow:AutoGraph could not transform <function dataset.<locals>.<lambda> at 0x7f67dd1a6660> and will run it as-is.
+Please report this to the TensorFlow team. When filing the bug, set the verbosity to 10 (on Linux, `export AUTOGRAPH_VERBOSITY=10`) and attach the full output.
+Cause: 'NoneType' object has no attribute '__dict__'
+To silence this warning, decorate the function with @tf.autograph.experimental.do_not_convert
+W0000 00:00:1796283872.164908     333 op_level_cost_estimator.cc:699] Error in PredictCost() for the op: op: "CropAndResize" attr { key: "T" value { type: DT_FLOAT } } attr { key: "extrapolation_value" value { f: 0 } } attr { key: "method" value { s: "bilinear" } } inputs { dtype: DT_FLOAT shape { dim { size: -9 } dim { size: 96 } dim { size: 144 } dim { size: 3 } } } inputs { dtype: DT_FLOAT shape { dim { size: -2 } dim { size: 4 } } } inputs { dtype: DT_INT32 shape { dim { size: -2 } } } inputs { dtype: DT_INT32 shape { dim { size: 2 } } value { dtype: DT_INT32 tensor_shape { dim { size: 2 } } tensor_content: "@\000\000\000`\000\000\000" } } device { type: "CPU" vendor: "GenuineIntel" model: "109" frequency: 2300 num_cores: 4 environment { key: "cpu_instruction_set" value: "AVX SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2" } environment { key: "eigen" value: "3.4.90" } l1_cache_size: 49152 l2_cache_size: 2097152 l3_cache_size: 528482304 memory_size: 268435456 } outputs { dtype: DT_FLOAT shape { dim { size: -2 } dim { size: 64 } dim { size: 96 } dim { size: 3 } } }
+1/3 [=========>....................] - ETA: 0s3/3 [==============================] - 0s 10ms/step
+WARNING:tensorflow:AutoGraph could not transform <function dataset.<locals>.<lambda> at 0x7f685d9a9d00> and will run it as-is.
+Please report this to the TensorFlow team. When filing the bug, set the verbosity to 10 (on Linux, `export AUTOGRAPH_VERBOSITY=10`) and attach the full output.
+Cause: 'NoneType' object has no attribute '__dict__'
+To silence this warning, decorate the function with @tf.autograph.experimental.do_not_convert
+W0000 00:00:1796284100.174574     333 op_level_cost_estimator.cc:699] Error in PredictCost() for the op: op: "CropAndResize" attr { key: "T" value { type: DT_FLOAT } } attr { key: "extrapolation_value" value { f: 0 } } attr { key: "method" value { s: "bilinear" } } inputs { dtype: DT_FLOAT shape { dim { size: -9 } dim { size: 96 } dim { size: 144 } dim { size: 3 } } } inputs { dtype: DT_FLOAT shape { dim { size: -2 } dim { size: 4 } } } inputs { dtype: DT_INT32 shape { dim { size: -2 } } } inputs { dtype: DT_INT32 shape { dim { size: 2 } } value { dtype: DT_INT32 tensor_shape { dim { size: 2 } } tensor_content: "@\000\000\000`\000\000\000" } } device { type: "CPU" vendor: "GenuineIntel" model: "109" frequency: 2300 num_cores: 4 environment { key: "cpu_instruction_set" value: "AVX SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2" } environment { key: "eigen" value: "3.4.90" } l1_cache_size: 49152 l2_cache_size: 2097152 l3_cache_size: 528482304 memory_size: 268435456 } outputs { dtype: DT_FLOAT shape { dim { size: -2 } dim { size: 64 } dim { size: 96 } dim { size: 3 } } }
+| gate | AUROC (5-frame mean) | false wakes at 90% of revisits | energy per detected revisit (mJ) | recall1 within 2 | AUROC (single frame) |
+|---|---|---|---|---|---|
+| float | 0.94 | 0.16 | not measured | 0.99 | 0.91 |
+| Keras 4-bit | 0.94 | 0.16 | not measured | 0.98 | 0.90 |
+| Akida | 0.94 | 0.20 | not measured | 0.99 | 0.90 |
+Akida against Keras 4-bit: output correlation 0.9984, top-1 agreement 0.887
+processors (Minimal): {'processors': 4, 'sequences': 1, 'of': 78}

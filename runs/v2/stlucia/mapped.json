@@ -1,0 +1,1242 @@
+{
+ "keyframe_traverse": "100909_0845",
+ "queries": [
+  "100909_1000",
+  "100909_1210",
+  "100909_1410"
+ ],
+ "settings": {
+  "keyframe_traverse": "100909_0845",
+  "query_traverses": [
+   "100909_1000",
+   "100909_1210",
+   "100909_1410"
+  ],
+  "video_fps": 12.7,
+  "frame_stride": 2,
+  "store_size": [
+   320,
+   240
+  ],
+  "route_m": [
+   0,
+   4000
+  ],
+  "folds": {
+   "A": [
+    0,
+    2000
+   ],
+   "B": [
+    2000,
+    4000
+   ]
+  },
+  "keyframe_spacing_m": 5.0,
+  "known_radius_m": 10.0,
+  "heading_deg": 30,
+  "new_radius_m": 25.0,
+  "gps_columns": "auto"
+ },
+ "counts": {
+  "A/100909_1000": {
+   "keyframes": 340,
+   "known": 1451,
+   "new": 771,
+   "excluded": 38
+  },
+  "A/100909_1210": {
+   "keyframes": 340,
+   "known": 1419,
+   "new": 691,
+   "excluded": 29
+  },
+  "A/100909_1410": {
+   "keyframes": 340,
+   "known": 1408,
+   "new": 785,
+   "excluded": 36
+  },
+  "B/100909_1000": {
+   "keyframes": 332,
+   "known": 1427,
+   "new": 769,
+   "excluded": 64
+  },
+  "B/100909_1210": {
+   "keyframes": 332,
+   "known": 1312,
+   "new": 703,
+   "excluded": 124
+  },
+  "B/100909_1410": {
+   "keyframes": 332,
+   "known": 1502,
+   "new": 670,
+   "excluded": 57
+  }
+ },
+ "gates": {
+  "akida": {
+   "label": "Akida gate, 96x64, trained from scratch",
+   "folds": {
+    "A": {
+     "100909_1000": [
+      {
+       "auroc": 0.7342045067536946,
+       "interval95": [
+        0.6631843058486419,
+        0.8015914492953419
+       ],
+       "auroc_single_frame": 0.7115822443665578,
+       "false_wake_rate_oracle": 0.5444521019986216,
+       "threshold_oracle": 4.126584577560425,
+       "calibrated": null,
+       "recall1_within_2": 0.6181943487250172
+      },
+      {
+       "auroc": 0.8277747534908166,
+       "interval95": [
+        0.7653497480602302,
+        0.8816027496155058
+       ],
+       "auroc_single_frame": 0.7912593935395867,
+       "false_wake_rate_oracle": 0.3921433494141971,
+       "threshold_oracle": 4.864288949966431,
+       "calibrated": null,
+       "recall1_within_2": 0.7091660923501034
+      },
+      {
+       "auroc": 0.8035712210640543,
+       "interval95": [
+        0.7384026777284353,
+        0.8618513924996322
+       ],
+       "auroc_single_frame": 0.7724070612780131,
+       "false_wake_rate_oracle": 0.4569262577532736,
+       "threshold_oracle": 4.666833353042603,
+       "calibrated": null,
+       "recall1_within_2": 0.757408683666437
+      }
+     ],
+     "100909_1210": [
+      {
+       "auroc": 0.5259956615255643,
+       "interval95": [
+        0.4398198573072383,
+        0.6145137244382621
+       ],
+       "auroc_single_frame": 0.5252776817411826,
+       "false_wake_rate_oracle": 0.8195912614517266,
+       "threshold_oracle": 3.6131444454193113,
+       "calibrated": null,
+       "recall1_within_2": 0.3269908386187456
+      },
+      {
+       "auroc": 0.5633183720216332,
+       "interval95": [
+        0.4713252218008114,
+        0.6446190993993519
+       ],
+       "auroc_single_frame": 0.5547984812279902,
+       "false_wake_rate_oracle": 0.7582804792107117,
+       "threshold_oracle": 4.677021932601929,
+       "calibrated": null,
+       "recall1_within_2": 0.4728682170542636
+      },
+      {
+       "auroc": 0.5177914166740607,
+       "interval95": [
+        0.4283895902565016,
+        0.6043056740639235
+       ],
+       "auroc_single_frame": 0.5235689102515071,
+       "false_wake_rate_oracle": 0.7991543340380549,
+       "threshold_oracle": 5.167268228530884,
+       "calibrated": null,
+       "recall1_within_2": 0.4587737843551797
+      }
+     ],
+     "100909_1410": [
+      {
+       "auroc": 0.4256794658367111,
+       "interval95": [
+        0.3371245830268338,
+        0.5112723791261254
+       ],
+       "auroc_single_frame": 0.43771940141864507,
+       "false_wake_rate_oracle": 0.9453125,
+       "threshold_oracle": 3.410359683036805,
+       "calibrated": null,
+       "recall1_within_2": 0.17329545454545456
+      },
+      {
+       "auroc": 0.4272446800810655,
+       "interval95": [
+        0.3413426532164868,
+        0.5127359748676903
+       ],
+       "auroc_single_frame": 0.43939409018529246,
+       "false_wake_rate_oracle": 0.9154829545454546,
+       "threshold_oracle": 4.565026044845582,
+       "calibrated": null,
+       "recall1_within_2": 0.24360795454545456
+      },
+      {
+       "auroc": 0.6315820425593515,
+       "interval95": [
+        0.5396953536975911,
+        0.7099817207312713
+       ],
+       "auroc_single_frame": 0.609930062970469,
+       "false_wake_rate_oracle": 0.8522727272727273,
+       "threshold_oracle": 4.866353092193605,
+       "calibrated": null,
+       "recall1_within_2": 0.27698863636363635
+      }
+     ]
+    },
+    "B": {
+     "100909_1000": [
+      {
+       "auroc": 0.7061473732939784,
+       "interval95": [
+        0.6243441322967118,
+        0.7793332670253406
+       ],
+       "auroc_single_frame": 0.6829699926095558,
+       "false_wake_rate_oracle": 0.6552207428170989,
+       "threshold_oracle": 5.430794334411621,
+       "calibrated": {
+        "threshold": 4.427385005950928,
+        "detected": 0.7318007662835249,
+        "false_wake_rate": 0.42735042735042733
+       },
+       "recall1_within_2": 0.7736510161177295
+      },
+      {
+       "auroc": 0.7049454009293188,
+       "interval95": [
+        0.6157596042133532,
+        0.7821326476499669
+       ],
+       "auroc_single_frame": 0.6830533743164294,
+       "false_wake_rate_oracle": 0.7035739313244569,
+       "threshold_oracle": 6.699030895233155,
+       "calibrated": {
+        "threshold": 7.780538959503174,
+        "detected": 0.9961685823754789,
+        "false_wake_rate": 0.7844254510921178
+       },
+       "recall1_within_2": 0.8248072880168185
+      },
+      {
+       "auroc": 0.7484159753882718,
+       "interval95": [
+        0.6638381967711474,
+        0.8240338623985237
+       ],
+       "auroc_single_frame": 0.715123436820815,
+       "false_wake_rate_oracle": 0.6440084092501752,
+       "threshold_oracle": 5.30252983093262,
+       "calibrated": {
+        "threshold": 4.692740573883057,
+        "detected": 0.8199233716475096,
+        "false_wake_rate": 0.48717948717948717
+       },
+       "recall1_within_2": 0.8009810791871058
+      }
+     ],
+     "100909_1210": [
+      {
+       "auroc": 0.5486980883322347,
+       "interval95": [
+        0.4598524004494857,
+        0.6376393187639645
+       ],
+       "auroc_single_frame": 0.5424145864413836,
+       "false_wake_rate_oracle": 0.8208841463414634,
+       "threshold_oracle": 4.640543937683106,
+       "calibrated": {
+        "threshold": 4.003470664024353,
+        "detected": 0.8194130925507901,
+        "false_wake_rate": 0.7321258341277407
+       },
+       "recall1_within_2": 0.30640243902439024
+      },
+      {
+       "auroc": 0.5964420775075461,
+       "interval95": [
+        0.4988042135518591,
+        0.6814092185060668
+       ],
+       "auroc_single_frame": 0.5862050272351942,
+       "false_wake_rate_oracle": 0.7675304878048781,
+       "threshold_oracle": 5.126504364013675,
+       "calibrated": {
+        "threshold": 6.150303435325622,
+        "detected": 0.9729119638826185,
+        "false_wake_rate": 0.8455672068636797
+       },
+       "recall1_within_2": 0.3201219512195122
+      },
+      {
+       "auroc": 0.5963781094958887,
+       "interval95": [
+        0.49686890167292674,
+        0.6917562885516073
+       ],
+       "auroc_single_frame": 0.5835373443083649,
+       "false_wake_rate_oracle": 0.8894817073170732,
+       "threshold_oracle": 5.28653328418732,
+       "calibrated": {
+        "threshold": 5.211745417118072,
+        "detected": 0.8939051918735892,
+        "false_wake_rate": 0.8570066730219257
+       },
+       "recall1_within_2": 0.2972560975609756
+      }
+     ],
+     "100909_1410": [
+      {
+       "auroc": 0.5751584951408073,
+       "interval95": [
+        0.47978944988904737,
+        0.667559519513316
+       ],
+       "auroc_single_frame": 0.5612104258997953,
+       "false_wake_rate_oracle": 0.8828229027962716,
+       "threshold_oracle": 4.356386737823486,
+       "calibrated": {
+        "threshold": 4.2835120820999135,
+        "detected": 0.8829787234042553,
+        "false_wake_rate": 0.8617472434266328
+       },
+       "recall1_within_2": 0.23169107856191745
+      },
+      {
+       "auroc": 0.5859003915177773,
+       "interval95": [
+        0.49747853463056124,
+        0.6740496184336012
+       ],
+       "auroc_single_frame": 0.5725435737424727,
+       "false_wake_rate_oracle": 0.8495339547270306,
+       "threshold_oracle": 4.403001785278321,
+       "calibrated": {
+        "threshold": 5.581923742294311,
+        "detected": 0.9840425531914894,
+        "false_wake_rate": 0.9211195928753181
+       },
+       "recall1_within_2": 0.2010652463382157
+      },
+      {
+       "auroc": 0.5759673668938927,
+       "interval95": [
+        0.46889887266663915,
+        0.6795985363074594
+       ],
+       "auroc_single_frame": 0.5627740127591072,
+       "false_wake_rate_oracle": 0.9174434087882823,
+       "threshold_oracle": 4.760759477615356,
+       "calibrated": {
+        "threshold": 5.870383787155149,
+        "detected": 0.9441489361702128,
+        "false_wake_rate": 0.9558948261238338
+       },
+       "recall1_within_2": 0.2003994673768309
+      }
+     ]
+    }
+   }
+  },
+  "sad": {
+   "label": "SAD on 64x32 grey",
+   "folds": {
+    "A": {
+     "100909_1000": [
+      {
+       "auroc": 0.889835803564964,
+       "interval95": [
+        0.8386971005547402,
+        0.9308671147945369
+       ],
+       "auroc_single_frame": 0.868039484375461,
+       "false_wake_rate_oracle": 0.2605099931082012,
+       "threshold_oracle": -0.7096516728401184,
+       "calibrated": null,
+       "recall1_within_2": 0.8911095796002757
+      }
+     ],
+     "100909_1210": [
+      {
+       "auroc": 0.750613189411022,
+       "interval95": [
+        0.6747248641140418,
+        0.8256201202888137
+       ],
+       "auroc_single_frame": 0.7232458193485354,
+       "false_wake_rate_oracle": 0.5884425651867512,
+       "threshold_oracle": -0.690368926525116,
+       "calibrated": null,
+       "recall1_within_2": 0.7977448907681466
+      }
+     ],
+     "100909_1410": [
+      {
+       "auroc": 0.6108225969889982,
+       "interval95": [
+        0.5290275050029141,
+        0.7061401291950947
+       ],
+       "auroc_single_frame": 0.5988378510422698,
+       "false_wake_rate_oracle": 0.8053977272727273,
+       "threshold_oracle": -0.7041934585571289,
+       "calibrated": null,
+       "recall1_within_2": 0.6242897727272727
+      }
+     ]
+    },
+    "B": {
+     "100909_1000": [
+      {
+       "auroc": 0.8866090801311872,
+       "interval95": [
+        0.8277201618516895,
+        0.9373944058847128
+       ],
+       "auroc_single_frame": 0.8695253986146791,
+       "false_wake_rate_oracle": 0.32725998598458306,
+       "threshold_oracle": -0.6255955076217651,
+       "calibrated": {
+        "threshold": -0.5748804783821106,
+        "detected": 1.0,
+        "false_wake_rate": 0.5023741690408358
+       },
+       "recall1_within_2": 0.9236159775753329
+      }
+     ],
+     "100909_1210": [
+      {
+       "auroc": 0.7606262793602332,
+       "interval95": [
+        0.6841102198955848,
+        0.8341660069950141
+       ],
+       "auroc_single_frame": 0.7430524234118586,
+       "false_wake_rate_oracle": 0.5411585365853658,
+       "threshold_oracle": -0.6671936964988708,
+       "calibrated": {
+        "threshold": -0.6271267080307007,
+        "detected": 1.0,
+        "false_wake_rate": 0.6530028598665396
+       },
+       "recall1_within_2": 0.6775914634146342
+      }
+     ],
+     "100909_1410": [
+      {
+       "auroc": 0.596342190512153,
+       "interval95": [
+        0.5043632061552011,
+        0.6916320775791372
+       ],
+       "auroc_single_frame": 0.5847278255857862,
+       "false_wake_rate_oracle": 0.7576564580559254,
+       "threshold_oracle": -0.7030786752700805,
+       "calibrated": {
+        "threshold": -0.727882696390152,
+        "detected": 0.7579787234042553,
+        "false_wake_rate": 0.648854961832061
+       },
+       "recall1_within_2": 0.7183754993342211
+      }
+     ]
+    }
+   }
+  },
+  "lowres_hog": {
+   "label": "Low-resolution descriptor distance, HOG 64x32",
+   "folds": {
+    "A": {
+     "100909_1000": [
+      {
+       "auroc": 0.9191800279068687,
+       "interval95": [
+        0.8763728940084656,
+        0.9556524312431931
+       ],
+       "auroc_single_frame": 0.8886880643163042,
+       "false_wake_rate_oracle": 0.14679531357684356,
+       "threshold_oracle": 0.8054633140563965,
+       "calibrated": null,
+       "recall1_within_2": 0.8835286009648519
+      }
+     ],
+     "100909_1210": [
+      {
+       "auroc": 0.7902642349180901,
+       "interval95": [
+        0.7248771353933723,
+        0.8509133276025997
+       ],
+       "auroc_single_frame": 0.7451008588221256,
+       "false_wake_rate_oracle": 0.44679351656095845,
+       "threshold_oracle": 0.8129519581794739,
+       "calibrated": null,
+       "recall1_within_2": 0.7463002114164905
+      }
+     ],
+     "100909_1410": [
+      {
+       "auroc": 0.42034868992472496,
+       "interval95": [
+        0.329083061929668,
+        0.5135328825746714
+       ],
+       "auroc_single_frame": 0.43167070787492756,
+       "false_wake_rate_oracle": 0.8757102272727273,
+       "threshold_oracle": 0.8116200304031372,
+       "calibrated": null,
+       "recall1_within_2": 0.3856534090909091
+      }
+     ]
+    },
+    "B": {
+     "100909_1000": [
+      {
+       "auroc": 0.9001579240415432,
+       "interval95": [
+        0.8531823007873247,
+        0.9418474474347989
+       ],
+       "auroc_single_frame": 0.8660201774617879,
+       "false_wake_rate_oracle": 0.2529782761037141,
+       "threshold_oracle": 0.8333820128440856,
+       "calibrated": {
+        "threshold": 0.8359885692596436,
+        "detected": 0.9195402298850575,
+        "false_wake_rate": 0.25925925925925924
+       },
+       "recall1_within_2": 0.8955851436580238
+      }
+     ],
+     "100909_1210": [
+      {
+       "auroc": 0.7073208678832877,
+       "interval95": [
+        0.6270621909885666,
+        0.781413605784236
+       ],
+       "auroc_single_frame": 0.6785336363320958,
+       "false_wake_rate_oracle": 0.5525914634146342,
+       "threshold_oracle": 0.8200114035606384,
+       "calibrated": {
+        "threshold": 0.8276746058464051,
+        "detected": 0.9887133182844243,
+        "false_wake_rate": 0.6158245948522403
+       },
+       "recall1_within_2": 0.6166158536585366
+      }
+     ],
+     "100909_1410": [
+      {
+       "auroc": 0.5670464256613073,
+       "interval95": [
+        0.47844016019457486,
+        0.65139166038617
+       ],
+       "auroc_single_frame": 0.5560874058469304,
+       "false_wake_rate_oracle": 0.7676431424766977,
+       "threshold_oracle": 0.8028572833538056,
+       "calibrated": {
+        "threshold": 0.8014843571186065,
+        "detected": 0.8723404255319149,
+        "false_wake_rate": 0.6955046649703138
+       },
+       "recall1_within_2": 0.34820239680426096
+      }
+     ]
+    }
+   }
+  },
+  "vprtempo": {
+   "label": "VPRTempo-style network",
+   "folds": {
+    "A": {
+     "100909_1000": [
+      {
+       "auroc": 0.7458132992944622,
+       "interval95": [
+        0.6783432707847896,
+        0.8141152200351655
+       ],
+       "auroc_single_frame": 0.6738427186045494,
+       "false_wake_rate_oracle": 0.39627842866988283,
+       "threshold_oracle": 0.04195684793625389,
+       "calibrated": null,
+       "recall1_within_2": 0.5499655410062027
+      },
+      {
+       "auroc": 0.7587110637951733,
+       "interval95": [
+        0.6887945426930319,
+        0.8247524938581664
+       ],
+       "auroc_single_frame": 0.684912502759848,
+       "false_wake_rate_oracle": 0.3749138525155066,
+       "threshold_oracle": 0.03240576918512943,
+       "calibrated": null,
+       "recall1_within_2": 0.5396278428669883
+      },
+      {
+       "auroc": 0.7093368230327312,
+       "interval95": [
+        0.6297431797948715,
+        0.7853284910773101
+       ],
+       "auroc_single_frame": 0.6392639451659529,
+       "false_wake_rate_oracle": 0.4390075809786354,
+       "threshold_oracle": 0.050596148725415444,
+       "calibrated": null,
+       "recall1_within_2": 0.5782219159200551
+      }
+     ],
+     "100909_1210": [
+      {
+       "auroc": 0.7722617077108377,
+       "interval95": [
+        0.708570797100349,
+        0.8294060736455275
+       ],
+       "auroc_single_frame": 0.6858756854718218,
+       "false_wake_rate_oracle": 0.5165609584214236,
+       "threshold_oracle": 0.04572198820752362,
+       "calibrated": null,
+       "recall1_within_2": 0.44326990838618746
+      },
+      {
+       "auroc": 0.7694897346228415,
+       "interval95": [
+        0.713091800488704,
+        0.8221210122918406
+       ],
+       "auroc_single_frame": 0.6797157452762743,
+       "false_wake_rate_oracle": 0.47780126849894294,
+       "threshold_oracle": 0.02985387107201376,
+       "calibrated": null,
+       "recall1_within_2": 0.42353770260747003
+      },
+      {
+       "auroc": 0.7933493043041052,
+       "interval95": [
+        0.7335867683723625,
+        0.8446447829659574
+       ],
+       "auroc_single_frame": 0.6978447348319121,
+       "false_wake_rate_oracle": 0.452431289640592,
+       "threshold_oracle": 0.03271672534973789,
+       "calibrated": null,
+       "recall1_within_2": 0.4749823819591261
+      }
+     ],
+     "100909_1410": [
+      {
+       "auroc": 0.6317747539085118,
+       "interval95": [
+        0.5641441811978344,
+        0.6989771926860261
+       ],
+       "auroc_single_frame": 0.5881523233931674,
+       "false_wake_rate_oracle": 0.7748579545454546,
+       "threshold_oracle": 0.04459491924617852,
+       "calibrated": null,
+       "recall1_within_2": 0.24573863636363635
+      },
+      {
+       "auroc": 0.5839389114070642,
+       "interval95": [
+        0.5096386472351698,
+        0.661878574145457
+       ],
+       "auroc_single_frame": 0.5451387883613201,
+       "false_wake_rate_oracle": 0.8082386363636364,
+       "threshold_oracle": 0.05251186616553544,
+       "calibrated": null,
+       "recall1_within_2": 0.24644886363636365
+      },
+      {
+       "auroc": 0.5717021931094384,
+       "interval95": [
+        0.5065928615935702,
+        0.6357036031694676
+       ],
+       "auroc_single_frame": 0.537705377822814,
+       "false_wake_rate_oracle": 0.7443181818181818,
+       "threshold_oracle": 0.042882747733622266,
+       "calibrated": null,
+       "recall1_within_2": 0.26207386363636365
+      }
+     ]
+    },
+    "B": {
+     "100909_1000": [
+      {
+       "auroc": 0.8727257981178517,
+       "interval95": [
+        0.8221495680024831,
+        0.9182265548400302
+       ],
+       "auroc_single_frame": 0.7868271483547377,
+       "false_wake_rate_oracle": 0.23896285914505958,
+       "threshold_oracle": 0.03285421584537185,
+       "calibrated": {
+        "threshold": 0.029215226524601123,
+        "detected": 0.8754789272030651,
+        "false_wake_rate": 0.1785375118708452
+       },
+       "recall1_within_2": 0.7400140154169587
+      },
+      {
+       "auroc": 0.8529739019813865,
+       "interval95": [
+        0.8007183071900322,
+        0.9023042214221417
+       ],
+       "auroc_single_frame": 0.774852988482389,
+       "false_wake_rate_oracle": 0.2817098808689559,
+       "threshold_oracle": 0.03319768731857806,
+       "calibrated": {
+        "threshold": -0.0071896937572083165,
+        "detected": 0.5095785440613027,
+        "false_wake_rate": 0.14719848053181386
+       },
+       "recall1_within_2": 0.7077785564120532
+      },
+      {
+       "auroc": 0.8744016337346894,
+       "interval95": [
+        0.8228017392989301,
+        0.9225579205894946
+       ],
+       "auroc_single_frame": 0.7988805891942775,
+       "false_wake_rate_oracle": 0.23826208829712683,
+       "threshold_oracle": 0.024444709909241344,
+       "calibrated": {
+        "threshold": 0.011589478461269781,
+        "detected": 0.8314176245210728,
+        "false_wake_rate": 0.14055080721747387
+       },
+       "recall1_within_2": 0.6951646811492642
+      }
+     ],
+     "100909_1210": [
+      {
+       "auroc": 0.780262290531867,
+       "interval95": [
+        0.7182055103525351,
+        0.8401071322177441
+       ],
+       "auroc_single_frame": 0.6880399333865316,
+       "false_wake_rate_oracle": 0.4489329268292683,
+       "threshold_oracle": 0.04853230737440849,
+       "calibrated": {
+        "threshold": 0.04641972845976435,
+        "detected": 0.8871331828442438,
+        "false_wake_rate": 0.3965681601525262
+       },
+       "recall1_within_2": 0.5083841463414634
+      },
+      {
+       "auroc": 0.7553635551469314,
+       "interval95": [
+        0.684300896943445,
+        0.8218004230290283
+       ],
+       "auroc_single_frame": 0.6634111646948617,
+       "false_wake_rate_oracle": 0.45198170731707316,
+       "threshold_oracle": 0.03243581323346005,
+       "calibrated": {
+        "threshold": 0.012964876635958857,
+        "detected": 0.7562076749435666,
+        "false_wake_rate": 0.32507149666348906
+       },
+       "recall1_within_2": 0.4916158536585366
+      },
+      {
+       "auroc": 0.781205547652916,
+       "interval95": [
+        0.7263241402974239,
+        0.8379157160509357
+       ],
+       "auroc_single_frame": 0.6875010842035874,
+       "false_wake_rate_oracle": 0.4603658536585366,
+       "threshold_oracle": 0.04847620299641142,
+       "calibrated": {
+        "threshold": 0.05050797054215386,
+        "detected": 0.9164785553047404,
+        "false_wake_rate": 0.4242135367016206
+       },
+       "recall1_within_2": 0.4611280487804878
+      }
+     ],
+     "100909_1410": [
+      {
+       "auroc": 0.5873134328358209,
+       "interval95": [
+        0.5185326706804257,
+        0.6621869252385133
+       ],
+       "auroc_single_frame": 0.5382286304827394,
+       "false_wake_rate_oracle": 0.7163781624500666,
+       "threshold_oracle": 0.05052222375101797,
+       "calibrated": {
+        "threshold": 0.04478450939928653,
+        "detected": 0.8776595744680851,
+        "false_wake_rate": 0.6793893129770993
+       },
+       "recall1_within_2": 0.32956058588548603
+      },
+      {
+       "auroc": 0.5641055706818768,
+       "interval95": [
+        0.4972193287176654,
+        0.636999570747445
+       ],
+       "auroc_single_frame": 0.5269551046366039,
+       "false_wake_rate_oracle": 0.7396804260985352,
+       "threshold_oracle": 0.05071351274032456,
+       "calibrated": {
+        "threshold": 0.05809351627817547,
+        "detected": 0.9281914893617021,
+        "false_wake_rate": 0.729431721798134
+       },
+       "recall1_within_2": 0.3362183754993342
+      },
+      {
+       "auroc": 0.6610191386608899,
+       "interval95": [
+        0.5917616205365341,
+        0.7242593285366767
+       ],
+       "auroc_single_frame": 0.6044845678398951,
+       "false_wake_rate_oracle": 0.611185086551265,
+       "threshold_oracle": 0.034593609476807785,
+       "calibrated": {
+        "threshold": 0.016495241822020924,
+        "detected": 0.7606382978723404,
+        "false_wake_rate": 0.46055979643765904
+       },
+       "recall1_within_2": 0.3262316910785619
+      }
+     ]
+    }
+   }
+  },
+  "lowres_salad126": {
+   "label": "Low-resolution descriptor distance, SALAD at 126x126",
+   "folds": {
+    "A": {
+     "100909_1000": [
+      {
+       "auroc": 0.9991534976102173,
+       "interval95": [
+        0.9976702774370798,
+        0.9998802193525752
+       ],
+       "auroc_single_frame": 0.9974193744463543,
+       "false_wake_rate_oracle": 0.002067539627842867,
+       "threshold_oracle": 0.3272893071174622,
+       "calibrated": null,
+       "recall1_within_2": 1.0
+      }
+     ],
+     "100909_1210": [
+      {
+       "auroc": 0.9994125619945968,
+       "interval95": [
+        0.9980560817052258,
+        1.0
+       ],
+       "auroc_single_frame": 0.9959613637128529,
+       "false_wake_rate_oracle": 0.0014094432699083862,
+       "threshold_oracle": 0.31296463310718536,
+       "calibrated": null,
+       "recall1_within_2": 0.9957716701902748
+      }
+     ],
+     "100909_1410": [
+      {
+       "auroc": 0.998043029820498,
+       "interval95": [
+        0.9948775580514793,
+        0.9999709560898498
+       ],
+       "auroc_single_frame": 0.9947253184713376,
+       "false_wake_rate_oracle": 0.002840909090909091,
+       "threshold_oracle": 0.303358850479126,
+       "calibrated": null,
+       "recall1_within_2": 0.9950284090909091
+      }
+     ]
+    },
+    "B": {
+     "100909_1000": [
+      {
+       "auroc": 0.9992245045623007,
+       "interval95": [
+        0.9978152655083838,
+        0.9999868401650913
+       ],
+       "auroc_single_frame": 0.9989584121206929,
+       "false_wake_rate_oracle": 0.002803083391730904,
+       "threshold_oracle": 0.3501176166534424,
+       "calibrated": {
+        "threshold": 0.38233522772789,
+        "detected": 1.0,
+        "false_wake_rate": 0.001899335232668566
+       },
+       "recall1_within_2": 0.9985984583041345
+      }
+     ],
+     "100909_1210": [
+      {
+       "auroc": 0.9979627814592513,
+       "interval95": [
+        0.9945451579316714,
+        0.9997523413980313
+       ],
+       "auroc_single_frame": 0.9972341966485099,
+       "false_wake_rate_oracle": 0.0038109756097560975,
+       "threshold_oracle": 0.3394669830799103,
+       "calibrated": {
+        "threshold": 0.37048138201236724,
+        "detected": 1.0,
+        "false_wake_rate": 0.0038131553860819827
+       },
+       "recall1_within_2": 0.9984756097560976
+      }
+     ],
+     "100909_1410": [
+      {
+       "auroc": 0.9988860623646083,
+       "interval95": [
+        0.9970369065000649,
+        0.9999653391944576
+       ],
+       "auroc_single_frame": 0.9972434763598784,
+       "false_wake_rate_oracle": 0.003328894806924101,
+       "threshold_oracle": 0.3089399254322052,
+       "calibrated": {
+        "threshold": 0.3255536645650864,
+        "detected": 1.0,
+        "false_wake_rate": 0.0033927056827820186
+       },
+       "recall1_within_2": 0.9920106524633822
+      }
+     ]
+    }
+   }
+  },
+  "akida_pretrained_224": {
+   "label": "Akida gate, pretrained backbone + on-chip learning, 224x224 (repeats, no seed)",
+   "folds": {
+    "A": {
+     "100909_1000": [
+      {
+       "auroc": 0.5882972608898912,
+       "interval95": [
+        0.5066123092571653,
+        0.6676315045678429
+       ],
+       "auroc_single_frame": 0.5669237459563198,
+       "false_wake_rate_oracle": 0.8304617505168849,
+       "threshold_oracle": 40.0,
+       "calibrated": null,
+       "recall1_within_2": 0.315644383184011
+      },
+      {
+       "auroc": 0.6081641445901168,
+       "interval95": [
+        0.5300735139241227,
+        0.6856177829259521
+       ],
+       "auroc_single_frame": 0.5833992568298977,
+       "false_wake_rate_oracle": 0.8042729152308753,
+       "threshold_oracle": 40.0,
+       "calibrated": null,
+       "recall1_within_2": 0.30323914541695385
+      },
+      {
+       "auroc": 0.6088658387569377,
+       "interval95": [
+        0.5294213862686813,
+        0.687711601282321
+       ],
+       "auroc_single_frame": 0.5838788223337186,
+       "false_wake_rate_oracle": 0.8042729152308753,
+       "threshold_oracle": 40.0,
+       "calibrated": null,
+       "recall1_within_2": 0.2970365265334252
+      }
+     ],
+     "100909_1210": [
+      {
+       "auroc": 0.5092827443145486,
+       "interval95": [
+        0.4199374767609186,
+        0.59708803909705
+       ],
+       "auroc_single_frame": 0.5042696340444801,
+       "false_wake_rate_oracle": 0.8456659619450317,
+       "threshold_oracle": 40.6,
+       "calibrated": null,
+       "recall1_within_2": 0.19238900634249473
+      },
+      {
+       "auroc": 0.5212676014681871,
+       "interval95": [
+        0.4343248601204522,
+        0.6067330039198267
+       ],
+       "auroc_single_frame": 0.5125932022408313,
+       "false_wake_rate_oracle": 0.8505990133897111,
+       "threshold_oracle": 40.8,
+       "calibrated": null,
+       "recall1_within_2": 0.20648343904157856
+      },
+      {
+       "auroc": 0.5201044538203358,
+       "interval95": [
+        0.43265166821935136,
+        0.6064022663824208
+       ],
+       "auroc_single_frame": 0.5120730748402138,
+       "false_wake_rate_oracle": 0.8527131782945736,
+       "threshold_oracle": 40.8,
+       "calibrated": null,
+       "recall1_within_2": 0.1952078928823115
+      }
+     ],
+     "100909_1410": [
+      {
+       "auroc": 0.5203247140995947,
+       "interval95": [
+        0.44639921093323043,
+        0.6027127920622903
+       ],
+       "auroc_single_frame": 0.5137132672264041,
+       "false_wake_rate_oracle": 0.9183238636363636,
+       "threshold_oracle": 41.2,
+       "calibrated": null,
+       "recall1_within_2": 0.14417613636363635
+      },
+      {
+       "auroc": 0.5256830848291836,
+       "interval95": [
+        0.4506382758082199,
+        0.6079074797689377
+       ],
+       "auroc_single_frame": 0.5172598798494498,
+       "false_wake_rate_oracle": 0.9034090909090909,
+       "threshold_oracle": 41.120000000000005,
+       "calibrated": null,
+       "recall1_within_2": 0.140625
+      },
+      {
+       "auroc": 0.5234840945280834,
+       "interval95": [
+        0.4486292668034716,
+        0.6037666370334657
+       ],
+       "auroc_single_frame": 0.5152879813259987,
+       "false_wake_rate_oracle": 0.9041193181818182,
+       "threshold_oracle": 41.120000000000005,
+       "calibrated": null,
+       "recall1_within_2": 0.140625
+      }
+     ]
+    },
+    "B": {
+     "100909_1000": [
+      {
+       "auroc": 0.6670026235621213,
+       "interval95": [
+        0.5958736440838367,
+        0.7374779280716677
+       ],
+       "auroc_single_frame": 0.6349339279709632,
+       "false_wake_rate_oracle": 0.6678346180798879,
+       "threshold_oracle": 39.040000000000006,
+       "calibrated": {
+        "threshold": 39.8,
+        "detected": 0.9540229885057471,
+        "false_wake_rate": 0.7236467236467237
+       },
+       "recall1_within_2": 0.3601962158374212
+      },
+      {
+       "auroc": 0.6681590321525329,
+       "interval95": [
+        0.595826467816569,
+        0.736593450303856
+       ],
+       "auroc_single_frame": 0.6358707191694999,
+       "false_wake_rate_oracle": 0.6552207428170989,
+       "threshold_oracle": 39.2,
+       "calibrated": {
+        "threshold": 40.080000000000005,
+        "detected": 0.9597701149425287,
+        "false_wake_rate": 0.7150997150997151
+       },
+       "recall1_within_2": 0.37421163279607567
+      },
+      {
+       "auroc": 0.6676273029070601,
+       "interval95": [
+        0.5973771962774957,
+        0.736190277993389
+       ],
+       "auroc_single_frame": 0.6357199030767393,
+       "false_wake_rate_oracle": 0.6608269096005606,
+       "threshold_oracle": 39.24000000000001,
+       "calibrated": {
+        "threshold": 40.0,
+        "detected": 0.9521072796934866,
+        "false_wake_rate": 0.7188983855650523
+       },
+       "recall1_within_2": 0.3672039243167484
+      }
+     ],
+     "100909_1210": [
+      {
+       "auroc": 0.6400270617215418,
+       "interval95": [
+        0.5617749091560252,
+        0.7244003153772783
+       ],
+       "auroc_single_frame": 0.6132656645734309,
+       "false_wake_rate_oracle": 0.7637195121951219,
+       "threshold_oracle": 40.6,
+       "calibrated": {
+        "threshold": 39.6,
+        "detected": 0.8239277652370203,
+        "false_wake_rate": 0.6930409914204004
+       },
+       "recall1_within_2": 0.18292682926829268
+      },
+      {
+       "auroc": 0.644057588557749,
+       "interval95": [
+        0.5641069690131569,
+        0.728103715111308
+       ],
+       "auroc_single_frame": 0.6171769290150227,
+       "false_wake_rate_oracle": 0.7522865853658537,
+       "threshold_oracle": 40.76000000000001,
+       "calibrated": {
+        "threshold": 39.8,
+        "detected": 0.8261851015801355,
+        "false_wake_rate": 0.6978074356530028
+       },
+       "recall1_within_2": 0.19817073170731708
+      },
+      {
+       "auroc": 0.6419650756340421,
+       "interval95": [
+        0.5633956013452599,
+        0.726228027868933
+       ],
+       "auroc_single_frame": 0.6145379774832599,
+       "false_wake_rate_oracle": 0.7507621951219512,
+       "threshold_oracle": 40.6,
+       "calibrated": {
+        "threshold": 40.0,
+        "detected": 0.8397291196388262,
+        "false_wake_rate": 0.7225929456625357
+       },
+       "recall1_within_2": 0.18826219512195122
+      }
+     ],
+     "100909_1410": [
+      {
+       "auroc": 0.7584702983087227,
+       "interval95": [
+        0.6910224755560681,
+        0.8256615190021506
+       ],
+       "auroc_single_frame": 0.7123839855317289,
+       "false_wake_rate_oracle": 0.5492676431424767,
+       "threshold_oracle": 37.8,
+       "calibrated": {
+        "threshold": 37.6,
+        "detected": 0.8882978723404256,
+        "false_wake_rate": 0.5631891433418151
+       },
+       "recall1_within_2": 0.11584553928095873
+      },
+      {
+       "auroc": 0.7589631734801359,
+       "interval95": [
+        0.6919744257827095,
+        0.8260214993660993
+       ],
+       "auroc_single_frame": 0.7125663294711528,
+       "false_wake_rate_oracle": 0.5452729693741678,
+       "threshold_oracle": 37.8,
+       "calibrated": {
+        "threshold": 37.6,
+        "detected": 0.8882978723404256,
+        "false_wake_rate": 0.5657336726039016
+       },
+       "recall1_within_2": 0.1284953395472703
+      },
+      {
+       "auroc": 0.7540890752628336,
+       "interval95": [
+        0.6864479851628108,
+        0.824001845203905
+       ],
+       "auroc_single_frame": 0.7082854701194428,
+       "false_wake_rate_oracle": 0.5832223701731025,
+       "threshold_oracle": 38.0,
+       "calibrated": {
+        "threshold": 37.8,
+        "detected": 0.8882978723404256,
+        "false_wake_rate": 0.5996607294317218
+       },
+       "recall1_within_2": 0.11318242343541944
+      }
+     ]
+    }
+   }
+  }
+ },
+ "akida_above": {
+  "A/100909_1000": {
+   "sad": false,
+   "lowres_hog": false
+  },
+  "A/100909_1210": {
+   "sad": false,
+   "lowres_hog": false
+  },
+  "A/100909_1410": {
+   "sad": false,
+   "lowres_hog": false
+  },
+  "B/100909_1000": {
+   "sad": false,
+   "lowres_hog": false
+  },
+  "B/100909_1210": {
+   "sad": false,
+   "lowres_hog": false
+  },
+  "B/100909_1410": {
+   "sad": false,
+   "lowres_hog": false
+  }
+ },
+ "akida_above_both": []
+}

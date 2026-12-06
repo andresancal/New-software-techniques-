@@ -1,0 +1,892 @@
+{
+ "runs": [
+  {
+   "seq": "00",
+   "seed": 0,
+   "sha256": "f65ec06d7491",
+   "same_as_reported_model": true,
+   "loss_float": [
+    4.2620086669921875,
+    2.730133056640625,
+    2.2795655727386475,
+    2.085428476333618,
+    1.9819453954696655,
+    1.9098114967346191,
+    1.857048511505127,
+    1.8166923522949219,
+    1.7994660139083862,
+    1.7931780815124512
+   ],
+   "loss_qat": [
+    2.080071210861206,
+    1.976088047027588,
+    1.9855008125305176,
+    1.9825894832611084,
+    1.9662450551986694,
+    1.9437239170074463,
+    1.9380652904510498,
+    1.935754656791687,
+    1.923690915107727,
+    1.909744381904602
+   ],
+   "finite": true,
+   "float_down": true,
+   "float_monotone_after_epoch_1": true,
+   "qat_first_over_float_last": 1.1599914321430784,
+   "qat_last_over_float_last": 1.065005423384293,
+   "own": {
+    "float": {
+     "top1_exact": 0.8980891719745223,
+     "top1_within_2": 0.9936305732484076
+    },
+    "keras_4bit": {
+     "top1_exact": 0.7770700636942676,
+     "top1_within_2": 0.9777070063694268
+    },
+    "akida": {
+     "top1_exact": 0.7611464968152867,
+     "top1_within_2": 0.9777070063694268
+    }
+   },
+   "correlation": 0.9982465527257478,
+   "top1_agreement": 0.8538088947600176,
+   "per_tensor": true,
+   "layers": {
+    "conv_0": {
+     "zero": 0.5579372077336067,
+     "at_max": 0.0010759137230753706,
+     "max_value": 15,
+     "channels_always_zero": 0,
+     "channels": 16
+    },
+    "sep_1": {
+     "zero": 0.5403207577081499,
+     "at_max": 0.0009929388783392044,
+     "max_value": 15,
+     "channels_always_zero": 0,
+     "channels": 32
+    },
+    "sep_2": {
+     "zero": 0.6273784808225085,
+     "at_max": 0.0019152120715910759,
+     "max_value": 15,
+     "channels_always_zero": 0,
+     "channels": 64
+    },
+    "sep_3": {
+     "zero": 0.5135196499339498,
+     "at_max": 0.006333250770585645,
+     "max_value": 15,
+     "channels_always_zero": 0,
+     "channels": 128
+    }
+   },
+   "auroc_draft": 0.8785179048759773,
+   "auroc_keras_minus_akida": 0.0010183065645300582,
+   "false_wake_keras_minus_akida": 0.012812299807815508
+  },
+  {
+   "seq": "00",
+   "seed": 1,
+   "sha256": "bbe8827c144c",
+   "same_as_reported_model": true,
+   "loss_float": [
+    4.265100002288818,
+    2.671719789505005,
+    2.259023904800415,
+    2.06265926361084,
+    1.960204839706421,
+    1.8779027462005615,
+    1.8380661010742188,
+    1.8040350675582886,
+    1.7922409772872925,
+    1.7859807014465332
+   ],
+   "loss_qat": [
+    2.143531322479248,
+    1.988498330116272,
+    1.9504061937332153,
+    1.961006760597229,
+    1.9576129913330078,
+    1.9321882724761963,
+    1.9091476202011108,
+    1.8959907293319702,
+    1.8862754106521606,
+    1.8848743438720703
+   ],
+   "finite": true,
+   "float_down": true,
+   "float_monotone_after_epoch_1": true,
+   "qat_first_over_float_last": 1.2001984796045786,
+   "qat_last_over_float_last": 1.0553721786273722,
+   "own": {
+    "float": {
+     "top1_exact": 0.8821656050955414,
+     "top1_within_2": 0.9936305732484076
+    },
+    "keras_4bit": {
+     "top1_exact": 0.7547770700636943,
+     "top1_within_2": 0.9745222929936306
+    },
+    "akida": {
+     "top1_exact": 0.7579617834394905,
+     "top1_within_2": 0.9777070063694268
+    }
+   },
+   "correlation": 0.9984007602294661,
+   "top1_agreement": 0.8533685601056803,
+   "per_tensor": true,
+   "layers": {
+    "conv_0": {
+     "zero": 0.5179876419620578,
+     "at_max": 0.00016084326953067665,
+     "max_value": 15,
+     "channels_always_zero": 0,
+     "channels": 16
+    },
+    "sep_1": {
+     "zero": 0.535975928945582,
+     "at_max": 0.0014032083654410684,
+     "max_value": 15,
+     "channels_always_zero": 0,
+     "channels": 32
+    },
+    "sep_2": {
+     "zero": 0.6456689961975268,
+     "at_max": 0.001387226166886834,
+     "max_value": 15,
+     "channels_always_zero": 0,
+     "channels": 64
+    },
+    "sep_3": {
+     "zero": 0.5332968681197711,
+     "at_max": 0.005817233597534126,
+     "max_value": 15,
+     "channels_always_zero": 0,
+     "channels": 128
+    }
+   },
+   "auroc_draft": 0.8626861591688282,
+   "auroc_keras_minus_akida": 0.002285973035743072,
+   "false_wake_keras_minus_akida": 0.005124919923126192
+  },
+  {
+   "seq": "00",
+   "seed": 2,
+   "sha256": "f6db3b1ac412",
+   "same_as_reported_model": true,
+   "loss_float": [
+    4.200549602508545,
+    2.6135799884796143,
+    2.265691041946411,
+    2.06347393989563,
+    1.982034683227539,
+    1.9078751802444458,
+    1.8539355993270874,
+    1.8204344511032104,
+    1.801970362663269,
+    1.793798565864563
+   ],
+   "loss_qat": [
+    2.0577292442321777,
+    1.964131236076355,
+    1.9492112398147583,
+    1.9427862167358398,
+    1.944907784461975,
+    1.9441885948181152,
+    1.937305212020874,
+    1.9212979078292847,
+    1.9171955585479736,
+    1.8915324211120605
+   ],
+   "finite": true,
+   "float_down": true,
+   "float_monotone_after_epoch_1": true,
+   "qat_first_over_float_last": 1.1471350704533578,
+   "qat_last_over_float_last": 1.0544842977953839,
+   "own": {
+    "float": {
+     "top1_exact": 0.8439490445859873,
+     "top1_within_2": 0.9904458598726115
+    },
+    "keras_4bit": {
+     "top1_exact": 0.7356687898089171,
+     "top1_within_2": 0.9840764331210191
+    },
+    "akida": {
+     "top1_exact": 0.7292993630573248,
+     "top1_within_2": 0.9745222929936306
+    }
+   },
+   "correlation": 0.9981987976731476,
+   "top1_agreement": 0.8414795244385733,
+   "per_tensor": true,
+   "layers": {
+    "conv_0": {
+     "zero": 0.4641671762336251,
+     "at_max": 0.001060934891246514,
+     "max_value": 15,
+     "channels_always_zero": 0,
+     "channels": 16
+    },
+    "sep_1": {
+     "zero": 0.5909223333952554,
+     "at_max": 0.0025854968786694554,
+     "max_value": 15,
+     "channels_always_zero": 0,
+     "channels": 32
+    },
+    "sep_2": {
+     "zero": 0.6415444422657053,
+     "at_max": 0.0017162587837589902,
+     "max_value": 15,
+     "channels_always_zero": 0,
+     "channels": 64
+    },
+    "sep_3": {
+     "zero": 0.5285529502421841,
+     "at_max": 0.0042244605900484365,
+     "max_value": 15,
+     "channels_always_zero": 0,
+     "channels": 128
+    }
+   },
+   "auroc_draft": 0.8999012993842167,
+   "auroc_keras_minus_akida": 0.0025238561266373027,
+   "false_wake_keras_minus_akida": -0.0019218449711723151
+  },
+  {
+   "seq": "05",
+   "seed": 0,
+   "sha256": "2ae22e77e298",
+   "same_as_reported_model": true,
+   "loss_float": [
+    3.5909719467163086,
+    2.2494802474975586,
+    1.981817364692688,
+    1.8771388530731201,
+    1.8126407861709595,
+    1.7653234004974365,
+    1.7335551977157593,
+    1.7140196561813354,
+    1.70810067653656,
+    1.7006700038909912
+   ],
+   "loss_qat": [
+    1.9084490537643433,
+    1.8223048448562622,
+    1.8082935810089111,
+    1.8060224056243896,
+    1.8059682846069336,
+    1.8011013269424438,
+    1.7987664937973022,
+    1.7909183502197266,
+    1.7769616842269897,
+    1.7668923139572144
+   ],
+   "finite": true,
+   "float_down": true,
+   "float_monotone_after_epoch_1": true,
+   "qat_first_over_float_last": 1.1221748189819136,
+   "qat_last_over_float_last": 1.0389389534211293,
+   "own": {
+    "float": {
+     "top1_exact": 0.8864864864864865,
+     "top1_within_2": 0.9837837837837838
+    },
+    "keras_4bit": {
+     "top1_exact": 0.8054054054054054,
+     "top1_within_2": 0.972972972972973
+    },
+    "akida": {
+     "top1_exact": 0.7513513513513513,
+     "top1_within_2": 0.972972972972973
+    }
+   },
+   "correlation": 0.9975111510117161,
+   "top1_agreement": 0.834178131788559,
+   "per_tensor": true,
+   "layers": {
+    "conv_0": {
+     "zero": 0.4963444611486996,
+     "at_max": 0.0011271541889180546,
+     "max_value": 15,
+     "channels_always_zero": 0,
+     "channels": 16
+    },
+    "sep_1": {
+     "zero": 0.5209152438978397,
+     "at_max": 0.0024996275721095823,
+     "max_value": 15,
+     "channels_always_zero": 0,
+     "channels": 32
+    },
+    "sep_2": {
+     "zero": 0.6574218514286145,
+     "at_max": 0.0019956713507723873,
+     "max_value": 15,
+     "channels_always_zero": 0,
+     "channels": 64
+    },
+    "sep_3": {
+     "zero": 0.5541783580738595,
+     "at_max": 0.0010918265749456915,
+     "max_value": 15,
+     "channels_always_zero": 0,
+     "channels": 128
+    }
+   },
+   "auroc_draft": 0.8923141891891893,
+   "auroc_keras_minus_akida": 0.000550494691119674,
+   "false_wake_keras_minus_akida": 0.0048828125
+  },
+  {
+   "seq": "05",
+   "seed": 1,
+   "sha256": "52269a5fff7d",
+   "same_as_reported_model": true,
+   "loss_float": [
+    3.5650339126586914,
+    2.262152671813965,
+    1.9984478950500488,
+    1.8976505994796753,
+    1.8311495780944824,
+    1.7743257284164429,
+    1.7467001676559448,
+    1.726131796836853,
+    1.719844102859497,
+    1.7131503820419312
+   ],
+   "loss_qat": [
+    2.0121967792510986,
+    1.879713773727417,
+    1.8412235975265503,
+    1.8468217849731445,
+    1.8318703174591064,
+    1.841220736503601,
+    1.8423579931259155,
+    1.8232563734054565,
+    1.8200464248657227,
+    1.8258414268493652
+   ],
+   "finite": true,
+   "float_down": true,
+   "float_monotone_after_epoch_1": true,
+   "qat_first_over_float_last": 1.1745593383651056,
+   "qat_last_over_float_last": 1.0657800073996515,
+   "own": {
+    "float": {
+     "top1_exact": 0.8918918918918919,
+     "top1_within_2": 0.972972972972973
+    },
+    "keras_4bit": {
+     "top1_exact": 0.7945945945945946,
+     "top1_within_2": 0.9675675675675676
+    },
+    "akida": {
+     "top1_exact": 0.7837837837837838,
+     "top1_within_2": 0.9621621621621622
+    }
+   },
+   "correlation": 0.9972643578989379,
+   "top1_agreement": 0.8233164373642288,
+   "per_tensor": true,
+   "layers": {
+    "conv_0": {
+     "zero": 0.5662162646331161,
+     "at_max": 1.6382112901279265e-05,
+     "max_value": 15,
+     "channels_always_zero": 0,
+     "channels": 16
+    },
+    "sep_1": {
+     "zero": 0.5351256661273533,
+     "at_max": 0.0020033320510499638,
+     "max_value": 15,
+     "channels_always_zero": 0,
+     "channels": 32
+    },
+    "sep_2": {
+     "zero": 0.6464380572275525,
+     "at_max": 0.001713757580557567,
+     "max_value": 15,
+     "channels_always_zero": 0,
+     "channels": 64
+    },
+    "sep_3": {
+     "zero": 0.5674386766835626,
+     "at_max": 0.002161024619840695,
+     "max_value": 15,
+     "channels_always_zero": 0,
+     "channels": 128
+    }
+   },
+   "auroc_draft": 0.8991840612934363,
+   "auroc_keras_minus_akida": 0.000509019063706595,
+   "false_wake_keras_minus_akida": 0.025390625
+  },
+  {
+   "seq": "05",
+   "seed": 2,
+   "sha256": "5a7f2a7d5ea3",
+   "same_as_reported_model": true,
+   "loss_float": [
+    3.5530316829681396,
+    2.23854398727417,
+    1.9995901584625244,
+    1.8814541101455688,
+    1.823250412940979,
+    1.778029441833496,
+    1.7454750537872314,
+    1.7217416763305664,
+    1.7108490467071533,
+    1.7008376121520996
+   ],
+   "loss_qat": [
+    1.897317886352539,
+    1.8070048093795776,
+    1.8097485303878784,
+    1.8027634620666504,
+    1.7864662408828735,
+    1.7816365957260132,
+    1.7820924520492554,
+    1.7656306028366089,
+    1.7671329975128174,
+    1.751050353050232
+   ],
+   "finite": true,
+   "float_down": true,
+   "float_monotone_after_epoch_1": true,
+   "qat_first_over_float_last": 1.1155197138143185,
+   "qat_last_over_float_last": 1.0295223603590218,
+   "own": {
+    "float": {
+     "top1_exact": 0.8972972972972973,
+     "top1_within_2": 0.972972972972973
+    },
+    "keras_4bit": {
+     "top1_exact": 0.7297297297297297,
+     "top1_within_2": 0.9675675675675676
+    },
+    "akida": {
+     "top1_exact": 0.7567567567567568,
+     "top1_within_2": 0.9621621621621622
+    }
+   },
+   "correlation": 0.9981002318463548,
+   "top1_agreement": 0.8551774076755974,
+   "per_tensor": true,
+   "layers": {
+    "conv_0": {
+     "zero": 0.5117071410926562,
+     "at_max": 0.0012597726964156408,
+     "max_value": 15,
+     "channels_always_zero": 0,
+     "channels": 16
+    },
+    "sep_1": {
+     "zero": 0.5932778651490466,
+     "at_max": 0.00316498885544895,
+     "max_value": 15,
+     "channels_always_zero": 0,
+     "channels": 32
+    },
+    "sep_2": {
+     "zero": 0.6657895754133478,
+     "at_max": 0.0013243582926019792,
+     "max_value": 15,
+     "channels_always_zero": 0,
+     "channels": 64
+    },
+    "sep_3": {
+     "zero": 0.5572841238233165,
+     "at_max": 0.0027267378711078928,
+     "max_value": 15,
+     "channels_always_zero": 0,
+     "channels": 128
+    }
+   },
+   "auroc_draft": 0.9154274251930502,
+   "auroc_keras_minus_akida": 0.001568532818532753,
+   "false_wake_keras_minus_akida": -0.0166015625
+  },
+  {
+   "seq": "06",
+   "seed": 0,
+   "sha256": "0b013819f0bd",
+   "same_as_reported_model": true,
+   "loss_float": [
+    2.956566095352173,
+    2.0011560916900635,
+    1.8301533460617065,
+    1.7559219598770142,
+    1.7046583890914917,
+    1.664772868156433,
+    1.6462186574935913,
+    1.6292129755020142,
+    1.6233104467391968,
+    1.6163686513900757
+   ],
+   "loss_qat": [
+    1.787315845489502,
+    1.7148408889770508,
+    1.7129970788955688,
+    1.7134816646575928,
+    1.689961314201355,
+    1.6978676319122314,
+    1.686543345451355,
+    1.6858184337615967,
+    1.6808123588562012,
+    1.6788512468338013
+   ],
+   "finite": true,
+   "float_down": true,
+   "float_monotone_after_epoch_1": true,
+   "qat_first_over_float_last": 1.1057600281670965,
+   "qat_last_over_float_last": 1.0386561539596741,
+   "own": {
+    "float": {
+     "top1_exact": 0.9245283018867925,
+     "top1_within_2": 1.0
+    },
+    "keras_4bit": {
+     "top1_exact": 0.8207547169811321,
+     "top1_within_2": 1.0
+    },
+    "akida": {
+     "top1_exact": 0.8207547169811321,
+     "top1_within_2": 1.0
+    }
+   },
+   "correlation": 0.9984572343777046,
+   "top1_agreement": 0.8784029038112523,
+   "per_tensor": true,
+   "layers": {
+    "conv_0": {
+     "zero": 0.6186081089543632,
+     "at_max": 0.0009670361416742287,
+     "max_value": 15,
+     "channels_always_zero": 0,
+     "channels": 16
+    },
+    "sep_1": {
+     "zero": 0.5258328252608893,
+     "at_max": 0.0025368175287356323,
+     "max_value": 15,
+     "channels_always_zero": 0,
+     "channels": 32
+    },
+    "sep_2": {
+     "zero": 0.6322483032743497,
+     "at_max": 0.0022266570251058683,
+     "max_value": 15,
+     "channels_always_zero": 0,
+     "channels": 64
+    },
+    "sep_3": {
+     "zero": 0.5785503629764065,
+     "at_max": 0.0007656533575317604,
+     "max_value": 15,
+     "channels_always_zero": 0,
+     "channels": 128
+    }
+   },
+   "auroc_draft": 0.93317230273752,
+   "auroc_keras_minus_akida": -0.003985507246376807,
+   "false_wake_keras_minus_akida": 0.0054347826086956486
+  },
+  {
+   "seq": "06",
+   "seed": 1,
+   "sha256": "aa141776500f",
+   "same_as_reported_model": true,
+   "loss_float": [
+    2.937025308609009,
+    1.9462823867797852,
+    1.7972303628921509,
+    1.7237818241119385,
+    1.6944228410720825,
+    1.6541624069213867,
+    1.636556625366211,
+    1.6203006505966187,
+    1.6133854389190674,
+    1.609156847000122
+   ],
+   "loss_qat": [
+    1.7575129270553589,
+    1.7249406576156616,
+    1.7118223905563354,
+    1.7062485218048096,
+    1.6865487098693848,
+    1.6860039234161377,
+    1.6920274496078491,
+    1.679158329963684,
+    1.678402066230774,
+    1.6726570129394531
+   ],
+   "finite": true,
+   "float_down": true,
+   "float_monotone_after_epoch_1": true,
+   "qat_first_over_float_last": 1.092194915823035,
+   "qat_last_over_float_last": 1.0394617628839051,
+   "own": {
+    "float": {
+     "top1_exact": 0.9150943396226415,
+     "top1_within_2": 1.0
+    },
+    "keras_4bit": {
+     "top1_exact": 0.8113207547169812,
+     "top1_within_2": 1.0
+    },
+    "akida": {
+     "top1_exact": 0.8584905660377359,
+     "top1_within_2": 1.0
+    }
+   },
+   "correlation": 0.9984025228197054,
+   "top1_agreement": 0.8874773139745916,
+   "per_tensor": true,
+   "layers": {
+    "conv_0": {
+     "zero": 0.579864778882146,
+     "at_max": 0.0009169673746597096,
+     "max_value": 15,
+     "channels_always_zero": 0,
+     "channels": 16
+    },
+    "sep_1": {
+     "zero": 0.569831603523896,
+     "at_max": 0.0029097486104809438,
+     "max_value": 15,
+     "channels_always_zero": 0,
+     "channels": 32
+    },
+    "sep_2": {
+     "zero": 0.6386101382902298,
+     "at_max": 0.0013147851444343618,
+     "max_value": 15,
+     "channels_always_zero": 0,
+     "channels": 64
+    },
+    "sep_3": {
+     "zero": 0.5895672640653358,
+     "at_max": 0.0009641560798548095,
+     "max_value": 15,
+     "channels_always_zero": 0,
+     "channels": 128
+    }
+   },
+   "auroc_draft": 0.9434983896940418,
+   "auroc_keras_minus_akida": 0.001308373590982348,
+   "false_wake_keras_minus_akida": -0.03260869565217392
+  },
+  {
+   "seq": "06",
+   "seed": 2,
+   "sha256": "546f92334877",
+   "same_as_reported_model": true,
+   "loss_float": [
+    2.938105821609497,
+    1.9616926908493042,
+    1.8155046701431274,
+    1.743188500404358,
+    1.7015897035598755,
+    1.6670206785202026,
+    1.6450672149658203,
+    1.6252847909927368,
+    1.6159812211990356,
+    1.6128742694854736
+   ],
+   "loss_qat": [
+    1.7724241018295288,
+    1.7083359956741333,
+    1.6962473392486572,
+    1.6836683750152588,
+    1.6862421035766602,
+    1.689913272857666,
+    1.6760573387145996,
+    1.6677639484405518,
+    1.6661051511764526,
+    1.6626794338226318
+   ],
+   "finite": true,
+   "float_down": true,
+   "float_monotone_after_epoch_1": true,
+   "qat_first_over_float_last": 1.0989226720040326,
+   "qat_last_over_float_last": 1.0308797562708014,
+   "own": {
+    "float": {
+     "top1_exact": 0.8962264150943396,
+     "top1_within_2": 1.0
+    },
+    "keras_4bit": {
+     "top1_exact": 0.8867924528301887,
+     "top1_within_2": 1.0
+    },
+    "akida": {
+     "top1_exact": 0.8867924528301887,
+     "top1_within_2": 1.0
+    }
+   },
+   "correlation": 0.9983496921651299,
+   "top1_agreement": 0.8911070780399274,
+   "per_tensor": true,
+   "layers": {
+    "conv_0": {
+     "zero": 0.5627029335866606,
+     "at_max": 0.0014633667952208107,
+     "max_value": 15,
+     "channels_always_zero": 0,
+     "channels": 16
+    },
+    "sep_1": {
+     "zero": 0.5792954866625075,
+     "at_max": 0.003114749933832426,
+     "max_value": 15,
+     "channels_always_zero": 0,
+     "channels": 32
+    },
+    "sep_2": {
+     "zero": 0.644647929427556,
+     "at_max": 0.001546962435722928,
+     "max_value": 15,
+     "channels_always_zero": 0,
+     "channels": 64
+    },
+    "sep_3": {
+     "zero": 0.5567859573502723,
+     "at_max": 0.0012051950998185118,
+     "max_value": 15,
+     "channels_always_zero": 0,
+     "channels": 128
+    }
+   },
+   "auroc_draft": 0.910144927536232,
+   "auroc_keras_minus_akida": -0.0013285024154590097,
+   "false_wake_keras_minus_akida": 0.0054347826086956486
+  }
+ ],
+ "flags": [],
+ "pretrained_repeats": [
+  {
+   "seq": "00",
+   "size": "224",
+   "runs": [
+    {
+     "run": "reported",
+     "auroc": 0.7844471409165177,
+     "false_wake_rate": 0.5390879478827362,
+     "calibrated_detected": 0.9822485207100592,
+     "calibrated_false_wake": 0.59375,
+     "scores_sha": "4d12f52e47"
+    },
+    {
+     "run": "r2",
+     "auroc": 0.790274233296538,
+     "false_wake_rate": 0.5146579804560261,
+     "calibrated_detected": 0.9822485207100592,
+     "calibrated_false_wake": 0.5677083333333334,
+     "scores_sha": "c26ffebcda"
+    },
+    {
+     "run": "r3",
+     "auroc": 0.7920014940727462,
+     "false_wake_rate": 0.5162866449511401,
+     "calibrated_detected": 0.9832347140039448,
+     "calibrated_false_wake": 0.5763888888888888,
+     "scores_sha": "6c3b1d3a28"
+    }
+   ]
+  },
+  {
+   "seq": "05",
+   "size": "224",
+   "runs": [
+    {
+     "run": "reported",
+     "auroc": 0.7143385014478765,
+     "false_wake_rate": 0.6486486486486487,
+     "calibrated_detected": 0.8729559748427673,
+     "calibrated_false_wake": 0.3953488372093023,
+     "scores_sha": "b5994c4276"
+    },
+    {
+     "run": "r2",
+     "auroc": 0.6768897804054054,
+     "false_wake_rate": 0.6293436293436293,
+     "calibrated_detected": 0.8880503144654088,
+     "calibrated_false_wake": 0.4011627906976744,
+     "scores_sha": "544ffebc69"
+    },
+    {
+     "run": "r3",
+     "auroc": 0.7150360460907337,
+     "false_wake_rate": 0.6447876447876448,
+     "calibrated_detected": 0.8842767295597485,
+     "calibrated_false_wake": 0.4069767441860465,
+     "scores_sha": "3e484702be"
+    }
+   ]
+  },
+  {
+   "seq": "06",
+   "size": "160",
+   "runs": [
+    {
+     "run": "reported",
+     "auroc": 0.7770028180354268,
+     "false_wake_rate": 0.45925925925925926,
+     "calibrated_detected": 0.7931034482758621,
+     "calibrated_false_wake": 0.3111111111111111,
+     "scores_sha": "cc32e95ddc"
+    },
+    {
+     "run": "r2",
+     "auroc": 0.7831521739130435,
+     "false_wake_rate": 0.4111111111111111,
+     "calibrated_detected": 0.8103448275862069,
+     "calibrated_false_wake": 0.3148148148148148,
+     "scores_sha": "0973bbdbab"
+    },
+    {
+     "run": "r3",
+     "auroc": 0.7877717391304349,
+     "false_wake_rate": 0.4185185185185185,
+     "calibrated_detected": 0.7931034482758621,
+     "calibrated_false_wake": 0.3,
+     "scores_sha": "c7badf215d"
+    }
+   ]
+  },
+  {
+   "seq": "06",
+   "size": "224",
+   "runs": [
+    {
+     "run": "reported",
+     "auroc": 0.780907809983897,
+     "false_wake_rate": 0.48148148148148145,
+     "calibrated_detected": 0.49137931034482757,
+     "calibrated_false_wake": 0.2518518518518518,
+     "scores_sha": "53e7eb47be"
+    },
+    {
+     "run": "r2",
+     "auroc": 0.7954810789049919,
+     "false_wake_rate": 0.4148148148148148,
+     "calibrated_detected": 0.41379310344827586,
+     "calibrated_false_wake": 0.2222222222222222,
+     "scores_sha": "bf66e7dd8a"
+    },
+    {
+     "run": "r3",
+     "auroc": 0.7920088566827698,
+     "false_wake_rate": 0.4148148148148148,
+     "calibrated_detected": 0.4482758620689655,
+     "calibrated_false_wake": 0.22962962962962963,
+     "scores_sha": "a4e40a84df"
+    }
+   ]
+  }
+ ]
+}

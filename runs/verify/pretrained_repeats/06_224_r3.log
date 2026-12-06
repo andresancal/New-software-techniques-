@@ -1,0 +1,16 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796285458.981987    2355 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796285458.987134    2355 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1796285459.000478    2355 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796285459.000529    2355 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796285459.000531    2355 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796285459.000532    2355 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+.venv/lib/python3.11/site-packages/akida_models/model_io.py:147: UserWarning: Model akidanet_imagenet_224_alpha_50_edge_iq8_wq4_aq4.h5 has been trained with akida_models 1.1.10 which is the last version supporting 1.0 models training. Continuing execution.
+  warnings.warn(f'Model {model_name_v1} has been trained with akida_models 1.1.10 which is '
+WARNING:tensorflow:No training configuration found in the save file, so the model was *not* compiled. Compile it manually.
+kitti_06: 106 keyframes learned from one image each in 25 s (66 spikes per frame into the learning layer, num_weights 78)
+| gate | AUROC (5-frame mean) | false wakes at 90% of revisits | energy per detected revisit (mJ) | recall1 within 2 | AUROC (single frame) |
+|---|---|---|---|---|---|
+| akida gate, pretrained backbone + on-chip learning | 0.79 | 0.77 | not measured | 0.74 | 0.73 |
+each keyframe image recalls its own keyframe: 0.9056603773584906
+processors (Minimal): {'processors': 46, 'sequences': 1, 'of': 78}

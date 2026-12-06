@@ -1,0 +1,50 @@
+{
+ "protocol": "kitti_05",
+ "backend": "software",
+ "backbone": "AkidaNet 0.5 edge, ImageNet, 224x224",
+ "input": [
+  224,
+  224
+ ],
+ "keyframes_learned": 185,
+ "keyframes_held_out": 0,
+ "views_per_keyframe": 1,
+ "augmentation": "none",
+ "spikes_into_learning_layer_mean": 76.82162162162162,
+ "num_weights": 92,
+ "learn_seconds": 31.63377285003662,
+ "akida": {
+  "auroc": 0.7150360460907336,
+  "false_wake_rate_at_90": 0.755859375,
+  "false_wake_rate": 0.755859375,
+  "energy_mJ_per_detected_revisit": "not measured",
+  "recall1_within_2": 0.637065637065637,
+  "auroc_single_frame": 0.708484782215251,
+  "false_wake_rate_at_90_single_frame": 0.7861328125,
+  "threshold": 30.759999999999998,
+  "threshold_source": "set after the run to catch 90% of revisits",
+  "revisits_caught": 0.8996138996138996,
+  "counts": {
+   "frames_played": 1381,
+   "frames_scored": 1283,
+   "revisits": 259,
+   "new_frames": 1024,
+   "wakes": 1105,
+   "revisits_detected": 233
+  },
+  "utility": {
+   "w": 0.8001448225923244,
+   "Eg_mJ": null,
+   "Ed_mJ": null,
+   "criterion_holds": null,
+   "note": "not measured"
+  }
+ },
+ "self_recall": 0.9459459459459459,
+ "activity": "Average framerate = 39.93 fps",
+ "fit_minimal": {
+  "processors": 46,
+  "sequences": 1,
+  "of": 78
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+ "cores": 4,
+ "frames_timed": 100,
+ "rows": [
+  {
+   "keyframes": 100,
+   "sad": {
+    "median_ms": 0.5586264999237756,
+    "mean_ms": 0.5594426299785482,
+    "p95_ms": 0.6416257498585765
+   },
+   "lowres_hog": {
+    "median_ms": 0.4303010000512586,
+    "mean_ms": 0.4379092899898751,
+    "p95_ms": 0.4897902497532413
+   },
+   "akida_software": {
+    "median_ms": 1.7725090001476929,
+    "mean_ms": 1.7793410800140919,
+    "p95_ms": 1.8138639500193676
+   },
+   "akida_parameters": 26052,
+   "akida_fit_akd1000": {
+    "processors": 4,
+    "sequences": 1,
+    "of": 78
+   }
+  },
+  {
+   "keyframes": 1000,
+   "sad": {
+    "median_ms": 3.8437114999396726,
+    "mean_ms": 3.9135966500361974,
+    "p95_ms": 4.396956150344522
+   },
+   "lowres_hog": {
+    "median_ms": 0.7860885000354756,
+    "mean_ms": 0.7906529000092632,
+    "p95_ms": 0.8603639498460325
+   },
+   "akida_software": {
+    "median_ms": 1.8082785002206947,
+    "mean_ms": 1.850602720041934,
+    "p95_ms": 2.037446450322022
+   },
+   "akida_parameters": 142152,
+   "akida_fit_akd1000": {
+    "processors": 4,
+    "sequences": 1,
+    "of": 78
+   }
+  },
+  {
+   "keyframes": 10000,
+   "sad": {
+    "median_ms": 53.84640799979934,
+    "mean_ms": 55.99354153999684,
+    "p95_ms": 71.24122849977539
+   },
+   "lowres_hog": {
+    "median_ms": 4.147775999854275,
+    "mean_ms": 4.164426719971743,
+    "p95_ms": 4.412900699799138
+   },
+   "akida_software": {
+    "median_ms": 1.8527610000091954,
+    "mean_ms": 2.0861397199905696,
+    "p95_ms": 2.881248900143873
+   },
+   "akida_parameters": 1303152,
+   "akida_fit_akd1000": {
+    "processors": 4,
+    "sequences": 1,
+    "of": 78
+   }
+  }
+ ],
+ "what": "time of one frame alone; SAD and HOG: resize to 64x32, descriptor and match against N keyframes; Akida gate: one predict() on the software backend (CPU), output layer of N neurons, untrained weights"
+}

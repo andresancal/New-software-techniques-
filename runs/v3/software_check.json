@@ -1,0 +1,64 @@
+{
+ "gardens_A": {
+  "run": "runs/v3/swcheck_gardens_A",
+  "frames": 200,
+  "auroc": 0.9326,
+  "threshold": 4.34498614192009,
+  "wakes": {
+   "new_or_changed": 115
+  },
+  "stored": "runs/v2/dry_gardens_A",
+  "stored_auroc": 0.9326,
+  "stored_threshold": 4.34498614192009,
+  "stored_wakes": {
+   "new_or_changed": 115
+  },
+  "same_model_file": true,
+  "match": true,
+  "score_max_abs_difference": 0.0
+ },
+ "gardens_B": {
+  "run": "runs/v3/swcheck_gardens_B",
+  "frames": 200,
+  "auroc": 0.8805000000000001,
+  "threshold": 5.108555307388307,
+  "wakes": {
+   "new_or_changed": 112
+  },
+  "stored": "runs/v2/dry_gardens_B",
+  "stored_auroc": 0.8805000000000001,
+  "stored_threshold": 5.108555307388307,
+  "stored_wakes": {
+   "new_or_changed": 112
+  },
+  "same_model_file": true,
+  "match": true,
+  "score_max_abs_difference": 0.0
+ },
+ "cold2_A": {
+  "run": "runs/v3/dry_cold2_A",
+  "frames": 836,
+  "auroc": 0.9943620721215449,
+  "threshold": 2.548511199951172,
+  "wakes": {
+   "new_or_changed": 165
+  },
+  "stored": "runs/v2/cold2/scores_A.npz, all/akida/0/seq1_cloudy3",
+  "stored_auroc": 0.9943620721215449,
+  "match": true,
+  "score_max_abs_difference": 0.0
+ },
+ "cold2_B": {
+  "run": "runs/v3/dry_cold2_B",
+  "frames": 836,
+  "auroc": 0.8983624626043143,
+  "threshold": 5.99628837108612,
+  "wakes": {
+   "new_or_changed": 410
+  },
+  "stored": "runs/v2/cold2/scores_B.npz, all/akida/0/seq1_cloudy3",
+  "stored_auroc": 0.8983624626043143,
+  "match": true,
+  "score_max_abs_difference": 0.0
+ }
+}

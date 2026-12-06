@@ -1,0 +1,166 @@
+{
+ "protocol": "kitti_00",
+ "framing": "mapped",
+ "backend": "software",
+ "device_version": null,
+ "model": "runs/v2/kitti_00/seed0/gate.fbz",
+ "model_sha256": "f65ec06d74919f3455bcaa3ac6fe46b5f208e7d61b1ca343b74a4c89f5ed1432",
+ "input": [
+  96,
+  64
+ ],
+ "frames": 2271,
+ "fps_target": 0.0,
+ "fps_achieved": 96.92407509686115,
+ "frames_late": null,
+ "latency_ms": {
+  "median": 2.4170299999468625,
+  "p95": 4.342470499977935,
+  "max": 78.8075849999359,
+  "what": "time of one predict() call seen from the host; software backend on the host CPU, not the chip"
+ },
+ "latency_parts_ms": {
+  "read": {
+   "median": 4.351283999994848,
+   "p95": 8.267713500003993,
+   "max": 75.95374200002425
+  },
+  "resize": {
+   "median": 1.8757349999987127,
+   "p95": 3.3333255000229656,
+   "max": 102.50398099992708
+  },
+  "infer": {
+   "median": 2.4170299999468625,
+   "p95": 4.342470499977935,
+   "max": 78.8075849999359
+  },
+  "logic": {
+   "median": 0.04810899997664819,
+   "p95": 0.07942899998170105,
+   "max": 4.135777999977108
+  },
+  "what": "read = file read and decode; resize = RGB conversion and bilinear resize on the host; infer = one predict() call (on the board: transfer to the device, chip inference and read-back together, the host cannot split them; the chip's own rate is board.fps); logic = largest output, 5-frame mean and the wake decision; the hook is timed in hook_ms"
+ },
+ "threshold": 6.513609466552736,
+ "threshold_source": "chosen after the run on its first 30% of frames",
+ "relocalize_trigger": "DistanceTrigger",
+ "wakes": {
+  "new_or_changed": 1870,
+  "relocalize": 6
+ },
+ "hook": {
+  "name": "hooks:stub",
+  "calls": 1876
+ },
+ "at_this_threshold": {
+  "events": 1561,
+  "events_detected": 1467,
+  "detected": 0.9397821909032671,
+  "false_wake_rate": 0.5179153094462541,
+  "relocalize_wakes": 6,
+  "relocalize_on_known_frames": 2,
+  "wake_fraction_w": 0.8260678115367679,
+  "energy_mJ_per_detected_event": "not measured",
+  "utility": {
+   "w": 0.8260678115367679,
+   "Eg_mJ": null,
+   "Ed_mJ": null,
+   "criterion_holds": null,
+   "note": "not measured"
+  },
+  "after_calibration_part": {
+   "frames": 1590,
+   "events": 1014,
+   "events_detected": 975,
+   "detected": 0.9615384615384616,
+   "false_wake_rate": 0.5190972222222222
+  }
+ },
+ "metrics": {
+  "mapped_framing": {
+   "auroc": 0.8785179048759773,
+   "auroc_interval95": [
+    0.8215175850883475,
+    0.9292749256549966
+   ],
+   "auroc_single_frame": 0.8416783695409482,
+   "oracle": {
+    "threshold": 5.525497627258301,
+    "detected": 0.9000640614990391,
+    "false_wake_rate": 0.30456026058631924,
+    "new_or_changed": 1561,
+    "known": 614,
+    "events_detected": 1405,
+    "false_wakes": 187
+   },
+   "calibrated": {
+    "threshold": 6.513609466552736,
+    "calibration_frames": 681,
+    "calibration_new": 547,
+    "calibration_known": 38,
+    "test": {
+     "threshold": 6.513609466552736,
+     "detected": 0.9615384615384616,
+     "false_wake_rate": 0.5190972222222222,
+     "new_or_changed": 1014,
+     "known": 576,
+     "events_detected": 975,
+     "false_wakes": 299
+    }
+   },
+   "wake_fraction_by_p_new": {
+    "0.5": 0.6023121610426792,
+    "0.2": 0.42366102076886325,
+    "0.1": 0.36411064067759125,
+    "0.05": 0.33433545063195524,
+    "0.01": 0.31051529859544647
+   },
+   "energy_mJ_per_detected_event": "not measured",
+   "utility": {
+    "w": 0.7335975341259358,
+    "Eg_mJ": null,
+    "Ed_mJ": null,
+    "criterion_holds": null,
+    "note": "not measured"
+   },
+   "frames_played": 2271,
+   "wakes_on_this_stream": 1666
+  },
+  "draft_framing": {
+   "auroc": 0.8785179048759773,
+   "false_wake_rate_at_90": 0.3068545803971813,
+   "false_wake_rate": 0.3068545803971813,
+   "energy_mJ_per_detected_revisit": "not measured",
+   "recall1_within_2": 0.8941368078175895,
+   "auroc_single_frame": 0.8416783695409482,
+   "false_wake_rate_at_90_single_frame": 0.48110185778347214,
+   "threshold": 3.821878910064697,
+   "threshold_source": "set after the run to catch 90% of revisits",
+   "revisits_caught": 0.8990228013029316,
+   "counts": {
+    "frames_played": 2271,
+    "frames_scored": 2175,
+    "revisits": 614,
+    "new_frames": 1561,
+    "wakes": 1075,
+    "revisits_detected": 552
+   },
+   "utility": {
+    "w": 0.47335975341259356,
+    "Eg_mJ": null,
+    "Ed_mJ": null,
+    "criterion_holds": null,
+    "note": "not measured"
+   }
+  }
+ },
+ "energy_inputs": {
+  "gate_mJ_per_frame": "not measured: needs the board",
+  "gate_above_floor_mJ_per_frame": "not measured: needs the board",
+  "descriptor_mJ_per_frame": "not measured",
+  "descriptor_source": "not measured"
+ },
+ "board": "not measured: needs the board",
+ "board_vs_software": "not measured: needs the board"
+}

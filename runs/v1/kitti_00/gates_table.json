@@ -1,0 +1,110 @@
+{
+ "low-resolution descriptor distance (HOG, 64x32)": {
+  "auroc": 0.9110717656772506,
+  "false_wake_rate_at_90": 0.30913490623109496,
+  "false_wake_rate": 0.30913490623109496,
+  "energy_mJ_per_detected_revisit": "not measured",
+  "recall1_within_2": 0.8289902280130294,
+  "auroc_single_frame": 0.9024564950509488,
+  "false_wake_rate_at_90_single_frame": 0.3932244404113733,
+  "threshold": 0.6939462900161742,
+  "threshold_source": "set after the run to catch 90% of revisits",
+  "revisits_caught": 0.8990228013029316,
+  "counts": {
+   "frames_played": 2271,
+   "frames_scored": 2267,
+   "revisits": 614,
+   "new_frames": 1653,
+   "wakes": 1067,
+   "revisits_detected": 552
+  },
+  "utility": {
+   "w": 0.4698370761778952,
+   "Eg_mJ": null,
+   "Ed_mJ": null,
+   "criterion_holds": null,
+   "note": "not measured"
+  }
+ },
+ "SAD on 64x32 patch-normalised grey": {
+  "auroc": 0.8954836828114315,
+  "false_wake_rate_at_90": 0.5196612220205686,
+  "false_wake_rate": 0.5196612220205686,
+  "energy_mJ_per_detected_revisit": "not measured",
+  "recall1_within_2": 0.8208469055374593,
+  "auroc_single_frame": 0.8722941803571042,
+  "false_wake_rate_at_90_single_frame": 0.6364186327888687,
+  "threshold": -0.9230157482624054,
+  "threshold_source": "set after the run to catch 90% of revisits",
+  "revisits_caught": 0.8990228013029316,
+  "counts": {
+   "frames_played": 2271,
+   "frames_scored": 2267,
+   "revisits": 614,
+   "new_frames": 1653,
+   "wakes": 1413,
+   "revisits_detected": 552
+  },
+  "utility": {
+   "w": 0.6221928665785997,
+   "Eg_mJ": null,
+   "Ed_mJ": null,
+   "criterion_holds": null,
+   "note": "not measured"
+  }
+ },
+ "VPRTempo-style network": {
+  "auroc": 0.8933998198911857,
+  "false_wake_rate_at_90": 0.4053236539624924,
+  "false_wake_rate": 0.4053236539624924,
+  "energy_mJ_per_detected_revisit": "not measured",
+  "recall1_within_2": 0.6172638436482085,
+  "auroc_single_frame": 0.7842694459387827,
+  "false_wake_rate_at_90_single_frame": 0.7658802177858439,
+  "threshold": 0.02521877493737157,
+  "threshold_source": "set after the run to catch 90% of revisits",
+  "revisits_caught": 0.8990228013029316,
+  "counts": {
+   "frames_played": 2271,
+   "frames_scored": 2267,
+   "revisits": 614,
+   "new_frames": 1653,
+   "wakes": 1222,
+   "revisits_detected": 552
+  },
+  "utility": {
+   "w": 0.5380889476001761,
+   "Eg_mJ": null,
+   "Ed_mJ": null,
+   "criterion_holds": null,
+   "note": "not measured"
+  }
+ },
+ "akida gate (software backend)": {
+  "auroc": 0.8760333102778287,
+  "false_wake_rate_at_90": 0.3139745916515426,
+  "false_wake_rate": 0.3139745916515426,
+  "energy_mJ_per_detected_revisit": "not measured",
+  "recall1_within_2": 0.8941368078175895,
+  "auroc_single_frame": 0.8399209018840483,
+  "false_wake_rate_at_90_single_frame": 0.4863883847549909,
+  "threshold": 3.821878910064697,
+  "threshold_source": "set after the run to catch 90% of revisits",
+  "revisits_caught": 0.8990228013029316,
+  "counts": {
+   "frames_played": 2271,
+   "frames_scored": 2267,
+   "revisits": 614,
+   "new_frames": 1653,
+   "wakes": 1075,
+   "revisits_detected": 552
+  },
+  "utility": {
+   "w": 0.47335975341259356,
+   "Eg_mJ": null,
+   "Ed_mJ": null,
+   "criterion_holds": null,
+   "note": "not measured"
+  }
+ }
+}

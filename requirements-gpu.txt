@@ -1,0 +1,8 @@
+# For salad_measure.py only, on the machine with the GPU. Any Python 3.10+ with CUDA.
+torch==2.15.0
+torchvision==0.29.2
+nvidia-ml-py==13.615.71
+numpy
+scikit-learn==1.9.1
+pillow==13.0.0
+pyyaml==6.0.4

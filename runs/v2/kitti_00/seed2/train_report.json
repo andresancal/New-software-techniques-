@@ -1,0 +1,99 @@
+{
+ "protocol": "kitti_00",
+ "backend": "software",
+ "seed": 2,
+ "keyframes": 314,
+ "params": 53658,
+ "steps_float": 3000,
+ "steps_qat": 1500,
+ "train_seconds": 177.98915815353394,
+ "float": {
+  "auroc": 0.9090639717712065,
+  "false_wake_rate_at_90": 0.21268417680973734,
+  "false_wake_rate": 0.21268417680973734,
+  "energy_mJ_per_detected_revisit": "not measured",
+  "recall1_within_2": 0.9218241042345277,
+  "auroc_single_frame": 0.8780557022037575,
+  "false_wake_rate_at_90_single_frame": 0.30301089045483665,
+  "threshold": 4.867270097732544,
+  "threshold_source": "set after the run to catch 90% of revisits",
+  "revisits_caught": 0.8990228013029316,
+  "counts": {
+   "frames_played": 2271,
+   "frames_scored": 2175,
+   "revisits": 614,
+   "new_frames": 1561,
+   "wakes": 897,
+   "revisits_detected": 552
+  },
+  "utility": {
+   "w": 0.3949801849405548,
+   "Eg_mJ": null,
+   "Ed_mJ": null,
+   "criterion_holds": null,
+   "note": "not measured"
+  }
+ },
+ "keras_4bit": {
+  "auroc": 0.902425155510854,
+  "false_wake_rate_at_90": 0.2274183215887252,
+  "false_wake_rate": 0.2274183215887252,
+  "energy_mJ_per_detected_revisit": "not measured",
+  "recall1_within_2": 0.9087947882736156,
+  "auroc_single_frame": 0.8686598417868775,
+  "false_wake_rate_at_90_single_frame": 0.34657270980140936,
+  "threshold": 4.78021014213562,
+  "threshold_source": "set after the run to catch 90% of revisits",
+  "revisits_caught": 0.8990228013029316,
+  "counts": {
+   "frames_played": 2271,
+   "frames_scored": 2175,
+   "revisits": 614,
+   "new_frames": 1561,
+   "wakes": 920,
+   "revisits_detected": 552
+  },
+  "utility": {
+   "w": 0.4051078819903126,
+   "Eg_mJ": null,
+   "Ed_mJ": null,
+   "criterion_holds": null,
+   "note": "not measured"
+  }
+ },
+ "akida": {
+  "auroc": 0.8999012993842167,
+  "false_wake_rate_at_90": 0.2293401665598975,
+  "false_wake_rate": 0.2293401665598975,
+  "energy_mJ_per_detected_revisit": "not measured",
+  "recall1_within_2": 0.9104234527687296,
+  "auroc_single_frame": 0.8652903530059868,
+  "false_wake_rate_at_90_single_frame": 0.32671364509929535,
+  "threshold": 4.768502292633055,
+  "threshold_source": "set after the run to catch 90% of revisits",
+  "revisits_caught": 0.8990228013029316,
+  "counts": {
+   "frames_played": 2271,
+   "frames_scored": 2175,
+   "revisits": 614,
+   "new_frames": 1561,
+   "wakes": 923,
+   "revisits_detected": 552
+  },
+  "utility": {
+   "w": 0.40642888595332455,
+   "Eg_mJ": null,
+   "Ed_mJ": null,
+   "criterion_holds": null,
+   "note": "not measured"
+  }
+ },
+ "akida_vs_keras_output_correlation": 0.9981987976731476,
+ "akida_vs_keras_top1_agreement": 0.8414795244385733,
+ "activity": "Average framerate = 1536.54 fps",
+ "fit_minimal": {
+  "processors": 4,
+  "sequences": 1,
+  "of": 78
+ }
+}

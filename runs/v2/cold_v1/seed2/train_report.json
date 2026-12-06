@@ -1,0 +1,199 @@
+{
+ "protocol": "cold_v1_seq1_sunny1",
+ "backend": "software",
+ "seed": 2,
+ "keyframes": 119,
+ "params": 28503,
+ "training_images": 119,
+ "views_per_run": {
+  "seq1_cloudy1": 119
+ },
+ "steps_float": 3000,
+ "steps_qat": 1500,
+ "train_seconds": 359.01391220092773,
+ "float": {
+  "auroc": 0.5362218645873473,
+  "false_wake_rate_at_90": 0.9363057324840764,
+  "false_wake_rate": 0.9363057324840764,
+  "energy_mJ_per_detected_revisit": "not measured",
+  "recall1_within_2": 0.7241992882562278,
+  "auroc_single_frame": 0.5384998979985041,
+  "false_wake_rate_at_90_single_frame": 0.9171974522292994,
+  "threshold": 1.6214611050486563,
+  "threshold_source": "set after the run to catch 90% of revisits",
+  "revisits_caught": 0.8985765124555161,
+  "counts": {
+   "frames_played": 799,
+   "frames_scored": 719,
+   "revisits": 562,
+   "new_frames": 157,
+   "wakes": 732,
+   "revisits_detected": 505
+  },
+  "utility": {
+   "w": 0.9161451814768461,
+   "Eg_mJ": null,
+   "Ed_mJ": null,
+   "criterion_holds": null,
+   "note": "not measured"
+  }
+ },
+ "keras_4bit": {
+  "auroc": 0.5324818097332094,
+  "false_wake_rate_at_90": 0.9808917197452229,
+  "false_wake_rate": 0.9808917197452229,
+  "energy_mJ_per_detected_revisit": "not measured",
+  "recall1_within_2": 0.6868327402135231,
+  "auroc_single_frame": 0.5323684747376295,
+  "false_wake_rate_at_90_single_frame": 0.9554140127388535,
+  "threshold": 1.376947054862976,
+  "threshold_source": "set after the run to catch 90% of revisits",
+  "revisits_caught": 0.8985765124555161,
+  "counts": {
+   "frames_played": 799,
+   "frames_scored": 719,
+   "revisits": 562,
+   "new_frames": 157,
+   "wakes": 739,
+   "revisits_detected": 505
+  },
+  "utility": {
+   "w": 0.9249061326658323,
+   "Eg_mJ": null,
+   "Ed_mJ": null,
+   "criterion_holds": null,
+   "note": "not measured"
+  }
+ },
+ "akida": {
+  "auroc": 0.5328218147199493,
+  "false_wake_rate_at_90": 0.9808917197452229,
+  "false_wake_rate": 0.9808917197452229,
+  "energy_mJ_per_detected_revisit": "not measured",
+  "recall1_within_2": 0.699288256227758,
+  "auroc_single_frame": 0.5324591427340934,
+  "false_wake_rate_at_90_single_frame": 0.9426751592356688,
+  "threshold": 1.3322587704658506,
+  "threshold_source": "set after the run to catch 90% of revisits",
+  "revisits_caught": 0.8985765124555161,
+  "counts": {
+   "frames_played": 799,
+   "frames_scored": 719,
+   "revisits": 562,
+   "new_frames": 157,
+   "wakes": 739,
+   "revisits_detected": 505
+  },
+  "utility": {
+   "w": 0.9249061326658323,
+   "Eg_mJ": null,
+   "Ed_mJ": null,
+   "criterion_holds": null,
+   "note": "not measured"
+  }
+ },
+ "akida_vs_keras_output_correlation": 0.9990442436300296,
+ "akida_vs_keras_top1_agreement": 0.8760951188986232,
+ "training": {
+  "loss_per_epoch_float": [
+   2.7457149028778076,
+   1.8841174840927124,
+   1.7739696502685547,
+   1.7011375427246094,
+   1.6734048128128052,
+   1.6521432399749756,
+   1.6267046928405762,
+   1.6163685321807861,
+   1.6086429357528687,
+   1.6019974946975708
+  ],
+  "loss_per_epoch_qat": [
+   1.6811972856521606,
+   1.6537061929702759,
+   1.6512670516967773,
+   1.651469349861145,
+   1.6410167217254639,
+   1.6378782987594604,
+   1.6360186338424683,
+   1.6321721076965332,
+   1.6293777227401733,
+   1.624794363975525
+  ],
+  "steps_per_epoch": {
+   "float": 300,
+   "qat": 150
+  },
+  "loss_finite": true,
+  "loss_went_down": {
+   "float": true,
+   "qat": true
+  },
+  "qat_first_epoch_over_float_last_epoch": 1.0494381490712266,
+  "own_keyframes": {
+   "float": {
+    "top1_exact": 0.8319327731092437,
+    "top1_within_2": 1.0
+   },
+   "keras_4bit": {
+    "top1_exact": 0.8067226890756303,
+    "top1_within_2": 1.0
+   },
+   "akida": {
+    "top1_exact": 0.8151260504201681,
+    "top1_within_2": 1.0
+   }
+  },
+  "layer_activity_on_query": {
+   "conv_0": {
+    "zero": 0.558732931545291,
+    "at_max": 0.0009776828783375053,
+    "max_value": 15,
+    "channels_always_zero": 0,
+    "channels": 16
+   },
+   "sep_1": {
+    "zero": 0.5947510071182729,
+    "at_max": 0.0017384197695035461,
+    "max_value": 15,
+    "channels_always_zero": 0,
+    "channels": 32
+   },
+   "sep_2": {
+    "zero": 0.6750654300949103,
+    "at_max": 0.0012358791588443889,
+    "max_value": 15,
+    "channels_always_zero": 0,
+    "channels": 64
+   },
+   "sep_3": {
+    "zero": 0.5598990926157698,
+    "at_max": 0.0014960106382978723,
+    "max_value": 15,
+    "channels_always_zero": 0,
+    "channels": 128
+   }
+  },
+  "activation_quantizer_axis": {
+   "conv_0/relu": "per-tensor",
+   "sep_1/relu": "per-tensor",
+   "sep_2/relu": "per-tensor",
+   "sep_3/relu": "per-tensor"
+  },
+  "input": {
+   "dtype": "uint8",
+   "shape": [
+    64,
+    96,
+    3
+   ],
+   "min": 0,
+   "max": 255
+  }
+ },
+ "activity": "Average framerate = 1736.96 fps",
+ "fit_minimal": {
+  "processors": 4,
+  "sequences": 1,
+  "of": 78
+ }
+}

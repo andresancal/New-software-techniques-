@@ -1,0 +1,149 @@
+{
+ "protocol": "gardens_A_day_right",
+ "framing": "mapped",
+ "backend": "software",
+ "device_version": null,
+ "model": "draft_reference/gate_A.fbz",
+ "model_sha256": "3a7c15fa704fdda2dddeea840c5e5cbebb918b3892158d3f34234c8d26128080",
+ "input": [
+  96,
+  64
+ ],
+ "frames": 200,
+ "fps_target": 10,
+ "fps_achieved": 9.999892901646636,
+ "frames_late": 0,
+ "latency_ms": {
+  "median": 2.5623639999139414,
+  "p95": 3.7316469498364313,
+  "max": 9.802257000046666,
+  "what": "time of one predict() call seen from the host; software backend on the host CPU, not the chip"
+ },
+ "latency_parts_ms": {
+  "read": {
+   "median": 2.8640364998864243,
+   "p95": 4.234468299591753,
+   "max": 19.844560999445093
+  },
+  "resize": {
+   "median": 2.2227499998734856,
+   "p95": 3.2545679997383554,
+   "max": 7.895335000284831
+  },
+  "infer": {
+   "median": 2.5623639999139414,
+   "p95": 3.7316469498364313,
+   "max": 9.802257000046666
+  },
+  "logic": {
+   "median": 0.050939000175276306,
+   "p95": 0.07624469953952939,
+   "max": 0.1991139997699065
+  },
+  "what": "read = file read and decode; resize = RGB conversion and bilinear resize on the host; infer = one predict() call (on the board: transfer to the device, chip inference and read-back together, the host cannot split them; the chip's own rate is board.fps); logic = largest output, 5-frame mean and the wake decision; the hook is timed in hook_ms"
+ },
+ "threshold": 4.34498614192009,
+ "threshold_kind": "oracle",
+ "threshold_source": "ORACLE threshold: set after the run on the frames it is scored on, to detect 90% of the new frames, no calibration split",
+ "relocalize_trigger": "FrameTrigger",
+ "wakes": {
+  "new_or_changed": 115
+ },
+ "hook": {
+  "name": "hooks:stub",
+  "calls": 115
+ },
+ "at_this_threshold": {
+  "events": 100,
+  "events_detected": 90,
+  "detected": 0.9,
+  "false_wake_rate": 0.25,
+  "relocalize_wakes": 0,
+  "relocalize_on_known_frames": 0,
+  "wake_fraction_w": 0.575,
+  "energy_mJ_per_detected_event": "not measured",
+  "utility": {
+   "w": 0.575,
+   "Eg_mJ": null,
+   "Ed_mJ": null,
+   "criterion_holds": null,
+   "note": "not measured"
+  },
+  "note": "oracle threshold: the detected and false-wake rates at it are not held-out results. Use this run for energy, speed and the board-against-software agreement."
+ },
+ "metrics": {
+  "mapped_framing": {
+   "auroc": 0.9326,
+   "auroc_interval95": [
+    0.865904761904762,
+    0.9822380952380951
+   ],
+   "auroc_single_frame": 0.8519,
+   "oracle": {
+    "threshold": 4.34498614192009,
+    "detected": 0.9,
+    "false_wake_rate": 0.25,
+    "new_or_changed": 100,
+    "known": 100,
+    "events_detected": 90,
+    "false_wakes": 25
+   },
+   "calibrated": {
+    "threshold": null,
+    "note": "no new frames in the calibration part"
+   },
+   "wake_fraction_by_p_new": {
+    "0.5": 0.575,
+    "0.2": 0.38,
+    "0.1": 0.315,
+    "0.05": 0.2825,
+    "0.01": 0.2565
+   },
+   "energy_mJ_per_detected_event": "not measured",
+   "utility": {
+    "w": 0.575,
+    "Eg_mJ": null,
+    "Ed_mJ": null,
+    "criterion_holds": null,
+    "note": "not measured"
+   },
+   "frames_played": 200,
+   "wakes_on_this_stream": 115
+  },
+  "draft_framing": {
+   "auroc": 0.9326,
+   "false_wake_rate_at_90": 0.19,
+   "false_wake_rate": 0.19,
+   "energy_mJ_per_detected_revisit": "not measured",
+   "recall1_within_2": 0.79,
+   "auroc_single_frame": 0.8519000000000001,
+   "false_wake_rate_at_90_single_frame": 0.4,
+   "threshold": 3.9027701234817505,
+   "threshold_source": "set after the run to catch 90% of revisits",
+   "revisits_caught": 0.9,
+   "counts": {
+    "frames_played": 200,
+    "frames_scored": 200,
+    "revisits": 100,
+    "new_frames": 100,
+    "wakes": 109,
+    "revisits_detected": 90
+   },
+   "utility": {
+    "w": 0.545,
+    "Eg_mJ": null,
+    "Ed_mJ": null,
+    "criterion_holds": null,
+    "note": "not measured"
+   }
+  }
+ },
+ "energy_inputs": {
+  "gate_mJ_per_frame": "not measured: needs the board",
+  "gate_above_floor_mJ_per_frame": "not measured: needs the board",
+  "descriptor_mJ_per_frame": "not measured",
+  "descriptor_source": "not measured"
+ },
+ "board": "not measured: needs the board",
+ "board_vs_software": "not measured: needs the board"
+}

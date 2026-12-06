@@ -1,0 +1,50 @@
+{
+ "protocol": "gardens_B_day_right",
+ "backend": "software",
+ "backbone": "AkidaNet 0.5 edge, ImageNet, 224x224",
+ "input": [
+  224,
+  224
+ ],
+ "keyframes_learned": 100,
+ "keyframes_held_out": 0,
+ "views_per_keyframe": 1,
+ "augmentation": "none",
+ "spikes_into_learning_layer_mean": 70.17,
+ "num_weights": 84,
+ "learn_seconds": 19.976210594177246,
+ "akida": {
+  "auroc": 0.84215,
+  "false_wake_rate_at_90": 0.54,
+  "false_wake_rate": 0.54,
+  "energy_mJ_per_detected_revisit": "not measured",
+  "recall1_within_2": 0.49,
+  "auroc_single_frame": 0.7948000000000001,
+  "false_wake_rate_at_90_single_frame": 0.55,
+  "threshold": 29.78,
+  "threshold_source": "set after the run to catch 90% of revisits",
+  "revisits_caught": 0.9,
+  "counts": {
+   "frames_played": 200,
+   "frames_scored": 200,
+   "revisits": 100,
+   "new_frames": 100,
+   "wakes": 144,
+   "revisits_detected": 90
+  },
+  "utility": {
+   "w": 0.72,
+   "Eg_mJ": null,
+   "Ed_mJ": null,
+   "criterion_holds": null,
+   "note": "not measured"
+  }
+ },
+ "self_recall": 0.95,
+ "activity": "Average framerate = 24.93 fps",
+ "fit_minimal": {
+  "processors": 46,
+  "sequences": 1,
+  "of": 78
+ }
+}

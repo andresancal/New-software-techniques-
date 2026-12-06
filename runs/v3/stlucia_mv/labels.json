@@ -1,0 +1,274 @@
+{
+ "A": {
+  "segments": {
+   "count": 16,
+   "not_in_map": [
+    2,
+    7,
+    12
+   ],
+   "held_out": {
+    "100909_0845": [
+     0,
+     5,
+     10,
+     15
+    ],
+    "100909_1000": [
+     1,
+     6,
+     11
+    ],
+    "100909_1210": [
+     3,
+     8,
+     13
+    ],
+    "100909_1410": [
+     4,
+     9,
+     14
+    ]
+   }
+  },
+  "keyframes": 437,
+  "training_images": 1311,
+  "views_found": {
+   "100909_0845": 306,
+   "100909_1000": 335,
+   "100909_1210": 335,
+   "100909_1410": 335
+  },
+  "views_per_keyframe": {
+   "3": 437
+  },
+  "queries": {
+   "100909_0845": {
+    "frames": 1041,
+    "known": 601,
+    "new": 312,
+    "excluded": {
+     "edge": 21,
+     "band": 107
+    },
+    "pieces": 7
+   },
+   "100909_1000": {
+    "frames": 739,
+    "known": 267,
+    "new": 367,
+    "excluded": {
+     "edge": 9,
+     "band": 96
+    },
+    "pieces": 3
+   },
+   "100909_1210": {
+    "frames": 650,
+    "known": 318,
+    "new": 236,
+    "excluded": {
+     "edge": 12,
+     "band": 84
+    },
+    "pieces": 3
+   },
+   "100909_1410": {
+    "frames": 661,
+    "known": 255,
+    "new": 294,
+    "excluded": {
+     "edge": 17,
+     "band": 95
+    },
+    "pieces": 6
+   }
+  },
+  "leakage": {
+   "100909_0845": {
+    "no query image is a training image": true,
+    "no query image is byte-identical to a training image": true,
+    "every known frame is at least 10 m from every training image of its own traverse": true,
+    "every new frame is at least 15 m from every training image of any traverse": true,
+    "every known frame is in a segment held out for its traverse": true,
+    "every new frame is in a segment not in the map": true,
+    "no keyframe is in a segment not in the map": true,
+    "it has known and new frames": true,
+    "closest own training image to a known frame, m": 10.269872685395395,
+    "closest training image to a new frame, m": 25.229503294085948
+   },
+   "100909_1000": {
+    "no query image is a training image": true,
+    "no query image is byte-identical to a training image": true,
+    "every known frame is at least 10 m from every training image of its own traverse": true,
+    "every new frame is at least 15 m from every training image of any traverse": true,
+    "every known frame is in a segment held out for its traverse": true,
+    "every new frame is in a segment not in the map": true,
+    "no keyframe is in a segment not in the map": true,
+    "it has known and new frames": true,
+    "closest own training image to a known frame, m": 10.392668811375376,
+    "closest training image to a new frame, m": 24.802830271326197
+   },
+   "100909_1210": {
+    "no query image is a training image": true,
+    "no query image is byte-identical to a training image": true,
+    "every known frame is at least 10 m from every training image of its own traverse": true,
+    "every new frame is at least 15 m from every training image of any traverse": true,
+    "every known frame is in a segment held out for its traverse": true,
+    "every new frame is in a segment not in the map": true,
+    "no keyframe is in a segment not in the map": true,
+    "it has known and new frames": true,
+    "closest own training image to a known frame, m": 10.081797864899707,
+    "closest training image to a new frame, m": 24.960676676825088
+   },
+   "100909_1410": {
+    "no query image is a training image": true,
+    "no query image is byte-identical to a training image": true,
+    "every known frame is at least 10 m from every training image of its own traverse": true,
+    "every new frame is at least 15 m from every training image of any traverse": true,
+    "every known frame is in a segment held out for its traverse": true,
+    "every new frame is in a segment not in the map": true,
+    "no keyframe is in a segment not in the map": true,
+    "it has known and new frames": true,
+    "closest own training image to a known frame, m": 10.011568843176887,
+    "closest training image to a new frame, m": 24.646469824182848
+   }
+  }
+ },
+ "B": {
+  "segments": {
+   "count": 16,
+   "not_in_map": [
+    4,
+    9,
+    14
+   ],
+   "held_out": {
+    "100909_0845": [
+     2,
+     7,
+     12
+    ],
+    "100909_1000": [
+     3,
+     8,
+     13
+    ],
+    "100909_1210": [
+     0,
+     5,
+     10,
+     15
+    ],
+    "100909_1410": [
+     1,
+     6,
+     11
+    ]
+   }
+  },
+  "keyframes": 436,
+  "training_images": 1308,
+  "views_found": {
+   "100909_0845": 335,
+   "100909_1000": 334,
+   "100909_1210": 305,
+   "100909_1410": 334
+  },
+  "views_per_keyframe": {
+   "3": 436
+  },
+  "queries": {
+   "100909_0845": {
+    "frames": 720,
+    "known": 379,
+    "new": 240,
+    "excluded": {
+     "edge": 40,
+     "band": 61
+    },
+    "pieces": 6
+   },
+   "100909_1000": {
+    "frames": 642,
+    "known": 340,
+    "new": 226,
+    "excluded": {
+     "edge": 8,
+     "band": 68
+    },
+    "pieces": 3
+   },
+   "100909_1210": {
+    "frames": 770,
+    "known": 489,
+    "new": 209,
+    "excluded": {
+     "edge": 13,
+     "band": 59
+    },
+    "pieces": 4
+   },
+   "100909_1410": {
+    "frames": 553,
+    "known": 263,
+    "new": 217,
+    "excluded": {
+     "edge": 18,
+     "band": 55
+    },
+    "pieces": 6
+   }
+  },
+  "leakage": {
+   "100909_0845": {
+    "no query image is a training image": true,
+    "no query image is byte-identical to a training image": true,
+    "every known frame is at least 10 m from every training image of its own traverse": true,
+    "every new frame is at least 15 m from every training image of any traverse": true,
+    "every known frame is in a segment held out for its traverse": true,
+    "every new frame is in a segment not in the map": true,
+    "no keyframe is in a segment not in the map": true,
+    "it has known and new frames": true,
+    "closest own training image to a known frame, m": 10.039697189302313,
+    "closest training image to a new frame, m": 25.169467994887032
+   },
+   "100909_1000": {
+    "no query image is a training image": true,
+    "no query image is byte-identical to a training image": true,
+    "every known frame is at least 10 m from every training image of its own traverse": true,
+    "every new frame is at least 15 m from every training image of any traverse": true,
+    "every known frame is in a segment held out for its traverse": true,
+    "every new frame is in a segment not in the map": true,
+    "no keyframe is in a segment not in the map": true,
+    "it has known and new frames": true,
+    "closest own training image to a known frame, m": 10.975755819937117,
+    "closest training image to a new frame, m": 25.47400342460594
+   },
+   "100909_1210": {
+    "no query image is a training image": true,
+    "no query image is byte-identical to a training image": true,
+    "every known frame is at least 10 m from every training image of its own traverse": true,
+    "every new frame is at least 15 m from every training image of any traverse": true,
+    "every known frame is in a segment held out for its traverse": true,
+    "every new frame is in a segment not in the map": true,
+    "no keyframe is in a segment not in the map": true,
+    "it has known and new frames": true,
+    "closest own training image to a known frame, m": 10.324121223014137,
+    "closest training image to a new frame, m": 24.98795332902245
+   },
+   "100909_1410": {
+    "no query image is a training image": true,
+    "no query image is byte-identical to a training image": true,
+    "every known frame is at least 10 m from every training image of its own traverse": true,
+    "every new frame is at least 15 m from every training image of any traverse": true,
+    "every known frame is in a segment held out for its traverse": true,
+    "every new frame is in a segment not in the map": true,
+    "no keyframe is in a segment not in the map": true,
+    "it has known and new frames": true,
+    "closest own training image to a known frame, m": 10.008402049453828,
+    "closest training image to a new frame, m": 25.466396924364005
+   }
+  }
+ }
+}

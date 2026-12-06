@@ -1,0 +1,142 @@
+{
+ "views": {
+  "1": {
+   "runs": [
+    "seq1_cloudy1"
+   ],
+   "keyframes": 119,
+   "training_images": 119,
+   "found": {
+    "seq1_cloudy1": 119
+   }
+  },
+  "2": {
+   "runs": [
+    "seq1_cloudy1",
+    "seq1_night1"
+   ],
+   "keyframes": 119,
+   "training_images": 231,
+   "found": {
+    "seq1_cloudy1": 119,
+    "seq1_night1": 112
+   }
+  },
+  "all": {
+   "runs": [
+    "seq1_cloudy1",
+    "seq1_cloudy2",
+    "seq1_cloudy3",
+    "seq1_night1",
+    "seq1_night2",
+    "seq1_night3"
+   ],
+   "keyframes": 119,
+   "training_images": 657,
+   "found": {
+    "seq1_cloudy1": 119,
+    "seq1_cloudy2": 88,
+    "seq1_cloudy3": 109,
+    "seq1_night1": 112,
+    "seq1_night2": 112,
+    "seq1_night3": 117
+   }
+  }
+ },
+ "queries": {
+  "seq1_sunny1": {
+   "frames": 799,
+   "known": 562,
+   "new": 157,
+   "excluded": {
+    "band": 62,
+    "heading": 18
+   },
+   "new_rooms": {
+    "ST-A": 38,
+    "TL-A": 119
+   }
+  },
+  "seq1_sunny2": {
+   "frames": 757,
+   "known": 577,
+   "new": 122,
+   "excluded": {
+    "band": 51,
+    "heading": 7
+   },
+   "new_rooms": {
+    "ST-A": 28,
+    "TL-A": 94
+   }
+  },
+  "seq1_sunny3": {
+   "frames": 776,
+   "known": 549,
+   "new": 136,
+   "excluded": {
+    "band": 46,
+    "heading": 45
+   },
+   "new_rooms": {
+    "ST-A": 27,
+    "TL-A": 109
+   }
+  },
+  "seq1_sunny4": {
+   "frames": 889,
+   "known": 642,
+   "new": 140,
+   "excluded": {
+    "band": 31,
+    "heading": 76
+   },
+   "new_rooms": {
+    "ST-A": 36,
+    "TL-A": 104
+   }
+  }
+ },
+ "leakage": {
+  "seq1_sunny1": {
+   "the run is in no training setting": true,
+   "no image file is shared with the training images": true,
+   "no image is byte-identical to a training image": true,
+   "the run does not overlap any training run in time": true,
+   "every new frame is at least 1 m from every training image": true,
+   "no training image is from a room outside the map": true,
+   "it has known and new frames": true,
+   "closest training image to a new frame, m": 1.4920251759223098
+  },
+  "seq1_sunny2": {
+   "the run is in no training setting": true,
+   "no image file is shared with the training images": true,
+   "no image is byte-identical to a training image": true,
+   "the run does not overlap any training run in time": true,
+   "every new frame is at least 1 m from every training image": true,
+   "no training image is from a room outside the map": true,
+   "it has known and new frames": true,
+   "closest training image to a new frame, m": 1.4903552612061985
+  },
+  "seq1_sunny3": {
+   "the run is in no training setting": true,
+   "no image file is shared with the training images": true,
+   "no image is byte-identical to a training image": true,
+   "the run does not overlap any training run in time": true,
+   "every new frame is at least 1 m from every training image": true,
+   "no training image is from a room outside the map": true,
+   "it has known and new frames": true,
+   "closest training image to a new frame, m": 1.4883998479121803
+  },
+  "seq1_sunny4": {
+   "the run is in no training setting": true,
+   "no image file is shared with the training images": true,
+   "no image is byte-identical to a training image": true,
+   "the run does not overlap any training run in time": true,
+   "every new frame is at least 1 m from every training image": true,
+   "no training image is from a room outside the map": true,
+   "it has known and new frames": true,
+   "closest training image to a new frame, m": 1.5071417980087334
+  }
+ }
+}

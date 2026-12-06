@@ -1,0 +1,115 @@
+# One config for every script. Paths are relative to this folder.
+
+input:
+  width: 96          # the draft's pipeline: camera -> 96x64 frame -> Akida network
+  height: 64
+
+gate:
+  smooth_frames: 5         # causal mean of the last 5 scores, done on the host
+  revisits_caught: 0.90    # operating point for the false-wake rate and the energy metric
+  recall_tolerance: 2      # Recall@1 counts a match within 2 keyframes
+
+framing:
+  detected: 0.90             # operating point: 90% of new-or-changed frames fire
+  calibration_part: 0.30     # the threshold is chosen on the first 30% of the query and applied to the rest
+
+relocalize:                  # the host's second reason to wake the descriptor (not decided by the gate)
+  trigger: distance          # distance | frames | none
+  distance_m: 200            # ask for a loop closure after this distance since the last correction
+  frames: 200                # used by the "frames" trigger, and when a sequence has no odometry
+
+playback:
+  fps: 10                  # frame rate of the replayed sequence (0 = as fast as possible)
+
+data:
+  gardens: data/gardenspoint     # day_left/ day_right/ night_right/ with Image000.jpg ... Image199.jpg
+  kitti: data/kitti              # written by prep_kitti.py
+  nordland: data/nordland        # optional, see README
+  stlucia: data/stlucia          # one folder per traverse with its video and GPS file, see README
+  cold: data/cold                # one folder per run, written by get_cold.sh, see README
+
+gardens:
+  keyframe_traverse: day_left
+  n_frames: 200
+  folds: {A: [0, 100], B: [100, 200]}   # keyframes: locations start..end-1 of day_left
+
+kitti:
+  map_fraction: 0.5          # keyframes come from the first half of the drive, the rest is the query
+  keyframe_spacing_m: 5.0    # one keyframe every 5 m of travel
+  revisit_radius_m: 5.0      # a query frame is a revisit if a stored keyframe is this close...
+  temporal_gap_frames: 100   # ...and that keyframe is not a temporal neighbour (about 10 s at 10 fps)
+  ignore_band_m: 0           # 0 = off. If set, frames that are not known but have a keyframe this close are excluded
+
+stlucia:                     # every value here is a first choice to confirm
+  keyframe_traverse: "100909_0845"       # the mapped drive (folder name under data/stlucia)
+  query_traverses: ["100909_1000", "100909_1210", "100909_1410"]   # the same route later the same day; missing folders are reported, not run
+  video_fps: 12.7            # capture rate from the dataset's frame_log.txt (the AVI header says 15)
+  frame_stride: 2            # keep every 2nd video frame: 6.3 fps
+  store_size: [320, 240]     # frames are stored once at half the camera resolution (640x480); null = full size
+  route_m: [0, 4000]         # part of the route that is extracted, in metres travelled from the start of each video
+  folds: {A: [0, 2000], B: [2000, 4000]}   # keyframes: this part of the keyframe traverse
+  keyframe_spacing_m: 5.0    # one keyframe every 5 m of travel, as on KITTI
+  known_radius_m: 10.0       # known: a keyframe this close (GPS is good to a few metres, so wider than KITTI's 5 m)...
+  heading_deg: 30            # ...driven in the same direction, within this angle (99% of the matched pairs differ by less)
+  new_radius_m: 25.0         # new: no keyframe this close. Between the two radii: excluded
+  gps_columns: auto          # auto, or [latitude column, longitude column] of the GPS text file, counted from 0
+
+stlucia_mv:                  # St Lucia, several views per keyframe: all traverses in training, parts of each held out
+  reference: "100909_0845"   # its GPS positions define the keyframes and the segments of the route
+  traverses: ["100909_0845", "100909_1000", "100909_1210", "100909_1410"]
+  route_m: [0, 3200]         # metres of the reference traverse. After 3300 m the drive repeats its first 600 m, so it stops before
+  segment_m: 200             # the route is cut into segments of this length: 16 segments, counted from 0
+  pass_window_m: 150         # a frame belongs to the reference position within this much of its own travelled distance
+  edge_guard_m: 10           # a held-out frame closer than this to a training image of its own traverse is excluded
+  splits:                    # not_in_map: segments removed from every traverse. The other segments are held out
+    A: {not_in_map: [2, 7, 12], rotation: 0}     # from one traverse each, in turn; rotation shifts the turn
+    B: {not_in_map: [4, 9, 14], rotation: 2}
+
+cold:                        # COLD-Freiburg, part A, standard path. Several real views per keyframe.
+  store_size: [320, 240]     # images are stored once at half the camera resolution (640x480)
+  reference: seq1_cloudy1    # its poses define the keyframes
+  train_sessions:            # the runs each keyframe gets a training image from; the reference run comes first
+    "1": [seq1_cloudy1]
+    "2": [seq1_cloudy1, seq1_night1]
+    "all": [seq1_cloudy1, seq1_cloudy2, seq1_cloudy3, seq1_night1, seq1_night2, seq1_night3]
+  heldout_sessions: [seq1_sunny1, seq1_sunny2, seq1_sunny3, seq1_sunny4]   # never used for training or tuning; sunny is not a training condition
+  rooms_not_mapped: [ST-A, TL-A]   # the stairs area and the toilet are left out of the map: frames there are "new"
+  keyframe_spacing_m: 0.5    # a new keyframe after this much travel...
+  keyframe_turn_deg: 30      # ...or this much turning
+  known_radius_m: 0.5        # known: a keyframe this close, with heading within heading_deg
+  heading_deg: 30
+  new_radius_m: 1.5          # new: no keyframe this close. In between: excluded
+  query_stride: 2            # every 2nd frame of the held-out run (about 10 cm of travel per frame)
+
+models:
+  gardens_A: draft_reference/gate_A.fbz
+  gardens_B: draft_reference/gate_B.fbz
+
+board:
+  map_mode: AllNps           # AllNps (default, fastest) or Minimal (fewest processors)
+  power_repeats: 5           # passes over the sequence for the power statistics, as in on_chip.py
+  idle_seconds: 3            # before the first inference the power is read this long with nothing running (the idle floor)
+
+board_runs:                  # the four runs of run_board_all.sh. dry_run: the software run the threshold is taken from
+  gardens_A: {args: "--dataset gardens --fold A --query day_right", model: draft_reference/gate_A.fbz, dry_run: runs/v2/dry_gardens_A}
+  gardens_B: {args: "--dataset gardens --fold B --query day_right", model: draft_reference/gate_B.fbz, dry_run: runs/v2/dry_gardens_B}
+  cold2_A: {args: "--dataset cold2 --fold A --views all --query seq1_cloudy3", model: runs/v2/cold2_A_all/seed0/gate.fbz, dry_run: runs/v3/dry_cold2_A}
+  cold2_B: {args: "--dataset cold2 --fold B --views all --query seq1_cloudy3", model: runs/v2/cold2_B_all/seed0/gate.fbz, dry_run: runs/v3/dry_cold2_B}
+
+pretrained:
+  input: 224                 # BrainChip's pretrained edge model is AkidaNet 0.5 at 224x224
+  weights_factor: 1.2        # num_weights = factor * mean number of spikes entering the learning layer
+  learning_competition: 0.1
+
+# COLD, second protocol: every light condition in the training runs, one held-out run per condition,
+# two choices of the rooms left out of the map, a different trajectory (extended path) as an extra query,
+# and an optional output "not in the map". Radii, spacing and stride are those of the block cold.
+cold2:
+  reference: seq1_cloudy1
+  train_sessions: [seq1_cloudy1, seq1_cloudy2, seq1_night1, seq1_night2, seq1_sunny1, seq1_sunny2, seq1_sunny3]
+  heldout_sessions: [seq1_cloudy3, seq1_night3, seq1_sunny4]
+  extended_sessions: [seq2_cloudy1, seq2_sunny1]
+  splits:
+    A: [ST-A, TL-A]          # stairs area and toilet left out of the map
+    B: [PA-A, 2PO1-A]        # printer area and two-person office left out of the map
+  notmap_sessions: [seq3_cloudy1, seq3_sunny1, saarbruecken_seq1_night1]

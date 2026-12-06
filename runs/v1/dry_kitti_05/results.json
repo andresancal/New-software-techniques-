@@ -1,0 +1,60 @@
+{
+ "protocol": "kitti_05",
+ "backend": "software",
+ "device_version": null,
+ "model": "runs/kitti_05/gate.fbz",
+ "model_sha256": "2ae22e77e298f536e01017fcc9d0aeb19435bd7f8bd2f25d50ff720c9856eae2",
+ "input": [
+  96,
+  64
+ ],
+ "frames": 1381,
+ "fps_target": 0.0,
+ "fps_achieved": 95.38863661673622,
+ "frames_late": null,
+ "latency_ms": {
+  "median": 2.388254999914352,
+  "p95": 6.406364999975267,
+  "max": 9.156835000112551,
+  "what": "time of one predict() call seen from the host; software backend on the host CPU, not the chip"
+ },
+ "hook": {
+  "name": "hooks:stub",
+  "calls": 644
+ },
+ "metrics": {
+  "auroc": 0.9214947697829132,
+  "false_wake_rate_at_90": 0.3154296875,
+  "false_wake_rate": 0.3154296875,
+  "energy_mJ_per_detected_revisit": "not measured",
+  "recall1_within_2": 0.9299719887955182,
+  "auroc_single_frame": 0.9005561208858543,
+  "false_wake_rate_at_90_single_frame": 0.3359375,
+  "threshold": 3.633305611610412,
+  "threshold_source": "set after the run to catch 90% of revisits",
+  "revisits_caught": 0.8991596638655462,
+  "counts": {
+   "frames_played": 1381,
+   "frames_scored": 1381,
+   "revisits": 357,
+   "new_frames": 1024,
+   "wakes": 644,
+   "revisits_detected": 321
+  },
+  "utility": {
+   "w": 0.4663287472845764,
+   "Eg_mJ": null,
+   "Ed_mJ": null,
+   "criterion_holds": null,
+   "note": "not measured"
+  }
+ },
+ "energy_inputs": {
+  "gate_mJ_per_frame": "not measured: needs the board",
+  "gate_above_floor_mJ_per_frame": "not measured: needs the board",
+  "descriptor_mJ_per_frame": "not measured",
+  "descriptor_source": "not measured"
+ },
+ "board": "not measured: needs the board",
+ "board_vs_software": "not measured: needs the board"
+}

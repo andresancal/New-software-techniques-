@@ -1,0 +1,1111 @@
+{
+ "sequence": "05",
+ "counts": "known 259, new 1024, excluded 98 (boundary 0, guard 98, band 0)",
+ "gates": {
+  "akida": {
+   "label": "Akida gate, 96x64, trained from scratch",
+   "runs": [
+    {
+     "seed": 0,
+     "cpu_ms_per_frame": 2.359965954999552,
+     "mapped": {
+      "auroc": 0.8923141891891891,
+      "auroc_interval95": [
+       0.7954136914881318,
+       0.9586982117383365
+      ],
+      "auroc_single_frame": 0.8707053873069497,
+      "oracle": {
+       "threshold": 4.893666677474977,
+       "detected": 0.8994140625,
+       "false_wake_rate": 0.1969111969111969,
+       "new_or_changed": 1024,
+       "known": 259,
+       "events_detected": 921,
+       "false_wakes": 51
+      },
+      "calibrated": {
+       "threshold": 5.291408586502078,
+       "calibration_frames": 414,
+       "calibration_new": 229,
+       "calibration_known": 87,
+       "test": {
+        "threshold": 5.291408586502078,
+        "detected": 0.9383647798742139,
+        "false_wake_rate": 0.22093023255813954,
+        "new_or_changed": 795,
+        "known": 172,
+        "events_detected": 746,
+        "false_wakes": 38
+       }
+      },
+      "wake_fraction_by_p_new": {
+       "0.5": 0.5481626297055985,
+       "0.2": 0.33741177002895756,
+       "0.1": 0.26716148347007723,
+       "0.05": 0.23203634019063707,
+       "0.01": 0.20393622556708493
+      },
+      "energy_mJ_per_detected_event": "not measured",
+      "utility": {
+       "w": 0.7038377986965967,
+       "Eg_mJ": null,
+       "Ed_mJ": null,
+       "criterion_holds": null,
+       "note": "not measured"
+      },
+      "frames_played": 1381,
+      "wakes_on_this_stream": 972,
+      "relocalize": {
+       "wakes": 5,
+       "on_known_frames": 0,
+       "on_new_frames": 5,
+       "on_excluded_frames": 0,
+       "trigger": "distance",
+       "distance_m": 200,
+       "metres_in_stream": 1203.14664496665
+      },
+      "wake_fraction_this_stream": {
+       "new_or_changed": 0.7038377986965967,
+       "relocalize": 0.003620564808110065
+      }
+     },
+     "draft": {
+      "auroc": 0.8923141891891893,
+      "false_wake_rate_at_90": 0.4580078125,
+      "false_wake_rate": 0.4580078125,
+      "energy_mJ_per_detected_revisit": "not measured",
+      "recall1_within_2": 0.918918918918919,
+      "auroc_single_frame": 0.8707053873069497,
+      "false_wake_rate_at_90_single_frame": 0.474609375,
+      "threshold": 3.1171396780014033,
+      "threshold_source": "set after the run to catch 90% of revisits",
+      "revisits_caught": 0.8996138996138996,
+      "counts": {
+       "frames_played": 1381,
+       "frames_scored": 1283,
+       "revisits": 259,
+       "new_frames": 1024,
+       "wakes": 800,
+       "revisits_detected": 233
+      },
+      "utility": {
+       "w": 0.5792903692976105,
+       "Eg_mJ": null,
+       "Ed_mJ": null,
+       "criterion_holds": null,
+       "note": "not measured"
+      }
+     },
+     "draft_first_labels": {
+      "auroc": 0.9214947697829132,
+      "false_wake_rate_at_90": 0.3154296875,
+      "false_wake_rate": 0.3154296875,
+      "energy_mJ_per_detected_revisit": "not measured",
+      "recall1_within_2": 0.9299719887955182,
+      "auroc_single_frame": 0.9005561208858543,
+      "false_wake_rate_at_90_single_frame": 0.3359375,
+      "threshold": 3.633305611610412,
+      "threshold_source": "set after the run to catch 90% of revisits",
+      "revisits_caught": 0.8991596638655462,
+      "counts": {
+       "frames_played": 1381,
+       "frames_scored": 1381,
+       "revisits": 357,
+       "new_frames": 1024,
+       "wakes": 644,
+       "revisits_detected": 321
+      },
+      "utility": {
+       "w": 0.4663287472845764,
+       "Eg_mJ": null,
+       "Ed_mJ": null,
+       "criterion_holds": null,
+       "note": "not measured"
+      }
+     }
+    },
+    {
+     "seed": 1,
+     "cpu_ms_per_frame": 2.629646405000585,
+     "mapped": {
+      "auroc": 0.8991840612934364,
+      "auroc_interval95": [
+       0.7870818692684661,
+       0.9783518847004093
+      ],
+      "auroc_single_frame": 0.8830594685086873,
+      "oracle": {
+       "threshold": 5.319783668518067,
+       "detected": 0.8994140625,
+       "false_wake_rate": 0.1776061776061776,
+       "new_or_changed": 1024,
+       "known": 259,
+       "events_detected": 921,
+       "false_wakes": 46
+      },
+      "calibrated": {
+       "threshold": 4.8120811843872096,
+       "calibration_frames": 414,
+       "calibration_new": 229,
+       "calibration_known": 87,
+       "test": {
+        "threshold": 4.8120811843872096,
+        "detected": 0.8188679245283019,
+        "false_wake_rate": 0.18604651162790697,
+        "new_or_changed": 795,
+        "known": 172,
+        "events_detected": 651,
+        "false_wakes": 32
+       }
+      },
+      "wake_fraction_by_p_new": {
+       "0.5": 0.5385101200530888,
+       "0.2": 0.3219677545849421,
+       "0.1": 0.24978696609555984,
+       "0.05": 0.21369657185086874,
+       "0.01": 0.18482425645511585
+      },
+      "energy_mJ_per_detected_event": "not measured",
+      "utility": {
+       "w": 0.7002172338884866,
+       "Eg_mJ": null,
+       "Ed_mJ": null,
+       "criterion_holds": null,
+       "note": "not measured"
+      },
+      "frames_played": 1381,
+      "wakes_on_this_stream": 967,
+      "relocalize": {
+       "wakes": 4,
+       "on_known_frames": 2,
+       "on_new_frames": 2,
+       "on_excluded_frames": 0,
+       "trigger": "distance",
+       "distance_m": 200,
+       "metres_in_stream": 1203.14664496665
+      },
+      "wake_fraction_this_stream": {
+       "new_or_changed": 0.7002172338884866,
+       "relocalize": 0.002896451846488052
+      }
+     },
+     "draft": {
+      "auroc": 0.8991840612934363,
+      "false_wake_rate_at_90": 0.1953125,
+      "false_wake_rate": 0.1953125,
+      "energy_mJ_per_detected_revisit": "not measured",
+      "recall1_within_2": 0.861003861003861,
+      "auroc_single_frame": 0.8830594685086872,
+      "false_wake_rate_at_90_single_frame": 0.3994140625,
+      "threshold": 4.594506492614746,
+      "threshold_source": "set after the run to catch 90% of revisits",
+      "revisits_caught": 0.8996138996138996,
+      "counts": {
+       "frames_played": 1381,
+       "frames_scored": 1283,
+       "revisits": 259,
+       "new_frames": 1024,
+       "wakes": 531,
+       "revisits_detected": 233
+      },
+      "utility": {
+       "w": 0.38450398262128893,
+       "Eg_mJ": null,
+       "Ed_mJ": null,
+       "criterion_holds": null,
+       "note": "not measured"
+      }
+     },
+     "draft_first_labels": {
+      "auroc": 0.9251329438025211,
+      "false_wake_rate_at_90": 0.1455078125,
+      "false_wake_rate": 0.1455078125,
+      "energy_mJ_per_detected_revisit": "not measured",
+      "recall1_within_2": 0.896358543417367,
+      "auroc_single_frame": 0.907394793855042,
+      "false_wake_rate_at_90_single_frame": 0.2705078125,
+      "threshold": 4.952065811157226,
+      "threshold_source": "set after the run to catch 90% of revisits",
+      "revisits_caught": 0.8991596638655462,
+      "counts": {
+       "frames_played": 1381,
+       "frames_scored": 1381,
+       "revisits": 357,
+       "new_frames": 1024,
+       "wakes": 470,
+       "revisits_detected": 321
+      },
+      "utility": {
+       "w": 0.3403330919623461,
+       "Eg_mJ": null,
+       "Ed_mJ": null,
+       "criterion_holds": null,
+       "note": "not measured"
+      }
+     }
+    },
+    {
+     "seed": 2,
+     "cpu_ms_per_frame": 2.189316564999899,
+     "mapped": {
+      "auroc": 0.9154274251930501,
+      "auroc_interval95": [
+       0.819186865639179,
+       0.9800065587187685
+      ],
+      "auroc_single_frame": 0.892917471042471,
+      "oracle": {
+       "threshold": 4.95144654750824,
+       "detected": 0.8994140625,
+       "false_wake_rate": 0.14285714285714285,
+       "new_or_changed": 1024,
+       "known": 259,
+       "events_detected": 921,
+       "false_wakes": 37
+      },
+      "calibrated": {
+       "threshold": 4.142821025848389,
+       "calibration_frames": 414,
+       "calibration_new": 229,
+       "calibration_known": 87,
+       "test": {
+        "threshold": 4.142821025848389,
+        "detected": 0.7358490566037735,
+        "false_wake_rate": 0.12790697674418605,
+        "new_or_changed": 795,
+        "known": 172,
+        "events_detected": 585,
+        "false_wakes": 22
+       }
+      },
+      "wake_fraction_by_p_new": {
+       "0.5": 0.5211356026785714,
+       "0.2": 0.2941685267857143,
+       "0.1": 0.21851283482142858,
+       "0.05": 0.18068498883928572,
+       "0.01": 0.15042271205357144
+      },
+      "energy_mJ_per_detected_event": "not measured",
+      "utility": {
+       "w": 0.6944243301955105,
+       "Eg_mJ": null,
+       "Ed_mJ": null,
+       "criterion_holds": null,
+       "note": "not measured"
+      },
+      "frames_played": 1381,
+      "wakes_on_this_stream": 959,
+      "relocalize": {
+       "wakes": 4,
+       "on_known_frames": 1,
+       "on_new_frames": 3,
+       "on_excluded_frames": 0,
+       "trigger": "distance",
+       "distance_m": 200,
+       "metres_in_stream": 1203.14664496665
+      },
+      "wake_fraction_this_stream": {
+       "new_or_changed": 0.6944243301955105,
+       "relocalize": 0.002896451846488052
+      }
+     },
+     "draft": {
+      "auroc": 0.9154274251930502,
+      "false_wake_rate_at_90": 0.2841796875,
+      "false_wake_rate": 0.2841796875,
+      "energy_mJ_per_detected_revisit": "not measured",
+      "recall1_within_2": 0.8841698841698842,
+      "auroc_single_frame": 0.892917471042471,
+      "false_wake_rate_at_90_single_frame": 0.330078125,
+      "threshold": 3.845403347015378,
+      "threshold_source": "set after the run to catch 90% of revisits",
+      "revisits_caught": 0.8996138996138996,
+      "counts": {
+       "frames_played": 1381,
+       "frames_scored": 1283,
+       "revisits": 259,
+       "new_frames": 1024,
+       "wakes": 622,
+       "revisits_detected": 233
+      },
+      "utility": {
+       "w": 0.4503982621288921,
+       "Eg_mJ": null,
+       "Ed_mJ": null,
+       "criterion_holds": null,
+       "note": "not measured"
+      }
+     },
+     "draft_first_labels": {
+      "auroc": 0.9366766237745097,
+      "false_wake_rate_at_90": 0.109375,
+      "false_wake_rate": 0.109375,
+      "energy_mJ_per_detected_revisit": "not measured",
+      "recall1_within_2": 0.907563025210084,
+      "auroc_single_frame": 0.9153235512955182,
+      "false_wake_rate_at_90_single_frame": 0.259765625,
+      "threshold": 4.887171649932861,
+      "threshold_source": "set after the run to catch 90% of revisits",
+      "revisits_caught": 0.8991596638655462,
+      "counts": {
+       "frames_played": 1381,
+       "frames_scored": 1381,
+       "revisits": 357,
+       "new_frames": 1024,
+       "wakes": 433,
+       "revisits_detected": 321
+      },
+      "utility": {
+       "w": 0.31354091238233167,
+       "Eg_mJ": null,
+       "Ed_mJ": null,
+       "criterion_holds": null,
+       "note": "not measured"
+      }
+     }
+    }
+   ]
+  },
+  "sad": {
+   "label": "SAD on 64x32 grey",
+   "runs": [
+    {
+     "seed": null,
+     "cpu_ms_per_frame": 1.7987787150002532,
+     "mapped": {
+      "auroc": 0.8277630308880309,
+      "auroc_interval95": [
+       0.711045018020653,
+       0.9265446563516851
+      ],
+      "auroc_single_frame": 0.8157746893098456,
+      "oracle": {
+       "threshold": -0.8552728068828582,
+       "detected": 0.8994140625,
+       "false_wake_rate": 0.3745173745173745,
+       "new_or_changed": 1024,
+       "known": 259,
+       "events_detected": 921,
+       "false_wakes": 97
+      },
+      "calibrated": {
+       "threshold": -0.8708831167221069,
+       "calibration_frames": 414,
+       "calibration_new": 229,
+       "calibration_known": 87,
+       "test": {
+        "threshold": -0.8708831167221069,
+        "detected": 0.8176100628930818,
+        "false_wake_rate": 0.2616279069767442,
+        "new_or_changed": 795,
+        "known": 172,
+        "events_detected": 650,
+        "false_wakes": 45
+       }
+      },
+      "wake_fraction_by_p_new": {
+       "0.5": 0.6369657185086872,
+       "0.2": 0.47949671211389966,
+       "0.1": 0.42700704331563705,
+       "0.05": 0.40076220891650577,
+       "0.01": 0.3797663413972007
+      },
+      "energy_mJ_per_detected_event": "not measured",
+      "utility": {
+       "w": 0.7371469949312093,
+       "Eg_mJ": null,
+       "Ed_mJ": null,
+       "criterion_holds": null,
+       "note": "not measured"
+      },
+      "frames_played": 1381,
+      "wakes_on_this_stream": 1018,
+      "relocalize": {
+       "wakes": 4,
+       "on_known_frames": 1,
+       "on_new_frames": 3,
+       "on_excluded_frames": 0,
+       "trigger": "distance",
+       "distance_m": 200,
+       "metres_in_stream": 1203.14664496665
+      },
+      "wake_fraction_this_stream": {
+       "new_or_changed": 0.7371469949312093,
+       "relocalize": 0.002896451846488052
+      }
+     },
+     "draft": {
+      "auroc": 0.8277630308880308,
+      "false_wake_rate_at_90": 0.5556640625,
+      "false_wake_rate": 0.5556640625,
+      "energy_mJ_per_detected_revisit": "not measured",
+      "recall1_within_2": 0.7065637065637066,
+      "auroc_single_frame": 0.8157746893098456,
+      "false_wake_rate_at_90_single_frame": 0.595703125,
+      "threshold": -0.92344313621521,
+      "threshold_source": "set after the run to catch 90% of revisits",
+      "revisits_caught": 0.8996138996138996,
+      "counts": {
+       "frames_played": 1381,
+       "frames_scored": 1283,
+       "revisits": 259,
+       "new_frames": 1024,
+       "wakes": 900,
+       "revisits_detected": 233
+      },
+      "utility": {
+       "w": 0.6517016654598118,
+       "Eg_mJ": null,
+       "Ed_mJ": null,
+       "criterion_holds": null,
+       "note": "not measured"
+      }
+     },
+     "draft_first_labels": {
+      "auroc": 0.875008206407563,
+      "false_wake_rate_at_90": 0.5185546875,
+      "false_wake_rate": 0.5185546875,
+      "energy_mJ_per_detected_revisit": "not measured",
+      "recall1_within_2": 0.7871148459383753,
+      "auroc_single_frame": 0.8660317642682074,
+      "false_wake_rate_at_90_single_frame": 0.5166015625,
+      "threshold": -0.9169410824775697,
+      "threshold_source": "set after the run to catch 90% of revisits",
+      "revisits_caught": 0.8991596638655462,
+      "counts": {
+       "frames_played": 1381,
+       "frames_scored": 1381,
+       "revisits": 357,
+       "new_frames": 1024,
+       "wakes": 852,
+       "revisits_detected": 321
+      },
+      "utility": {
+       "w": 0.6169442433019551,
+       "Eg_mJ": null,
+       "Ed_mJ": null,
+       "criterion_holds": null,
+       "note": "not measured"
+      }
+     }
+    }
+   ]
+  },
+  "lowres_hog": {
+   "label": "Low-resolution descriptor distance, HOG 64x32",
+   "runs": [
+    {
+     "seed": null,
+     "cpu_ms_per_frame": 0.8303178250002929,
+     "mapped": {
+      "auroc": 0.8590809000965249,
+      "auroc_interval95": [
+       0.7335668135640675,
+       0.9599341197467366
+      ],
+      "auroc_single_frame": 0.8609284507722008,
+      "oracle": {
+       "threshold": 0.7035053789615631,
+       "detected": 0.8994140625,
+       "false_wake_rate": 0.2471042471042471,
+       "new_or_changed": 1024,
+       "known": 259,
+       "events_detected": 921,
+       "false_wakes": 64
+      },
+      "calibrated": {
+       "threshold": 0.7128728413581848,
+       "calibration_frames": 414,
+       "calibration_new": 229,
+       "calibration_known": 87,
+       "test": {
+        "threshold": 0.7128728413581848,
+        "detected": 0.9320754716981132,
+        "false_wake_rate": 0.23255813953488372,
+        "new_or_changed": 795,
+        "known": 172,
+        "events_detected": 741,
+        "false_wakes": 40
+       }
+      },
+      "wake_fraction_by_p_new": {
+       "0.5": 0.5732591548021235,
+       "0.2": 0.37756621018339775,
+       "0.1": 0.3123352286438224,
+       "0.05": 0.27971973787403476,
+       "0.01": 0.25362734525820463
+      },
+      "energy_mJ_per_detected_event": "not measured",
+      "utility": {
+       "w": 0.7132512671976828,
+       "Eg_mJ": null,
+       "Ed_mJ": null,
+       "criterion_holds": null,
+       "note": "not measured"
+      },
+      "frames_played": 1381,
+      "wakes_on_this_stream": 985,
+      "relocalize": {
+       "wakes": 5,
+       "on_known_frames": 1,
+       "on_new_frames": 4,
+       "on_excluded_frames": 0,
+       "trigger": "distance",
+       "distance_m": 200,
+       "metres_in_stream": 1203.14664496665
+      },
+      "wake_fraction_this_stream": {
+       "new_or_changed": 0.7132512671976828,
+       "relocalize": 0.003620564808110065
+      }
+     },
+     "draft": {
+      "auroc": 0.8590809000965252,
+      "false_wake_rate_at_90": 0.59765625,
+      "false_wake_rate": 0.59765625,
+      "energy_mJ_per_detected_revisit": "not measured",
+      "recall1_within_2": 0.7992277992277992,
+      "auroc_single_frame": 0.8609284507722008,
+      "false_wake_rate_at_90_single_frame": 0.5224609375,
+      "threshold": 0.648402853012085,
+      "threshold_source": "set after the run to catch 90% of revisits",
+      "revisits_caught": 0.8996138996138996,
+      "counts": {
+       "frames_played": 1381,
+       "frames_scored": 1283,
+       "revisits": 259,
+       "new_frames": 1024,
+       "wakes": 943,
+       "revisits_detected": 233
+      },
+      "utility": {
+       "w": 0.6828385228095583,
+       "Eg_mJ": null,
+       "Ed_mJ": null,
+       "criterion_holds": null,
+       "note": "not measured"
+      }
+     },
+     "draft_first_labels": {
+      "auroc": 0.8977454262955182,
+      "false_wake_rate_at_90": 0.4248046875,
+      "false_wake_rate": 0.4248046875,
+      "energy_mJ_per_detected_revisit": "not measured",
+      "recall1_within_2": 0.8515406162464986,
+      "auroc_single_frame": 0.8989517682072828,
+      "false_wake_rate_at_90_single_frame": 0.4111328125,
+      "threshold": 0.6609749579429627,
+      "threshold_source": "set after the run to catch 90% of revisits",
+      "revisits_caught": 0.8991596638655462,
+      "counts": {
+       "frames_played": 1381,
+       "frames_scored": 1381,
+       "revisits": 357,
+       "new_frames": 1024,
+       "wakes": 756,
+       "revisits_detected": 321
+      },
+      "utility": {
+       "w": 0.5474293989862419,
+       "Eg_mJ": null,
+       "Ed_mJ": null,
+       "criterion_holds": null,
+       "note": "not measured"
+      }
+     }
+    }
+   ]
+  },
+  "vprtempo": {
+   "label": "VPRTempo-style network",
+   "runs": [
+    {
+     "seed": 0,
+     "cpu_ms_per_frame": 0.7853469149995362,
+     "mapped": {
+      "auroc": 0.6634818412162162,
+      "auroc_interval95": [
+       0.5281565352349402,
+       0.7910755601270228
+      ],
+      "auroc_single_frame": 0.6229413006756755,
+      "oracle": {
+       "threshold": 0.06118202021594684,
+       "detected": 0.8994140625,
+       "false_wake_rate": 0.5598455598455598,
+       "new_or_changed": 1024,
+       "known": 259,
+       "events_detected": 921,
+       "false_wakes": 145
+      },
+      "calibrated": {
+       "threshold": 0.0685760658594447,
+       "calibration_frames": 414,
+       "calibration_new": 229,
+       "calibration_known": 87,
+       "test": {
+        "threshold": 0.0685760658594447,
+        "detected": 0.9245283018867925,
+        "false_wake_rate": 0.5174418604651163,
+        "new_or_changed": 795,
+        "known": 172,
+        "events_detected": 735,
+        "false_wakes": 89
+       }
+      },
+      "wake_fraction_by_p_new": {
+       "0.5": 0.7296298111727799,
+       "0.2": 0.6277592603764479,
+       "0.1": 0.5938024101110039,
+       "0.05": 0.5768239849782818,
+       "0.01": 0.5632412448721043
+      },
+      "energy_mJ_per_detected_event": "not measured",
+      "utility": {
+       "w": 0.7726285300506879,
+       "Eg_mJ": null,
+       "Ed_mJ": null,
+       "criterion_holds": null,
+       "note": "not measured"
+      },
+      "frames_played": 1381,
+      "wakes_on_this_stream": 1067,
+      "relocalize": {
+       "wakes": 5,
+       "on_known_frames": 2,
+       "on_new_frames": 3,
+       "on_excluded_frames": 0,
+       "trigger": "distance",
+       "distance_m": 200,
+       "metres_in_stream": 1203.14664496665
+      },
+      "wake_fraction_this_stream": {
+       "new_or_changed": 0.7726285300506879,
+       "relocalize": 0.003620564808110065
+      }
+     },
+     "draft": {
+      "auroc": 0.6634818412162162,
+      "false_wake_rate_at_90": 0.8916015625,
+      "false_wake_rate": 0.8916015625,
+      "energy_mJ_per_detected_revisit": "not measured",
+      "recall1_within_2": 0.5019305019305019,
+      "auroc_single_frame": 0.6229413006756757,
+      "false_wake_rate_at_90_single_frame": 0.875,
+      "threshold": -0.05423261408911003,
+      "threshold_source": "set after the run to catch 90% of revisits",
+      "revisits_caught": 0.8996138996138996,
+      "counts": {
+       "frames_played": 1381,
+       "frames_scored": 1283,
+       "revisits": 259,
+       "new_frames": 1024,
+       "wakes": 1244,
+       "revisits_detected": 233
+      },
+      "utility": {
+       "w": 0.9007965242577842,
+       "Eg_mJ": null,
+       "Ed_mJ": null,
+       "criterion_holds": null,
+       "note": "not measured"
+      }
+     },
+     "draft_first_labels": {
+      "auroc": 0.7542837447478992,
+      "false_wake_rate_at_90": 0.8017578125,
+      "false_wake_rate": 0.8017578125,
+      "energy_mJ_per_detected_revisit": "not measured",
+      "recall1_within_2": 0.6022408963585434,
+      "auroc_single_frame": 0.6975993522408964,
+      "false_wake_rate_at_90_single_frame": 0.8212890625,
+      "threshold": -0.03907856531611402,
+      "threshold_source": "set after the run to catch 90% of revisits",
+      "revisits_caught": 0.8991596638655462,
+      "counts": {
+       "frames_played": 1381,
+       "frames_scored": 1381,
+       "revisits": 357,
+       "new_frames": 1024,
+       "wakes": 1142,
+       "revisits_detected": 321
+      },
+      "utility": {
+       "w": 0.8269370021723389,
+       "Eg_mJ": null,
+       "Ed_mJ": null,
+       "criterion_holds": null,
+       "note": "not measured"
+      }
+     }
+    },
+    {
+     "seed": 1,
+     "cpu_ms_per_frame": 0.8404127100004644,
+     "mapped": {
+      "auroc": 0.6887555803571429,
+      "auroc_interval95": [
+       0.5230070758768777,
+       0.8347246427032664
+      ],
+      "auroc_single_frame": 0.6270436172779924,
+      "oracle": {
+       "threshold": 0.06013817217620559,
+       "detected": 0.8994140625,
+       "false_wake_rate": 0.5366795366795367,
+       "new_or_changed": 1024,
+       "known": 259,
+       "events_detected": 921,
+       "false_wakes": 139
+      },
+      "calibrated": {
+       "threshold": 0.016604022822819267,
+       "calibration_frames": 414,
+       "calibration_new": 229,
+       "calibration_known": 87,
+       "test": {
+        "threshold": 0.016604022822819267,
+        "detected": 0.6842767295597484,
+        "false_wake_rate": 0.3372093023255814,
+        "new_or_changed": 795,
+        "known": 172,
+        "events_detected": 544,
+        "false_wakes": 58
+       }
+      },
+      "wake_fraction_by_p_new": {
+       "0.5": 0.7180467995897684,
+       "0.2": 0.6092264418436294,
+       "0.1": 0.572952989261583,
+       "0.05": 0.5548162629705599,
+       "0.01": 0.5403068819377413
+      },
+      "energy_mJ_per_detected_event": "not measured",
+      "utility": {
+       "w": 0.7690079652425779,
+       "Eg_mJ": null,
+       "Ed_mJ": null,
+       "criterion_holds": null,
+       "note": "not measured"
+      },
+      "frames_played": 1381,
+      "wakes_on_this_stream": 1062,
+      "relocalize": {
+       "wakes": 4,
+       "on_known_frames": 1,
+       "on_new_frames": 3,
+       "on_excluded_frames": 0,
+       "trigger": "distance",
+       "distance_m": 200,
+       "metres_in_stream": 1203.14664496665
+      },
+      "wake_fraction_this_stream": {
+       "new_or_changed": 0.7690079652425779,
+       "relocalize": 0.002896451846488052
+      }
+     },
+     "draft": {
+      "auroc": 0.6887555803571428,
+      "false_wake_rate_at_90": 0.962890625,
+      "false_wake_rate": 0.962890625,
+      "energy_mJ_per_detected_revisit": "not measured",
+      "recall1_within_2": 0.5019305019305019,
+      "auroc_single_frame": 0.6270436172779922,
+      "false_wake_rate_at_90_single_frame": 0.91796875,
+      "threshold": -0.0810710863131334,
+      "threshold_source": "set after the run to catch 90% of revisits",
+      "revisits_caught": 0.8996138996138996,
+      "counts": {
+       "frames_played": 1381,
+       "frames_scored": 1283,
+       "revisits": 259,
+       "new_frames": 1024,
+       "wakes": 1317,
+       "revisits_detected": 233
+      },
+      "utility": {
+       "w": 0.9536567704561911,
+       "Eg_mJ": null,
+       "Ed_mJ": null,
+       "criterion_holds": null,
+       "note": "not measured"
+      }
+     },
+     "draft_first_labels": {
+      "auroc": 0.7729369091386555,
+      "false_wake_rate_at_90": 0.8798828125,
+      "false_wake_rate": 0.8798828125,
+      "energy_mJ_per_detected_revisit": "not measured",
+      "recall1_within_2": 0.6106442577030813,
+      "auroc_single_frame": 0.6905090161064426,
+      "false_wake_rate_at_90_single_frame": 0.8994140625,
+      "threshold": -0.05924426490463021,
+      "threshold_source": "set after the run to catch 90% of revisits",
+      "revisits_caught": 0.8991596638655462,
+      "counts": {
+       "frames_played": 1381,
+       "frames_scored": 1381,
+       "revisits": 357,
+       "new_frames": 1024,
+       "wakes": 1222,
+       "revisits_detected": 321
+      },
+      "utility": {
+       "w": 0.8848660391020999,
+       "Eg_mJ": null,
+       "Ed_mJ": null,
+       "criterion_holds": null,
+       "note": "not measured"
+      }
+     }
+    },
+    {
+     "seed": 2,
+     "cpu_ms_per_frame": 0.7935602400004882,
+     "mapped": {
+      "auroc": 0.7026235219594594,
+      "auroc_interval95": [
+       0.5324938755323053,
+       0.8433933356234972
+      ],
+      "auroc_single_frame": 0.625674921573359,
+      "oracle": {
+       "threshold": 0.07058235971419294,
+       "detected": 0.8994140625,
+       "false_wake_rate": 0.5328185328185329,
+       "new_or_changed": 1024,
+       "known": 259,
+       "events_detected": 921,
+       "false_wakes": 138
+      },
+      "calibrated": {
+       "threshold": 0.07237784571746603,
+       "calibration_frames": 414,
+       "calibration_new": 229,
+       "calibration_known": 87,
+       "test": {
+        "threshold": 0.07237784571746603,
+        "detected": 0.9081761006289308,
+        "false_wake_rate": 0.48255813953488375,
+        "new_or_changed": 795,
+        "known": 172,
+        "events_detected": 722,
+        "false_wakes": 83
+       }
+      },
+      "wake_fraction_by_p_new": {
+       "0.5": 0.7161162976592664,
+       "0.2": 0.6061376387548263,
+       "0.1": 0.5694780857866796,
+       "0.05": 0.5511483093026062,
+       "0.01": 0.5364844881153475
+      },
+      "energy_mJ_per_detected_event": "not measured",
+      "utility": {
+       "w": 0.7668356263577119,
+       "Eg_mJ": null,
+       "Ed_mJ": null,
+       "criterion_holds": null,
+       "note": "not measured"
+      },
+      "frames_played": 1381,
+      "wakes_on_this_stream": 1059,
+      "relocalize": {
+       "wakes": 5,
+       "on_known_frames": 2,
+       "on_new_frames": 3,
+       "on_excluded_frames": 0,
+       "trigger": "distance",
+       "distance_m": 200,
+       "metres_in_stream": 1203.14664496665
+      },
+      "wake_fraction_this_stream": {
+       "new_or_changed": 0.7668356263577119,
+       "relocalize": 0.003620564808110065
+      }
+     },
+     "draft": {
+      "auroc": 0.7026235219594594,
+      "false_wake_rate_at_90": 0.8525390625,
+      "false_wake_rate": 0.8525390625,
+      "energy_mJ_per_detected_revisit": "not measured",
+      "recall1_within_2": 0.4092664092664093,
+      "auroc_single_frame": 0.625674921573359,
+      "false_wake_rate_at_90_single_frame": 0.8544921875,
+      "threshold": -0.04221479225500446,
+      "threshold_source": "set after the run to catch 90% of revisits",
+      "revisits_caught": 0.8996138996138996,
+      "counts": {
+       "frames_played": 1381,
+       "frames_scored": 1283,
+       "revisits": 259,
+       "new_frames": 1024,
+       "wakes": 1204,
+       "revisits_detected": 233
+      },
+      "utility": {
+       "w": 0.8718320057929037,
+       "Eg_mJ": null,
+       "Ed_mJ": null,
+       "criterion_holds": null,
+       "note": "not measured"
+      }
+     },
+     "draft_first_labels": {
+      "auroc": 0.7842125131302521,
+      "false_wake_rate_at_90": 0.8193359375,
+      "false_wake_rate": 0.8193359375,
+      "energy_mJ_per_detected_revisit": "not measured",
+      "recall1_within_2": 0.5434173669467787,
+      "auroc_single_frame": 0.702063637955182,
+      "false_wake_rate_at_90_single_frame": 0.8154296875,
+      "threshold": -0.03450591733248359,
+      "threshold_source": "set after the run to catch 90% of revisits",
+      "revisits_caught": 0.8991596638655462,
+      "counts": {
+       "frames_played": 1381,
+       "frames_scored": 1381,
+       "revisits": 357,
+       "new_frames": 1024,
+       "wakes": 1160,
+       "revisits_detected": 321
+      },
+      "utility": {
+       "w": 0.8399710354815351,
+       "Eg_mJ": null,
+       "Ed_mJ": null,
+       "criterion_holds": null,
+       "note": "not measured"
+      }
+     }
+    }
+   ]
+  },
+  "akida_pretrained_224": {
+   "label": "Akida gate, pretrained backbone + on-chip learning, 224x224",
+   "runs": [
+    {
+     "seed": null,
+     "cpu_ms_per_frame": 22.80136959999936,
+     "mapped": {
+      "auroc": 0.7143385014478765,
+      "auroc_interval95": [
+       0.5749993690251111,
+       0.8431743071930572
+      ],
+      "auroc_single_frame": 0.7076514991554055,
+      "oracle": {
+       "threshold": 48.2,
+       "detected": 0.90625,
+       "false_wake_rate": 0.6486486486486487,
+       "new_or_changed": 1024,
+       "known": 259,
+       "events_detected": 928,
+       "false_wakes": 168
+      },
+      "calibrated": {
+       "threshold": 47.440000000000005,
+       "calibration_frames": 414,
+       "calibration_new": 229,
+       "calibration_known": 87,
+       "test": {
+        "threshold": 47.440000000000005,
+        "detected": 0.8729559748427673,
+        "false_wake_rate": 0.3953488372093023,
+        "new_or_changed": 795,
+        "known": 172,
+        "events_detected": 694,
+        "false_wakes": 68
+       }
+      },
+      "wake_fraction_by_p_new": {
+       "0.5": 0.7774493243243243,
+       "0.2": 0.700168918918919,
+       "0.1": 0.6744087837837838,
+       "0.05": 0.6615287162162162,
+       "0.01": 0.6512246621621621
+      },
+      "energy_mJ_per_detected_event": "not measured",
+      "utility": {
+       "w": 0.8153511947863866,
+       "Eg_mJ": null,
+       "Ed_mJ": null,
+       "criterion_holds": null,
+       "note": "not measured"
+      },
+      "frames_played": 1381,
+      "wakes_on_this_stream": 1126,
+      "relocalize": {
+       "wakes": 4,
+       "on_known_frames": 1,
+       "on_new_frames": 3,
+       "on_excluded_frames": 0,
+       "trigger": "distance",
+       "distance_m": 200,
+       "metres_in_stream": 1203.14664496665
+      },
+      "wake_fraction_this_stream": {
+       "new_or_changed": 0.8153511947863866,
+       "relocalize": 0.002896451846488052
+      }
+     },
+     "draft": {
+      "auroc": 0.7143385014478765,
+      "false_wake_rate_at_90": 0.72265625,
+      "false_wake_rate": 0.72265625,
+      "energy_mJ_per_detected_revisit": "not measured",
+      "recall1_within_2": 0.6254826254826255,
+      "auroc_single_frame": 0.7076514991554055,
+      "false_wake_rate_at_90_single_frame": 0.7509765625,
+      "threshold": 31.359999999999996,
+      "threshold_source": "set after the run to catch 90% of revisits",
+      "revisits_caught": 0.8996138996138996,
+      "counts": {
+       "frames_played": 1381,
+       "frames_scored": 1283,
+       "revisits": 259,
+       "new_frames": 1024,
+       "wakes": 1071,
+       "revisits_detected": 233
+      },
+      "utility": {
+       "w": 0.775524981897176,
+       "Eg_mJ": null,
+       "Ed_mJ": null,
+       "criterion_holds": null,
+       "note": "not measured"
+      }
+     },
+     "draft_first_labels": {
+      "auroc": 0.7655867034313725,
+      "false_wake_rate_at_90": 0.654296875,
+      "false_wake_rate": 0.654296875,
+      "energy_mJ_per_detected_revisit": "not measured",
+      "recall1_within_2": 0.6918767507002801,
+      "auroc_single_frame": 0.7481426164215685,
+      "false_wake_rate_at_90_single_frame": 0.654296875,
+      "threshold": 32.519999999999996,
+      "threshold_source": "set after the run to catch 90% of revisits",
+      "revisits_caught": 0.8991596638655462,
+      "counts": {
+       "frames_played": 1381,
+       "frames_scored": 1381,
+       "revisits": 357,
+       "new_frames": 1024,
+       "wakes": 991,
+       "revisits_detected": 321
+      },
+      "utility": {
+       "w": 0.717595944967415,
+       "Eg_mJ": null,
+       "Ed_mJ": null,
+       "criterion_holds": null,
+       "note": "not measured"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

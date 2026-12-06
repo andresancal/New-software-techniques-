@@ -1,0 +1,27 @@
+{
+ "descriptor": "SALAD (DINOv2 ViT-B/14, dino_salad.ckpt)",
+ "descriptor_dim": 8448,
+ "protocol": "stlucia_A_100909_1210",
+ "frames": 2139,
+ "input": [
+  126,
+  126
+ ],
+ "batch": 1,
+ "precision": "float32",
+ "device": "cpu",
+ "torch": "2.15.0+cu132",
+ "time_ms_per_frame": {
+  "mean": 99.17513229219219,
+  "median": 96.03437399994164,
+  "what": "model forward only, synchronised; image loading and resizing not included"
+ },
+ "wall_seconds": 212.13560797299908,
+ "energy_mJ_per_frame": "not measured: no GPU",
+ "energy_above_idle_mJ_per_frame": "not measured: no GPU",
+ "idle_power_W": null,
+ "mean_power_W": null,
+ "energy_method": null,
+ "energy_covers": "the whole query loop, including loading and resizing each image on the host",
+ "recall1_within_2_on_revisits": 0.9957716701902748
+}

@@ -1,0 +1,16 @@
+.venv/
+.venv-gpu/
+data/
+__pycache__/
+*.part
+runs/**/descriptors.npz
+runs/**/gate_edge*.fbz
+runs/**/perturbation_scores.npz
+runs/v2/logs/
+runs/v3/logs/
+# images that contain dataset frames: written again by the check scripts, never committed
+runs/label_check/*.png
+!runs/label_check/*_map_*.png
+runs/v2/change_synthetic_examples.png
+runs/v2/perturbation_examples.png
+runs/verify/augmented_samples_kitti_*.png

@@ -1,0 +1,390 @@
+{
+ "A": {
+  "left_out": [
+   "ST-A",
+   "TL-A"
+  ],
+  "settings": {
+   "1": {
+    "training_images": 119,
+    "per_run": {
+     "seq1_cloudy1": 119
+    }
+   },
+   "all": {
+    "training_images": 772,
+    "per_run": {
+     "seq1_cloudy1": 119,
+     "seq1_cloudy2": 88,
+     "seq1_night1": 112,
+     "seq1_night2": 112,
+     "seq1_sunny1": 111,
+     "seq1_sunny2": 115,
+     "seq1_sunny3": 115
+    }
+   },
+   "all_notmap": {
+    "training_images": 1129,
+    "per_run": {
+     "seq1_cloudy1": 119,
+     "seq1_cloudy2": 88,
+     "seq1_night1": 112,
+     "seq1_night2": 112,
+     "seq1_sunny1": 111,
+     "seq1_sunny2": 115,
+     "seq1_sunny3": 115,
+     "seq3_cloudy1": 119,
+     "seq3_sunny1": 119,
+     "saarbruecken_seq1_night1": 119
+    }
+   }
+  },
+  "queries": {
+   "seq1_cloudy3": {
+    "frames": 836,
+    "known": 607,
+    "new": 135,
+    "excluded": {
+     "band": 47,
+     "heading": 47
+    },
+    "new_rooms": {
+     "ST-A": 25,
+     "TL-A": 110
+    }
+   },
+   "seq1_night3": {
+    "frames": 852,
+    "known": 583,
+    "new": 138,
+    "excluded": {
+     "band": 90,
+     "heading": 41
+    },
+    "new_rooms": {
+     "ST-A": 34,
+     "TL-A": 104
+    }
+   },
+   "seq1_sunny4": {
+    "frames": 889,
+    "known": 642,
+    "new": 140,
+    "excluded": {
+     "band": 31,
+     "heading": 76
+    },
+    "new_rooms": {
+     "ST-A": 36,
+     "TL-A": 104
+    }
+   },
+   "seq2_cloudy1": {
+    "frames": 1073,
+    "known": 724,
+    "new": 306,
+    "excluded": {
+     "far": 0,
+     "band": 43
+    },
+    "new_rooms": {
+     "1PO-A": 69,
+     "2PO2-A": 52,
+     "LO-A": 70,
+     "ST-A": 26,
+     "TL-A": 89
+    },
+    "strata": {
+     "on_route": 667,
+     "off_route": 57,
+     "far": 0,
+     "new_left": 115,
+     "new_other": 191,
+     "band": 43,
+     "off_route_other_heading": 19,
+     "off_route_other_position": 38,
+     "off_route_median_m": 0.6694249524816056
+    }
+   },
+   "seq2_sunny1": {
+    "frames": 1160,
+    "known": 639,
+    "new": 478,
+    "excluded": {
+     "far": 0,
+     "band": 43
+    },
+    "new_rooms": {
+     "1PO-A": 78,
+     "2PO2-A": 54,
+     "KT-A": 108,
+     "LO-A": 83,
+     "ST-A": 46,
+     "TL-A": 109
+    },
+    "strata": {
+     "on_route": 541,
+     "off_route": 98,
+     "far": 0,
+     "new_left": 155,
+     "new_other": 323,
+     "band": 43,
+     "off_route_other_heading": 26,
+     "off_route_other_position": 72,
+     "off_route_median_m": 0.604931635590819
+    }
+   }
+  },
+  "leakage": {
+   "seq1_cloudy3": {
+    "the run is no training run and gives no image of the class 'not in the map'": true,
+    "no image file is shared with the training images (class 'not in the map' included)": true,
+    "no image is byte-identical to a training image": true,
+    "the run does not overlap any training run in time": true,
+    "every new frame is at least 1 m from every training image of the map": true,
+    "no training image of the map is from a room left out": true,
+    "the images of the class 'not in the map' come from no run of the mapped part of the building": true,
+    "it has known and new frames": true,
+    "closest_training_image_to_a_new_frame_m": 1.4836672440550802
+   },
+   "seq1_night3": {
+    "the run is no training run and gives no image of the class 'not in the map'": true,
+    "no image file is shared with the training images (class 'not in the map' included)": true,
+    "no image is byte-identical to a training image": true,
+    "the run does not overlap any training run in time": true,
+    "every new frame is at least 1 m from every training image of the map": true,
+    "no training image of the map is from a room left out": true,
+    "the images of the class 'not in the map' come from no run of the mapped part of the building": true,
+    "it has known and new frames": true,
+    "closest_training_image_to_a_new_frame_m": 1.4972801626342338
+   },
+   "seq1_sunny4": {
+    "the run is no training run and gives no image of the class 'not in the map'": true,
+    "no image file is shared with the training images (class 'not in the map' included)": true,
+    "no image is byte-identical to a training image": true,
+    "the run does not overlap any training run in time": true,
+    "every new frame is at least 1 m from every training image of the map": true,
+    "no training image of the map is from a room left out": true,
+    "the images of the class 'not in the map' come from no run of the mapped part of the building": true,
+    "it has known and new frames": true,
+    "closest_training_image_to_a_new_frame_m": 1.5071417980087334
+   },
+   "seq2_cloudy1": {
+    "the run is no training run and gives no image of the class 'not in the map'": true,
+    "no image file is shared with the training images (class 'not in the map' included)": true,
+    "no image is byte-identical to a training image": true,
+    "the run does not overlap any training run in time": true,
+    "every new frame is at least 1 m from every training image of the map": true,
+    "no training image of the map is from a room left out": true,
+    "the images of the class 'not in the map' come from no run of the mapped part of the building": true,
+    "it has known and new frames": true,
+    "closest_training_image_to_a_new_frame_m": 1.4043703279178181
+   },
+   "seq2_sunny1": {
+    "the run is no training run and gives no image of the class 'not in the map'": true,
+    "no image file is shared with the training images (class 'not in the map' included)": true,
+    "no image is byte-identical to a training image": true,
+    "the run does not overlap any training run in time": true,
+    "every new frame is at least 1 m from every training image of the map": true,
+    "no training image of the map is from a room left out": true,
+    "the images of the class 'not in the map' come from no run of the mapped part of the building": true,
+    "it has known and new frames": true,
+    "closest_training_image_to_a_new_frame_m": 1.0920514608826823
+   }
+  }
+ },
+ "B": {
+  "left_out": [
+   "PA-A",
+   "2PO1-A"
+  ],
+  "settings": {
+   "1": {
+    "training_images": 117,
+    "per_run": {
+     "seq1_cloudy1": 117
+    }
+   },
+   "all": {
+    "training_images": 779,
+    "per_run": {
+     "seq1_cloudy1": 117,
+     "seq1_cloudy2": 109,
+     "seq1_night1": 113,
+     "seq1_night2": 107,
+     "seq1_sunny1": 113,
+     "seq1_sunny2": 110,
+     "seq1_sunny3": 110
+    }
+   },
+   "all_notmap": {
+    "training_images": 1130,
+    "per_run": {
+     "seq1_cloudy1": 117,
+     "seq1_cloudy2": 109,
+     "seq1_night1": 113,
+     "seq1_night2": 107,
+     "seq1_sunny1": 113,
+     "seq1_sunny2": 110,
+     "seq1_sunny3": 110,
+     "seq3_cloudy1": 117,
+     "seq3_sunny1": 117,
+     "saarbruecken_seq1_night1": 117
+    }
+   }
+  },
+  "queries": {
+   "seq1_cloudy3": {
+    "frames": 836,
+    "known": 609,
+    "new": 146,
+    "excluded": {
+     "band": 72,
+     "heading": 9
+    },
+    "new_rooms": {
+     "2PO1-A": 79,
+     "PA-A": 67
+    }
+   },
+   "seq1_night3": {
+    "frames": 852,
+    "known": 599,
+    "new": 155,
+    "excluded": {
+     "band": 73,
+     "heading": 25
+    },
+    "new_rooms": {
+     "2PO1-A": 80,
+     "PA-A": 75
+    }
+   },
+   "seq1_sunny4": {
+    "frames": 889,
+    "known": 592,
+    "new": 183,
+    "excluded": {
+     "band": 90,
+     "heading": 24
+    },
+    "new_rooms": {
+     "2PO1-A": 76,
+     "PA-A": 107
+    }
+   },
+   "seq2_cloudy1": {
+    "frames": 1073,
+    "known": 684,
+    "new": 299,
+    "excluded": {
+     "far": 0,
+     "band": 90
+    },
+    "new_rooms": {
+     "1PO-A": 69,
+     "2PO1-A": 54,
+     "2PO2-A": 52,
+     "LO-A": 70,
+     "PA-A": 54
+    },
+    "strata": {
+     "on_route": 627,
+     "off_route": 57,
+     "far": 0,
+     "new_left": 108,
+     "new_other": 191,
+     "band": 90,
+     "off_route_other_heading": 21,
+     "off_route_other_position": 36,
+     "off_route_median_m": 0.667562727138806
+    }
+   },
+   "seq2_sunny1": {
+    "frames": 1160,
+    "known": 676,
+    "new": 429,
+    "excluded": {
+     "far": 0,
+     "band": 55
+    },
+    "new_rooms": {
+     "1PO-A": 78,
+     "2PO1-A": 51,
+     "2PO2-A": 55,
+     "KT-A": 107,
+     "LO-A": 83,
+     "PA-A": 55
+    },
+    "strata": {
+     "on_route": 571,
+     "off_route": 105,
+     "far": 0,
+     "new_left": 106,
+     "new_other": 323,
+     "band": 55,
+     "off_route_other_heading": 36,
+     "off_route_other_position": 69,
+     "off_route_median_m": 0.5807695314666568
+    }
+   }
+  },
+  "leakage": {
+   "seq1_cloudy3": {
+    "the run is no training run and gives no image of the class 'not in the map'": true,
+    "no image file is shared with the training images (class 'not in the map' included)": true,
+    "no image is byte-identical to a training image": true,
+    "the run does not overlap any training run in time": true,
+    "every new frame is at least 1 m from every training image of the map": true,
+    "no training image of the map is from a room left out": true,
+    "the images of the class 'not in the map' come from no run of the mapped part of the building": true,
+    "it has known and new frames": true,
+    "closest_training_image_to_a_new_frame_m": 1.436221648040789
+   },
+   "seq1_night3": {
+    "the run is no training run and gives no image of the class 'not in the map'": true,
+    "no image file is shared with the training images (class 'not in the map' included)": true,
+    "no image is byte-identical to a training image": true,
+    "the run does not overlap any training run in time": true,
+    "every new frame is at least 1 m from every training image of the map": true,
+    "no training image of the map is from a room left out": true,
+    "the images of the class 'not in the map' come from no run of the mapped part of the building": true,
+    "it has known and new frames": true,
+    "closest_training_image_to_a_new_frame_m": 1.4567560861273245
+   },
+   "seq1_sunny4": {
+    "the run is no training run and gives no image of the class 'not in the map'": true,
+    "no image file is shared with the training images (class 'not in the map' included)": true,
+    "no image is byte-identical to a training image": true,
+    "the run does not overlap any training run in time": true,
+    "every new frame is at least 1 m from every training image of the map": true,
+    "no training image of the map is from a room left out": true,
+    "the images of the class 'not in the map' come from no run of the mapped part of the building": true,
+    "it has known and new frames": true,
+    "closest_training_image_to_a_new_frame_m": 1.4775507433513069
+   },
+   "seq2_cloudy1": {
+    "the run is no training run and gives no image of the class 'not in the map'": true,
+    "no image file is shared with the training images (class 'not in the map' included)": true,
+    "no image is byte-identical to a training image": true,
+    "the run does not overlap any training run in time": true,
+    "every new frame is at least 1 m from every training image of the map": true,
+    "no training image of the map is from a room left out": true,
+    "the images of the class 'not in the map' come from no run of the mapped part of the building": true,
+    "it has known and new frames": true,
+    "closest_training_image_to_a_new_frame_m": 1.4043703279178181
+   },
+   "seq2_sunny1": {
+    "the run is no training run and gives no image of the class 'not in the map'": true,
+    "no image file is shared with the training images (class 'not in the map' included)": true,
+    "no image is byte-identical to a training image": true,
+    "the run does not overlap any training run in time": true,
+    "every new frame is at least 1 m from every training image of the map": true,
+    "no training image of the map is from a room left out": true,
+    "the images of the class 'not in the map' come from no run of the mapped part of the building": true,
+    "it has known and new frames": true,
+    "closest_training_image_to_a_new_frame_m": 1.1190735423630567
+   }
+  }
+ }
+}

@@ -1,0 +1,137 @@
+[
+ {
+  "check": "input array",
+  "result": "PASS",
+  "evidence": "source 1226x370 mode L -> dtype uint8, shape (64, 96, 3) (height, width, channels), values 6..255, three equal channels (grey copied by PIL convert('RGB'))"
+ },
+ {
+  "check": "same array in every inference path",
+  "result": "PASS",
+  "evidence": "KITTI 06, 551 frames, bytes equal to the train_gate.py evaluation array: {'mapped_eval': True, 'hil_software': True, 'hil_board_simulated': True}"
+ },
+ {
+  "check": "board path, real device",
+  "result": "INFO",
+  "evidence": "not testable here. The simulated device shows the host passes the same uint8 array to predict(); mapping and the driver are untested"
+ },
+ {
+  "check": "training array",
+  "result": "PASS",
+  "evidence": "keyframe resized by PIL to 144x96, then augment(): random crop resized by TensorFlow (bilinear) to dtype uint8, shape (64, 96, 3), values 0..255"
+ },
+ {
+  "check": "training view against inference view (by design of gate.py)",
+  "result": "INFO",
+  "evidence": "not byte-identical: training resizes twice (PIL to 144x96, TensorFlow to 96x64), inference once (PIL to 96x64). Full-frame crop against the inference array: mean absolute difference 1.74 grey levels, 95th percentile 7, of 255"
+ },
+ {
+  "check": "normalization happens once, in the model",
+  "result": "PASS",
+  "evidence": "1 Rescaling layer (scale 1/255) after a uint8 input; augment() returns uint8; host files that scale by 255: none. After conversion the Akida input layer takes the uint8 array (the scale is folded into it)"
+ },
+ {
+  "check": "the Akida model refuses an already-scaled float input",
+  "result": "PASS",
+  "evidence": "predict(float32 in 0..1) -> Unsupported input type float32. Input type should be uint8."
+ },
+ {
+  "check": "one interpolation method",
+  "result": "PASS",
+  "evidence": "PIL resize calls: {'salad_measure.py': ['BILINEAR'], 'on_chip.py': ['BILINEAR'], 'other_gates.py': ['BILINEAR'], 'gate.py': ['BILINEAR'], 'gatelib.py': ['BILINEAR']}; augment() uses crop_and_resize, bilinear"
+ },
+ {
+  "check": "width and height not swapped",
+  "result": "PASS",
+  "evidence": "to_input gives (64, 96, 3); left/right and top/bottom of a test image are kept; model input_shape (64, 96, 3); a 96-high, 64-wide array is refused: Input shape must be (N,64,96,3) but got (1,96,64,3)."
+ },
+ {
+  "check": "soft labels, KITTI 00",
+  "result": "PASS",
+  "evidence": "314 classes; row i peaks at i; first and last rows have 3 non-zero entries ([0.5709999799728394, 0.28600001335144043, 0.14300000667572021]), middle rows 5; no weight wraps to the other end"
+ },
+ {
+  "check": "keyframe to class index, KITTI 00",
+  "result": "PASS",
+  "evidence": "class i is trained on keyframe file i (frames 0..2265, increasing); for the 614 known query frames the true class is a keyframe 4.84 m away at most and 2044 frames apart at least"
+ },
+ {
+  "check": "soft labels, KITTI 05",
+  "result": "PASS",
+  "evidence": "185 classes; row i peaks at i; first and last rows have 3 non-zero entries ([0.5709999799728394, 0.28600001335144043, 0.14300000667572021]), middle rows 5; no weight wraps to the other end"
+ },
+ {
+  "check": "keyframe to class index, KITTI 05",
+  "result": "PASS",
+  "evidence": "class i is trained on keyframe file i (frames 0..1377, increasing); for the 259 known query frames the true class is a keyframe 5.00 m away at most and 736 frames apart at least"
+ },
+ {
+  "check": "soft labels, KITTI 06",
+  "result": "PASS",
+  "evidence": "106 classes; row i peaks at i; first and last rows have 3 non-zero entries ([0.5709999799728394, 0.28600001335144043, 0.14300000667572021]), middle rows 5; no weight wraps to the other end"
+ },
+ {
+  "check": "keyframe to class index, KITTI 06",
+  "result": "PASS",
+  "evidence": "class i is trained on keyframe file i (frames 0..546, increasing); for the 270 known query frames the true class is a keyframe 4.47 m away at most and 809 frames apart at least"
+ },
+ {
+  "check": "augmentation only in training",
+  "result": "PASS",
+  "evidence": "augment() and dataset() are only called inside gate.py's dataset() and fit() {'gate.py': 4}; every evaluation path uses gatelib.load_inputs; scoring the same frames twice gives identical scores"
+ },
+ {
+  "check": "augmented samples",
+  "result": "INFO",
+  "evidence": "runs/verify/augmented_samples_kitti_<seq>.png: 5 keyframes per row; first column is the inference view, the next 6 are training samples from augment()"
+ },
+ {
+  "check": "5-frame mean is causal",
+  "result": "PASS",
+  "evidence": "streaming CausalMean = evalproto.smooth = gate.py smooth on 300 values; frames 1 to 4 use the mean of the frames so far (1, 2, 3, 4 values); changing frames 150 onwards leaves the first 150 means unchanged"
+ },
+ {
+  "check": "mean buffer starts empty in every run",
+  "result": "PASS",
+  "evidence": "hil_run.py creates one CausalMean per process (1 call), a new object starts with an empty buffer; mapped_eval.py calls evalproto.smooth on each gate's score array separately; no module-level score state"
+ },
+ {
+  "check": "score is the largest raw output, no softmax",
+  "result": "PASS",
+  "evidence": "no softmax call in any script ; Keras output layer is linear (negative outputs occur, loss uses from_logits); the last Akida layer has activation off in all 9 saved gates and predict() returns its potentials (float32, rescaled, negative values occur); train_gate.py, gatelib.AkidaGate and hil_run.py all take .max() of predict()"
+ },
+ {
+  "check": "firing direction is the same everywhere (LOW score fires)",
+  "result": "PASS",
+  "evidence": "triggers.decide, evalproto.fire_rates and hil_run.py agree frame by frame on KITTI 06 (192 frames at or below 6.174 = 192 new_or_changed wakes); energy_report.py does no thresholding, it reads the counts from results.json"
+ },
+ {
+  "check": "calibrated threshold uses only the calibration part",
+  "result": "PASS",
+  "evidence": "replacing all scores and labels after frame 165 leaves the threshold at 6.1737; shifting the first 165 scores by 1 shifts it by 1; hil_run.py's threshold equals it. The calibrated rates are computed on frames 165 onwards"
+ },
+ {
+  "check": "distance trigger resets, one reason per wake",
+  "result": "PASS",
+  "evidence": "KITTI 06: 195 wakes, each with one reason, 356 quiet frames with none, hook called 195 times; metres travelled before each relocalize wake: [200, 200, 200] (trigger 200 m); unit stream with 4 m steps and a 10 m trigger wakes on steps 3 and 6"
+ },
+ {
+  "check": "latency is logged in parts",
+  "result": "PASS",
+  "evidence": "frames.csv columns read_ms (file read and decode), resize_ms, infer_ms (one predict() call), logic_ms, hook_ms; medians here read 3.73, resize 1.72, infer 2.30, logic 0.03 ms (software backend). On the board infer_ms is transfer + chip + read-back together"
+ },
+ {
+  "check": "mapping mode",
+  "result": "PASS",
+  "evidence": "hil_run.py and add_keyframe.py map with config.yaml board: map_mode = AllNps and write it to results.json; on the AKD1000 device model the gate takes 4 processors with Minimal and 77 with AllNps"
+ },
+ {
+  "check": "board problems give a message, not a stack trace",
+  "result": "PASS",
+  "evidence": "no board, --backend board -> 'error: backend 'board' requested but akida.devices() found no device. Run: python check_board.p'; model file missing -> 'error: model file not found: missing.fbz'; device found but mapping fails (simulated device, no power meter) -> 'error: the model could not be mapped to the device with MapMode.AllNps: __init__(): incompatibl'; device found, power meter cannot be enabled, mapping fails (simulated) -> 'error: the model could not be mapped to the device with MapMode.AllNps: __init__(): incompatibl'"
+ },
+ {
+  "check": "power meter without a reading",
+  "result": "PASS",
+  "evidence": "simulated statistics without energy -> board_stats() returns {'device_version': 'SIMULATED', 'fps': 100.0, 'map_mode': 'AllNps', 'power_meter': \"the power meter gave no reading ('types.SimpleNamespace' object has no attribute 'energy')\"}; hil_run.py then prints 'no energy reading' and results.json says 'not measured'"
+ }
+]
